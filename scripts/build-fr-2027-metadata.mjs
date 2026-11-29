@@ -24,7 +24,12 @@ const R = JSON.parse(readFileSync(join(OUT, 'data', 'fr-2027-case-summary.json')
 // 1.5.0 (20/Nov/2026): séries até 20/Nov; entram YouGov 10382 e Ifop 10384; publicável passa a exigir a forma de lista da presidencial (1º turno com 6 nomes ou mais, 2º turno com 2), regra que nesta versão não tira nenhuma lista
 // 1.5.1 (20/Nov/2026, noite): séries até 20/Nov; ficha pendente 10392 (Ifop-Fiducial/Sud Radio); manchetes do dia; sem mudança de método
 // 1.5.2 (21/Nov/2026, noite): séries até 21/Nov; Ruffin retira a candidatura (manchetes); sem mudança de método
-const VERSAO = '1.5.8'
+// 1.5.9 (29/Nov/2026): mesmos dados da 1.5.8; README, DATASHEET e CITATION.cff passam a citar o DOI do Harvard Dataverse
+const VERSAO = '1.5.9'
+// DOI do deposito no Harvard Dataverse, reservado em 29/Nov/2026 (scripts/harvard-fr2027.mjs).
+// A citacao nao nomeia versao: o DOI resolve para a ultima.
+const DOI = '10.7910/DVN/ILV2NZ'
+const TITULO_HARVARD = 'AFOS · France 2027 Presidential Electoral Divergence Dataset (v1, pre-electoral)'
 const K = R.kalshi
 const REPO = 'AFOS-Analytics1/france-2027-presidential-divergence'
 const P = R.polls
@@ -74,6 +79,8 @@ configs:
 const corpo = `![AFOS France 2027 Presidential Electoral Divergence](banner.png)
 
 # AFOS France 2027 Presidential: prediction markets and polls, side by side
+
+[![Harvard Dataverse DOI](https://img.shields.io/badge/Harvard%20Dataverse-${DOI.replace(/\//g, '%2F')}-a51c30)](https://doi.org/${DOI})
 
 **English** · [Português](#português) · [Español](#español)
 
@@ -185,10 +192,9 @@ Data: **CC BY 4.0**. Poll figures: MIT, from Mieux Voter (see above). Code in th
 
 ## Citation
 
-\`\`\`
-AFOS Analytics (2026). AFOS France 2027 Presidential: prediction markets and polls, side by side (v${VERSAO}).
-Hugging Face. https://huggingface.co/datasets/${REPO}
-\`\`\`
+See \`CITATION.cff\`. Harvard Dataverse DOI: **[${DOI}](https://doi.org/${DOI})**. Cite: *Felipe, Andre, 2026, "${TITULO_HARVARD}", https://doi.org/${DOI}, Harvard Dataverse.*
+
+The citation names no version number on purpose: the DOI resolves to the latest release. Live mirror: https://huggingface.co/datasets/${REPO}
 `
 writeFileSync(join(OUT, 'README.md'), yaml + '\n' + corpo)
 
@@ -206,7 +212,7 @@ writeFileSync(join(OUT, 'DATASHEET.md'), `# Datasheet: AFOS France 2027 Presiden
 
 **Uses.** Research on prediction markets, polling and political risk. Not betting advice.
 
-**Distribution.** Hugging Face, CC BY 4.0 (poll figures MIT).
+**Distribution.** Hugging Face (live mirror) and Harvard Dataverse (DOI ${DOI}), CC BY 4.0 (poll figures MIT).
 
 **Maintenance.** Updated by AFOS Analytics; the result version follows the official count.
 `)
@@ -217,6 +223,7 @@ version: "${VERSAO}"
 type: dataset
 authors:
   - name: "AFOS Analytics"
+doi: "${DOI}"
 url: "https://huggingface.co/datasets/${REPO}"
 license: CC-BY-4.0
 `)

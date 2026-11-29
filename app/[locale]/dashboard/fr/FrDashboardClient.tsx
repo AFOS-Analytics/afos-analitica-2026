@@ -141,8 +141,11 @@ function Conteudo(props: FrDashboardProps) {
 
   /**
    * Nós clicáveis, como nos painéis do Brasil e dos EUA. SÓ ENTRA O QUE EXISTE:
-   * Weekly e Tradeoff da França entram quando a №1 de cada um for publicada.
-   * O Harvard leva ao caso validado França 2024, que existe, e à coleção.
+   * Weekly e Tradeoff da França entram quando a №1 de cada um for publicada
+   * (Weekly №1 em 23/11/2026, Tradeoff №1 em 26/11/2026: os dois entraram em
+   * 29/11/2026). O Harvard leva ao depósito pré-eleitoral França 2027
+   * (`doi:10.7910/DVN/ILV2NZ`, publicado em 29/11/2026), ao caso validado
+   * França 2024 e à coleção. Os dois DOIs convivem e não se substituem.
    */
   const navGroups = useMemo<NavGroup[]>(() => {
     const pre = `/${locale}`
@@ -154,6 +157,8 @@ function Conteudo(props: FrDashboardProps) {
         { id: 's_imprensa', label: L('Imprensa francesa', 'French press', 'Prensa francesa'), href: '#sec-imprensa' },
       ] },
       { id: 'nav_afos', label: 'AFOS', color: '#4f46e5', items: [
+        { id: 'a_weekly', label: 'AFOS Weekly', href: `${pre}/weekly/fr` },
+        { id: 'a_tradeoff', label: 'AFOS Tradeoff', href: `${pre}/tradeoff/fr` },
         { id: 'a_metodo', label: L('Método', 'Method', 'Método'), href: `${pre}/how-it-works` },
         { id: 'a_global', label: 'AFOS Global', href: `${pre}/global` },
         { id: 'a_gov', label: L('Governança', 'Governance', 'Gobernanza'), href: `${pre}/methodology/automated-governance` },
@@ -165,6 +170,7 @@ function Conteudo(props: FrDashboardProps) {
         { id: 'hf_dados', label: L('Arquivos de dados', 'Data files', 'Archivos de datos'), href: `${FR_HF}/tree/main/data` },
       ] },
       { id: 'nav_harvard', label: 'Harvard Dataverse', color: '#A51C30', items: [
+        { id: 'h_fr27', label: L('DOI França 2027', 'France 2027 DOI', 'DOI Francia 2027'), href: 'https://doi.org/10.7910/DVN/ILV2NZ' },
         { id: 'h_fr24', label: L('DOI França 2024', 'France 2024 DOI', 'DOI Francia 2024'), href: 'https://doi.org/10.7910/DVN/N51NQF' },
         { id: 'h_coll', label: L('Coleção AFOS', 'AFOS collection', 'Colección AFOS'), href: 'https://dataverse.harvard.edu/dataverse/afos-analytics' },
       ] },

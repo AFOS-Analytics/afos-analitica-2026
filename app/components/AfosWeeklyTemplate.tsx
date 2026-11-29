@@ -225,6 +225,11 @@ const HARVARD_POR_PAIS: Record<string, { url: string; rotulo: string }> = {
     url: 'https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/XRUT8U',
     rotulo: 'Harvard Dataverse · DOI 10.7910/DVN/XRUT8U',
   },
+  // França 2027, depósito pré-eleitoral publicado em 29/11/2026 (scripts/harvard-fr2027.mjs).
+  fr: {
+    url: 'https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/ILV2NZ',
+    rotulo: 'Harvard Dataverse · DOI 10.7910/DVN/ILV2NZ',
+  },
 }
 
 export function AfosWeeklyTemplate({ data, locale, country = 'us' }: { data: AfosWeeklyData; locale: string; country?: string }) {

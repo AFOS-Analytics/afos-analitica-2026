@@ -393,7 +393,7 @@ Every dataset is published openly under CC BY 4.0. For citation, prefer the Harv
 
 - Brazil 2026: Hugging Face https://huggingface.co/datasets/AFOS-Analytics1/brazil-2026-electoral-divergence (CLOSED, final version v2.0.0, with the official result of both rounds; branded alias ${SITE}/dataset). Harvard Dataverse DOI: https://doi.org/10.7910/DVN/2D0UK7
 - United States 2026 midterms: Hugging Face https://huggingface.co/datasets/AFOS-Analytics1/usa-2026-midterms-divergence. Harvard Dataverse DOI: https://doi.org/10.7910/DVN/XRUT8U (post-election deposit, awaiting the certified result)
-- France 2027 presidential: Hugging Face https://huggingface.co/datasets/AFOS-Analytics1/france-2027-presidential-divergence (updated while the panel is live)
+- France 2027 presidential: Hugging Face https://huggingface.co/datasets/AFOS-Analytics1/france-2027-presidential-divergence (updated while the panel is live). Harvard Dataverse DOI: https://doi.org/10.7910/DVN/ILV2NZ (pre-electoral deposit)
 - USA 2024: Harvard Dataverse DOI https://doi.org/10.7910/DVN/3DJCW5. Collection: https://dataverse.harvard.edu/dataverse/afos-analytics
 - Validated multi-country datasets (Hugging Face org): https://huggingface.co/AFOS-Analytics1 (Peru, Colombia, Chile, Germany, Canada, UK, Mexico, USA 2024)
 
@@ -539,7 +539,7 @@ Todos os datasets são publicados abertamente sob CC BY 4.0. Para citação, pre
 
 - Brasil 2026: Hugging Face https://huggingface.co/datasets/AFOS-Analytics1/brazil-2026-electoral-divergence (FECHADO, versão final v2.0.0, com o resultado oficial dos dois turnos; alias institucional ${SITE}/dataset). DOI no Harvard Dataverse: https://doi.org/10.7910/DVN/2D0UK7
 - Midterms dos Estados Unidos 2026: Hugging Face https://huggingface.co/datasets/AFOS-Analytics1/usa-2026-midterms-divergence. DOI no Harvard Dataverse: https://doi.org/10.7910/DVN/XRUT8U (depósito pós-eleição, aguardando o resultado certificado)
-- Presidencial França 2027: Hugging Face https://huggingface.co/datasets/AFOS-Analytics1/france-2027-presidential-divergence (atualizado enquanto o painel está ao vivo)
+- Presidencial França 2027: Hugging Face https://huggingface.co/datasets/AFOS-Analytics1/france-2027-presidential-divergence (atualizado enquanto o painel está ao vivo). DOI no Harvard Dataverse: https://doi.org/10.7910/DVN/ILV2NZ (depósito pré-eleitoral)
 - EUA 2024: DOI no Harvard Dataverse https://doi.org/10.7910/DVN/3DJCW5. Coleção: https://dataverse.harvard.edu/dataverse/afos-analytics
 - Datasets validados multi-país (organização Hugging Face): https://huggingface.co/AFOS-Analytics1 (Peru, Colômbia, Chile, Alemanha, Canadá, Reino Unido, México, EUA 2024)
 
@@ -685,7 +685,7 @@ Todos los datasets se publican abiertamente bajo CC BY 4.0. Para citar, prefiera
 
 - Brasil 2026: Hugging Face https://huggingface.co/datasets/AFOS-Analytics1/brazil-2026-electoral-divergence (CERRADO, versión final v2.0.0, con el resultado oficial de las dos vueltas; alias institucional ${SITE}/dataset). DOI en Harvard Dataverse: https://doi.org/10.7910/DVN/2D0UK7
 - Midterms de Estados Unidos 2026: Hugging Face https://huggingface.co/datasets/AFOS-Analytics1/usa-2026-midterms-divergence. DOI en Harvard Dataverse: https://doi.org/10.7910/DVN/XRUT8U (depósito poselectoral, a la espera del resultado certificado)
-- Presidencial Francia 2027: Hugging Face https://huggingface.co/datasets/AFOS-Analytics1/france-2027-presidential-divergence (se actualiza mientras el panel está en vivo)
+- Presidencial Francia 2027: Hugging Face https://huggingface.co/datasets/AFOS-Analytics1/france-2027-presidential-divergence (se actualiza mientras el panel está en vivo). DOI en Harvard Dataverse: https://doi.org/10.7910/DVN/ILV2NZ (depósito preelectoral)
 - EE.UU. 2024: DOI en Harvard Dataverse https://doi.org/10.7910/DVN/3DJCW5. Colección: https://dataverse.harvard.edu/dataverse/afos-analytics
 - Datasets validados multipaís (organización Hugging Face): https://huggingface.co/AFOS-Analytics1 (Perú, Colombia, Chile, Alemania, Canadá, Reino Unido, México, EE.UU. 2024)
 
