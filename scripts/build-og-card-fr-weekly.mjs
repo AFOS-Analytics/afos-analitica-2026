@@ -199,6 +199,7 @@ try {
         // Texto longo (o pt-BR costuma ser): reduz a letra do texto corrido em passos até caber, até 70%.
         let transborda = true
         for (const k of [1, 0.92, 0.85, 0.78, 0.7]) {
+          // eslint-disable-next-line no-undef -- roda dentro do navegador (page.evaluate)
           transborda = await page.evaluate((kk) => { document.documentElement.style.setProperty('--k', String(kk)); const o = document.querySelector('.og'); return o.scrollHeight > o.clientHeight + 1 }, k)
           if (!transborda) break
         }
