@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-11-30",
   "grade": {
     "nota": "Blocos da grade oficial do Ministério do Interior francês (circular de 02/02/2026, anexo 3), aplicada ao partido de cada candidato. O Conselho de Estado confirmou a grade em 27/02/2026 (decisão nº 512694). O AFOS não classifica candidato: reproduz a classificação oficial.",
     "fontes": [
@@ -30,7 +30,7 @@
       "nuanceInferida": false,
       "nascimento": "1968-08-05",
       "cargo": "Candidata em 2012, 2017 e 2022",
-      "candidatura": "Declarada em 07/07/2026. O recurso dela na Cour de cassation contra a inelegibilidade deve ser julgado até o início de abril de 2027.",
+      "candidatura": "Declarada em 07/07/2026. O recurso dela na Cour de cassation contra a inelegibilidade deve ser julgado até o início de abril de 2027. Em 16/12/2026, a Cour de cassation examina as questões prioritárias de constitucionalidade do caso; a decisão sobre elas sai, em princípio, no mesmo dia.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -39,6 +39,10 @@
         {
           "rotulo": "Toute l'Europe",
           "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/"
+        },
+        {
+          "rotulo": "Actu-Juridique",
+          "url": "https://www.actu-juridique.fr/penal/situation-judiciaire-de-marine-le-pen-lorsque-les-avis-des-plus-hauts-magistrats-divergent/"
         }
       ]
     },
@@ -137,7 +141,7 @@
       "nuanceInferida": false,
       "nascimento": "1954-08-12",
       "cargo": "Presidente da República de 2012 a 2017; deputado da Corrèze",
-      "candidatura": "Não declarado. Segundo a Europe 1, em 21/11/2026, adiou a decisão para o fim de janeiro ou o início de fevereiro de 2027 e não irá ao lançamento da campanha de Raphaël Glucksmann, em 06/12.",
+      "candidatura": "Não declarado. Em 28/11/2026, em Verdun, disse que haverá uma tomada de decisão em janeiro ou fevereiro de 2027. Segundo a Europe 1, em 21/11/2026, ele não irá ao lançamento da campanha de Raphaël Glucksmann, em 06/12.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -146,6 +150,10 @@
         {
           "rotulo": "Europe 1",
           "url": "https://europe1.fr/politique/presidentielle-pierre-jouvet-se-dit-certain-que-francois-hollande-soutiendra-raphael-glucksmann-1241659"
+        },
+        {
+          "rotulo": "Linternaute",
+          "url": "https://www.linternaute.com/actualite/politique/11316969-presidentielle-2027-hollande-va-t-il-se-lancer-l-ancien-president-laisse-planer-le-doute-le-ps-se-divise/"
         }
       ]
     },
