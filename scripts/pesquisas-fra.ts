@@ -228,6 +228,7 @@ async function main() {
   await oQueAPendenteDiz(V)
   await pendentesPeloTexto(V, fichasHtml)
   await publicadaSemFicha(V)
+  await duelosNaWikipedia(V)
   await valoresNaFicha(V)
 
   console.log('\n== LISTA PRINCIPAL POR INSTITUTO (como a tela vai mostrar com a coleta ao vivo)')
@@ -882,7 +883,7 @@ const URL_WIKI: Record<'EN' | 'FR', string> = {
   FR: 'https://fr.wikipedia.org/w/index.php?title=Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027&action=raw',
 }
 const MES_EN: Record<string, string> = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' }
-type LinhaWiki = { fonte: 'EN' | 'FR'; inst: string; nome: string; fim: string; amostra: number | null; link: string }
+type LinhaWiki = { fonte: 'EN' | 'FR'; inst: string; nome: string; fim: string; amostra: number | null; link: string; secao: string }
 /** "Toluna Harris Interactive" → "harris", "Ipsos BVA" → "ipsos", "IFOP-Fiducial" → "ifop", "Cluster 17" → "cluster17". */
 const chaveInstituto = (s: string) => {
   const t = semAcento(s).replace(/cluster\s+17/g, 'cluster17').replace(/\btoluna\b/g, ' ').split(/[^a-z0-9]+/).filter(Boolean)[0] ?? ''
@@ -921,15 +922,21 @@ const amostraDe = (s: string | undefined) => {
  * a célula seguinte é o campo, a outra a amostra. EN: `{{Opdrts|d1|d2|Mon|aaaa|year}}`
  * (ou `|d1|Mon1|d2|Mon2|aaaa|`); FR: "12-17 novembre", ano do título da seção.
  */
-function lerWiki(fonte: 'EN' | 'FR', texto: string): LinhaWiki[] {
+function lerWiki(fonte: 'EN' | 'FR', texto: string, turno: 1 | 2 = 1): LinhaWiki[] {
   const [ini, fim] = fonte === 'EN' ? ['== First round ==', '== Second round =='] : ['== Sondages concernant le premier tour ==', '== Sondages concernant le second tour ==']
-  const a = texto.indexOf(ini), b = texto.indexOf(fim, a + 1)
-  if (a < 0 || b < 0) return []
+  // 30/Nov/2026, turno 2: da seção do 2º turno até o próximo título de nível 2 (ou o fim do texto).
+  const a = texto.indexOf(turno === 1 ? ini : fim)
+  if (a < 0) return []
+  let b = texto.indexOf(fim, a + 1)
+  if (turno === 2) { const prox = texto.slice(a + fim.length).search(/\n==[^=]/); b = prox < 0 ? texto.length : a + fim.length + prox }
+  if (b < 0) return []
   const ls = texto.slice(a, b).split('\n')
   const out: LinhaWiki[] = []
   let ano: string | null = null
+  let secao = ''
   for (let i = 0; i < ls.length; i++) {
     const l = ls[i]
+    if (/^=+.*=+\s*$/.test(l)) secao = l.replace(/=/g, '').trim()
     const h = l.match(/^=+[^=]*?(\d{4})[^=]*=+\s*$/)
     if (h) { ano = h[1]; continue }
     if (!/^\|/.test(l) || !(fonte === 'EN' ? /background/.test(l) : /Sondeur\|/.test(l))) continue
@@ -947,10 +954,12 @@ function lerWiki(fonte: 'EN' | 'FR', texto: string): LinhaWiki[] {
     } else {
       const ds = [...semAcento(d.replace(/^.*\|/, '')).matchAll(/(\d{1,2})(?:er)?\s+([a-z]+)/g)]
       const u = ds[ds.length - 1]
-      if (u && MESES[u[2]] && ano) fimCampo = `${ano}-${MESES[u[2]]}-${u[1].padStart(2, '0')}`
+      // No 2º turno o título da seção é o duelo e o ano vem na célula ("25-26 novembre 2026").
+      const anoLinha = turno === 2 ? (d.match(/\b(20\d\d)\b/)?.[1] ?? null) : ano
+      if (u && MESES[u[2]] && anoLinha) fimCampo = `${anoLinha}-${MESES[u[2]]}-${u[1].padStart(2, '0')}`
     }
     if (!fimCampo) continue
-    out.push({ fonte, inst: chaveInstituto(lk[2]), nome: lk[2].trim(), fim: fimCampo, amostra: amostraDe((ls[i + 2] ?? '').replace(/^.*\|/, '')), link: lk[1] })
+    out.push({ fonte, inst: chaveInstituto(lk[2]), nome: lk[2].trim(), fim: fimCampo, amostra: amostraDe((ls[i + 2] ?? '').replace(/^.*\|/, '')), link: lk[1], secao })
   }
   return out
 }
@@ -1028,6 +1037,64 @@ async function publicadaSemFicha(V: FrPollsData) {
     console.log(`      ↳ ${pi ? `há ficha pendente do mesmo instituto (${pi.numero}, fim ${pi.fim} lido na ficha) com OUTRO campo: não é ela · ` : ''}aguarda a ficha da Commission e a lista da base; nenhum número entra à mão · quando entrar: ${lugar} · na média de 30 dias até ${ate(30)}, nas contagens de 45 dias até ${ate(45)} → listar ao André`)
   }
   console.log(`   ${casadas} rodada(s) da Wikipedia já estão na base`)
+}
+
+/** "Édouard Philippe" → "philippe"; "de Villepin" → "villepin". */
+const sobrenomeFinal = (n: string) => semAcento(n).trim().split(/\s+/).pop() ?? ''
+/** Título da seção do 2º turno → par ordenado: "Hypothèse Mélenchon – Le Pen" e "Mélenchon vs. Le Pen" → "melenchon|pen". */
+const parDoTitulo = (t: string) => {
+  const p = t.replace(/^Hypoth[eè]se\s+/i, '').split(/\s+vs\.?\s+|\s+[-\u2013\u2014]\s+/)
+  return p.length === 2 ? p.map(sobrenomeFinal).sort().join('|') : null
+}
+/**
+ * DUELOS NA WIKIPEDIA (30/Nov/2026). A seção PUBLICADA SEM FICHA só lê o 1º turno:
+ * uma pesquisa só de duelos, ou um duelo que faltasse numa rodada que a base já tem,
+ * passaria calado. Aqui cada linha das tabelas de 2º turno é casada por instituto,
+ * fim do campo e PAR com um duelo da base; nenhum número da Wikipedia é usado.
+ */
+async function duelosNaWikipedia(V: FrPollsData) {
+  const desde = corteEm(agora, 45)
+  const base = V.pesquisas.filter((p) => p.turno === 2 && p.publicavel && p.campo.fim >= desde)
+    .map((p) => ({ inst: chaveInstituto(p.instituto), fim: p.campo.fim, par: p.intencoes.map((i) => sobrenomeFinal(i.candidato)).sort().join('|'), nome: p.instituto }))
+  const pend: { numero: string; inst: string; fim: string | null; amostras: number[] }[] = []
+  for (const f of V.pendentes as { numero: string; rotulo: string; url: string }[]) {
+    const t = await textoDaFicha(f.url)
+    const e = 'erro' in t ? null : await campoDaFicha(V, t)
+    pend.push({ numero: f.numero, inst: instDoRotulo(f.rotulo), fim: e?.fim ?? null, amostras: e?.amostras ?? [] })
+  }
+  const lidas: LinhaWiki[] = []
+  console.log(`\n== DUELOS NA WIKIPEDIA (tabelas do 2º turno EN e FR, só como detector de existência; campo desde ${desde}): ${base.length} duelo(s) publicável(is) na base`)
+  let vivas = 0
+  for (const fonte of ['EN', 'FR'] as const) {
+    try {
+      const r = await fetch(URL_WIKI[fonte], { headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(30_000) })
+      if (!r.ok) throw new Error(`HTTP ${r.status}`)
+      const ls = lerWiki(fonte, await r.text(), 2)
+      const com = ls.filter((l) => parDoTitulo(l.secao))
+      const achados = base.filter((b) => com.some((l) => l.inst === b.inst && parDoTitulo(l.secao) === b.par && diasEntre(l.fim, b.fim) <= 1))
+      const cega = !com.length || (base.length > 0 && !achados.length)
+      console.log(`   controle ${fonte}: ${ls.length} linha(s), ${com.length} com o par lido · ${achados.length} de ${base.length} duelos da base achados${cega ? ' → ⛔ CEGA: esta fonte não vale' : ' → CONFERE'}`)
+      if (!cega) { vivas++; lidas.push(...com) }
+    } catch (e) { console.log(`   ⛔ ${fonte}: ${e instanceof Error ? e.message : String(e)}`) }
+  }
+  if (!vivas) { console.log('   ⛔ LEITURA CEGA nas duas fontes: nada desta seção vale como "nenhum duelo fora da base"; procurar à mão'); return }
+  const unicos = new Map<string, LinhaWiki[]>()
+  for (const l of lidas.filter((x) => x.fim >= desde)) { const k = `${l.inst}|${l.fim}|${parDoTitulo(l.secao)}`; unicos.set(k, [...(unicos.get(k) ?? []), l]) }
+  let casados = 0, emPend = 0
+  for (const [, ls] of [...unicos].sort((x, y) => y[1][0].fim.localeCompare(x[1][0].fim))) {
+    const l = ls[0], par = parDoTitulo(l.secao)
+    const quem = `${l.nome} · ${l.secao} · campo até ${l.fim} · Wikipedia ${[...new Set(ls.map((x) => x.fonte))].join('+')}`
+    if (base.some((b) => b.inst === l.inst && b.par === par && diasEntre(b.fim, l.fim) <= 1)) { casados++; continue }
+    const perto = base.find((b) => b.inst === l.inst && b.par === par && diasEntre(b.fim, l.fim) <= 3)
+    if (perto) { console.log(`   ≈ ${quem}: na base com fim do campo ${perto.fim}; data diferente entre as fontes, conferir`); continue }
+    const pf = pend.find((p) => p.inst === l.inst && (p.fim ? diasEntre(p.fim, l.fim) <= 1 : l.amostra != null && p.amostras.includes(l.amostra)))
+    if (pf) { emPend++; console.log(`   ⏳ ${quem}: é da ficha pendente ${pf.numero}, aguarda a base`); continue }
+    const rodada = V.pesquisas.find((p) => chaveInstituto(p.instituto) === l.inst && diasEntre(p.campo.fim, l.fim) <= 1)
+    console.log(rodada
+      ? `   ⚠️ DUELO FORA DA BASE numa rodada que a base tem (ficha ${rodada.ficha.numero ?? 'sem número'}): ${quem} → ler a ficha e avisar a base; nenhum número entra à mão · ${l.link}`
+      : `   📰 DUELO SEM FICHA NEM RODADA NA BASE: ${quem} → listar ao André; entra sozinho com a ficha e a base · ${l.link}`)
+  }
+  console.log(`   ${unicos.size} duelo(s) na Wikipedia desde ${desde}: ${casados} na base, ${emPend} de ficha pendente`)
 }
 
 main().catch((e) => { console.error(e); process.exit(1) })
