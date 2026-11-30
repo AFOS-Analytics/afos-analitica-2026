@@ -25,7 +25,7 @@ const R = JSON.parse(readFileSync(join(OUT, 'data', 'fr-2027-case-summary.json')
 // 1.5.1 (20/Nov/2026, noite): séries até 20/Nov; ficha pendente 10392 (Ifop-Fiducial/Sud Radio); manchetes do dia; sem mudança de método
 // 1.5.2 (21/Nov/2026, noite): séries até 21/Nov; Ruffin retira a candidatura (manchetes); sem mudança de método
 // 1.5.9 (29/Nov/2026): mesmos dados da 1.5.8; README, DATASHEET e CITATION.cff passam a citar o DOI do Harvard Dataverse
-const VERSAO = '1.5.9'
+const VERSAO = '1.5.10'
 // DOI do deposito no Harvard Dataverse, reservado em 29/Nov/2026 (scripts/harvard-fr2027.mjs).
 // A citacao nao nomeia versao: o DOI resolve para a ultima.
 const DOI = '10.7910/DVN/ILV2NZ'
