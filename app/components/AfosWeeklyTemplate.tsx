@@ -436,9 +436,14 @@ export function AfosWeeklyTemplate({ data, locale, country = 'us' }: { data: Afo
           <section className="mb-8">
             <h2 className={`mb-3 text-lg font-bold ${titulo}`}>{t.polls}</h2>
             {data.pollsIntro && (
-              <p className={`mb-4 text-sm leading-relaxed ${corpo}`}>
-                <WeeklyMarkdown text={data.pollsIntro} />
-              </p>
+              <div className="mb-4 space-y-3">
+                {/* Linha em branco no texto separa parágrafos (Weekly França №2, 30/Nov/2026). */}
+                {data.pollsIntro.split(/\n\s*\n/).map((p, i) => (
+                  <p key={i} className={`text-sm leading-relaxed ${corpo}`}>
+                    <WeeklyMarkdown text={p} />
+                  </p>
+                ))}
+              </div>
             )}
             {data.dispersion && (
               <div className={`rounded-xl border p-4 ${borda} ${superficieAlt}`}>
