@@ -54,7 +54,7 @@ config({ path: '.env' })
 
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { coletarPesquisasFr, baixar, lerCsv, lerListagem, formaDaLista, URL_LISTAGEM } from '../lib/fr-polls/collect.mjs'
+import { coletarPesquisasFr, baixar, lerCsv, lerListagem, formaDaLista, URL_LISTAGEM, URL_POLLS } from '../lib/fr-polls/collect.mjs'
 import { listaPrincipalPorInstituto, mediaPorCandidato, duelosSegundoTurno, rodadaDe, type FrPollsData, type FrPesquisa, type MediaCandidato } from '../lib/fr/painel'
 import { estatisticasPorCandidato, type EstatCandidato } from '../lib/fr/candidatos'
 
@@ -71,6 +71,7 @@ const O_QUE_FAZER: Record<string, string> = {
   institutoSemMapa: '⚠️ INSTITUTO NOVO: acrescentar ao mapa INSTITUTOS em lib/fr-polls/collect.mjs',
   somaForaDaFaixa: 'lista não soma 97 a 103: candidato faltando ou linha duplicada; fica fora',
   listaForaDaForma: '⚠️ lista sem a forma da presidencial (turno desconhecido, 1º turno com menos de 6 nomes, duelo sem 2): fica fora; ver FORA DA TELA e PRIMÁRIA',
+  foraDoUniverso: 'lista que não é do eleitorado inscrito (base da pergunta em polls.csv): fica fora; normal 2 (10228 e 10141)',
   pendentes: 'ficha de intenção de voto ainda sem dado na base: listar ao André',
 }
 
@@ -199,6 +200,7 @@ async function main() {
       p.ficha.status !== 'confere' ? `${p.ficha.status}: ${p.ficha.motivo}` : '',
       p.somaConfere === false ? `soma ${p.soma} fora de 97 a 103` : '',
       forma ? `forma: ${forma}` : '',
+      (p as { foraDoUniverso?: string }).foraDoUniverso ? `universo: ${(p as { foraDoUniverso?: string }).foraDoUniverso}` : '',
     ].filter(Boolean).join(' · ') || 'motivo não identificado (conferir à mão)'
     console.log(`   ${rod} (${ps.length} lista${ps.length > 1 ? 's' : ''}) ${p.instituto}/${p.cliente} ${p.campo.inicio}..${p.campo.fim}: ${porque}`)
     if (p.ficha.status === 'diverge') {
@@ -1126,9 +1128,10 @@ async function duelosNaWikipedia(V: FrPollsData) {
  * 🧪 Controles: (a) toda lista da base tem linha em polls.csv e a coluna existe;
  * (b) positivo, 90% das fichas trazem a pergunta; negativo, a 10228, lida
  * SEM cache, não pode trazê-la. Um que falhe tira o valor da leitura dele.
- * Só diz; tirar a lista da tela é da coleta, e mudar a coleta é decisão do André.
+ * Desde 01/Dez/2026 (decisão do André) a COLETA tira da tela a lista cuja 1ª base
+ * não fala de inscritos (`universoDaLista` em lib/fr-polls/collect.mjs). Esta seção
+ * lista as retidas e pega o que a trava não vê: vocabulário novo e a pergunta.
  */
-const URL_POLLS = 'https://raw.githubusercontent.com/MieuxVoter/presidentielle2027/main/polls.csv'
 const BASE_ACEITA = new Set([
   '', 'inscrits sur les listes electorales', 'personnes inscrites sur les listes electorales',
   "inscrits sur les listes electorales, certains d'aller voter, exprimes", 'exprime une intention de vote', "certains d'aller voter",
@@ -1137,12 +1140,11 @@ const BASE_ACEITA = new Set([
 ])
 const FICHA_NEGATIVA = { numero: '10228', caminho: '2026/juillet/10228-pres-barometre-cluster17-le-point-14-juillet' }
 const CACHE_CITADAS = '.cache/fr-fichas-citadas.json'
-/** Já relatadas ao André, aguardando decisão dele: continuam saindo, com o selo. */
-const JA_RELATADAS = new Map([['20260708_0709_cl_A', '01/12/2026'], ['20260201_0206_if_A', '01/12/2026']])
 
 async function universoDaLista(V: FrPollsData) {
   const pub = V.pesquisas.filter((p) => p.publicavel)
   console.log(`\n== UNIVERSO DA LISTA (a base da pergunta e a pergunta, nas ${pub.length} listas publicáveis)`)
+  for (const p of V.pesquisas as (FrPesquisa & { foraDoUniverso?: string })[]) if (p.foraDoUniverso) console.log(`   🔒 retida pela coleta: ${p.pollId} ${p.instituto}/${p.cliente} · ficha ${p.ficha.numero ?? 'sem número'} · ${p.foraDoUniverso}`)
   const acusadas = new Map<string, string[]>()
   const acusa = (id: string, m: string) => acusadas.set(id, [...(acusadas.get(id) ?? []), m])
 
@@ -1207,9 +1209,8 @@ async function universoDaLista(V: FrPollsData) {
   for (const [id, ms] of acusadas) {
     const p = pub.find((x) => x.pollId === id) as FrPesquisa
     const dias = Math.floor((agora.getTime() - Date.parse(p.campo.fim)) / DIA)
-    const dito = JA_RELATADAS.get(id)
     console.log(`   ⚠️ FORA DO UNIVERSO: ${id} ${p.instituto}/${p.cliente} · campo até ${p.campo.fim} · ficha ${p.ficha.numero} · ${ms.join(' · ')}`)
-    console.log(`      ↳ ${dias <= 45 ? `❗ DENTRO DA JANELA (${dias} dias): está na ${dias <= 30 ? 'média e nas contagens' : 'contagem'} da tela, avisar o André AGORA` : 'fora da média e das contagens; conta nas listas que conferem, nas rodadas por instituto e no dataset'}${dito ? ` · já relatada em ${dito}, aguarda a decisão do André` : ' · listar ao André'}`)
+    console.log(`      ↳ ${dias <= 45 ? `❗ DENTRO DA JANELA (${dias} dias): está na ${dias <= 30 ? 'média e nas contagens' : 'contagem'} da tela, avisar o André AGORA` : 'fora da média e das contagens; conta nas listas que conferem, nas rodadas por instituto e no dataset'} · listar ao André`)
   }
 }
 

@@ -59,7 +59,7 @@ Roda a coleta AO VIVO sem gravar e compara com o último `fr-polls` do Neon: diz
 
 🧭 **UNIVERSO DA LISTA** (seção criada em 01/Dez/2026, depois de `VALORES DA BASE NA FICHA`): a coleta confere ficha, instituto, soma e forma, e nada disso vê DE QUEM é a resposta nem QUAL é a pergunta. Em 01/Dez/2026, duas das 420 publicáveis estavam fora do universo da tela: `20260708_0709_cl_A` (Cluster17/Le Point, ficha 10228: "laquelle souhaitez-vous voir gagner", desejo de vitória, MieuxVoter#332 aberta) e `20260201_0206_if_A` (Ifop/Têtu, ficha 10141: 742 inscritos LGBT+). As duas fora da média e das contagens; contam nas listas que conferem, nas rodadas por instituto e no dataset. Duas leituras independentes: (a) a base da pergunta em `polls.csv` da MieuxVoter, com vocabulário fechado (valor novo acusa); (b) o texto de TODA ficha citada, com o detector das pendentes (índice, ou PDF nas 39 até setembro). Como ler:
 - `❗ DENTRO DA JANELA` = a lista está na média ou nas contagens da tela agora: avisar o André na hora;
-- `já relatada em DD/MM` = aguarda a decisão dele (o mapa `JA_RELATADAS` no atalho); sem o selo = nova, listar;
+- `🔒 retida pela coleta` = a trava de 01/Dez/2026 já a tirou da tela, nada a fazer; `⚠️ FORA DO UNIVERSO` = passou pela trava: listar ao André;
 - `⛔ SEM VALOR` em um dos controles = aquela leitura não vale como "todas conferem". Controles: coluna e "inscrits" em massa; 90% das fichas com a pergunta (71 de 72 em 01/Dez); negativo na 10228 lida sem cache. Mutação conferida: subgrupo plantado na lista de hoje dá `❗ DENTRO DA JANELA`; coluna ausente, base cortada, detector meio cego e detector que acha tudo dão `SEM VALOR`. Tirar a lista da tela é mudar a coleta: decisão do André.
 
 🌐 **VARREDURA DA INTERNET** (atalho criado em 01/Dez/2026): `node scripts/varredura-pesquisas-fra.mjs [--dias=4]`, só leitura, depois do `pesquisas-fra.ts`. Faz numa chamada a busca que se refazia à mão: envios da Commission além da listagem (`add/N+1` a `N+8`), fichas enviadas fora de ordem e fichas fora da etiqueta 2027; sites da Ifop, Elabe, Cluster17, CSA, OpinionWay e Toluna; Google News em 16 consultas; issues, PRs e commits da base; edições da Wikipedia EN e FR. Cada fonte tem controle, e fonte cega sai `⛔ CEGA` (mutação conferida em Commission, sites, imprensa e envios). Serve para a pesquisa que NÃO passa pelas tabelas da Wikipedia: em 01/Dez achou o estudo temático Ifop/Darwin Nutrition (10.207 pessoas, campo de 1 a 9/10, com intenção de voto), sem ficha na listagem e fora das janelas da tela. Ipsos BVA, Verian, YouGov e Odoxa só pela imprensa. Título se lê e se casa com a ficha; nenhum número dela entra em lugar nenhum.
@@ -88,6 +88,7 @@ O registro `fr-polls` mais recente do Neon traz `qualidade`:
 | `institutoSemMapa` | **instituto novo**: acrescentar ao mapa `INSTITUTOS` em `lib/fr-polls/collect.mjs`, com a grafia do rótulo da ficha |
 | `somaForaDaFaixa` | lista que não soma 97 a 103: candidato faltando ou linha duplicada na base. Fica fora da tela |
 | `listaForaDaForma` | lista sem a forma da presidencial (desde 19/Nov/2026, `formaDaLista` em `lib/fr-polls/collect.mjs`): turno que não é "1er Tour" nem "2nd Tour", 1º turno com menos de 6 nomes (a menor lista da base tem 7; as da primária na 10387 têm 4 e 3) ou duelo sem 2 nomes. Fica fora da tela, com o motivo em `FORA DA TELA`. Antes da trava, qualquer `tour` sem "2" virava 1º turno, e uma primária estruturada pela base entraria como lista da presidencial (mutação conferida: o código antigo publicava as três listas mutantes, o novo nenhuma) |
+| `foraDoUniverso` | lista cuja pergunta não foi feita aos inscritos (desde 01/Dez/2026, decisão do André; `universoDaLista` em `lib/fr-polls/collect.mjs`, pela 1ª base da pergunta em `polls.csv`). Fica fora da tela. Normal: 2, a Cluster17/Le Point 10228 (desejo de vitória) e a Ifop/Têtu 10141 (742 inscritos LGBT+). `polls.csv` fora do ar, sem a coluna ou com mais de 5% das listas reprovadas é FALHA e nada é gravado |
 | `pendentes` | ficha de intenção de voto ainda sem dado na base. Listar no relatório ao André |
 
 ## ETAPA 3: Relatório ao André
@@ -97,7 +98,7 @@ Em português simples:
 - as que ficaram fora e por quê;
 - fichas pendentes (as do rótulo e as que só o texto acusa);
 - pesquisas já na imprensa sem ficha nem lista na base (seção `PUBLICADA SEM FICHA` e a varredura), sem número delas;
-- listas publicáveis fora do universo da tela (seção `UNIVERSO DA LISTA`), com o selo de já relatada ou nova;
+- listas publicáveis fora do universo da tela (seção `UNIVERSO DA LISTA`) que a trava da coleta não viu;
 - a média por candidato e a lista principal de cada instituto como estão na tela agora;
 - o que a janela já tirou desde o texto do painel e o que tira nos próximos dias (seção `A JANELA ANDA`), com a data UTC.
 
