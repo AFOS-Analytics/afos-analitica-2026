@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "grade": {
     "nota": "Bloques de la grilla oficial del Ministerio del Interior francés (circular del 02/02/2026, anexo 3), aplicada al partido de cada candidato. El Consejo de Estado confirmó la grilla el 27/02/2026 (decisión nº 512694). El AFOS no clasifica candidatos: reproduce la clasificación oficial.",
     "fontes": [
@@ -53,7 +53,7 @@
       "nuanceInferida": false,
       "nascimento": "1951-08-19",
       "cargo": "Fundador de LFI; candidato en 2012, 2017 y 2022",
-      "candidatura": "Declarado el 03/05/2026. El 23/11/2026, el partido Génération·s decidió apoyarlo, con el 85% de los votos de sus afiliados.",
+      "candidatura": "Declarado el 03/05/2026. El 23/11/2026, el partido Génération·s decidió apoyarlo, con el 85% de los votos de sus afiliados. El 30/11/2026, Marine Tondelier anunció un acuerdo de coalición de Les Écologistes con LFI para apoyarlo; los afiliados de Les Écologistes votan del 10 al 13/12/2026.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -66,6 +66,10 @@
         {
           "rotulo": "20 Minutes",
           "url": "https://www.20minutes.fr/politique/4265178-20261123-presidentielle-2027-parti-generation-cree-benoit-hamon-rallie-candidature-melenchon"
+        },
+        {
+          "rotulo": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/marine-tondelier-annonce-que-les-ecologistes-ont-conclu-un-accord-avec-lfi-et-souhaite-faire-campagne-pour-que-jean-luc-melenchon-gagne-l-election-presidentielle_8307546.html"
         }
       ]
     },
@@ -76,7 +80,7 @@
       "nuanceInferida": true,
       "nascimento": "1969-02-02",
       "cargo": "Alcalde de Cannes desde 2014 (reelegido en 2026); presidente de la Asociación de Alcaldes de Francia",
-      "candidatura": "Declarado el 31/03/2026, cuando dejó Les Républicains. El 25/11/2026 fue reelegido presidente de la Asociación de Alcaldes de Francia, con el 72% de los votos, frente a Philippe Laurent, alcalde de Sceaux.",
+      "candidatura": "Declarado el 31/03/2026, cuando dejó Les Républicains. El 25/11/2026 fue reelegido presidente de la Asociación de Alcaldes de Francia, con el 72% de los votos, frente a Philippe Laurent, alcalde de Sceaux. El 30/11/2026 cenó con Édouard Philippe, Gabriel Attal y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -89,6 +93,10 @@
         {
           "rotulo": "Public Sénat",
           "url": "https://www.publicsenat.fr/actualites/politique/david-lisnard-largement-reelu-a-la-tete-de-lassociation-des-maires-de-france"
+        },
+        {
+          "rotulo": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/a-ce-stade-les-divergences-demeurent-gerard-larcher-dresse-un-constat-d-echec-apres-le-diner-qu-il-a-organise-entre-les-candidats-du-centre-et-de-la-droite-a-la-presidentielle_8307084.html"
         }
       ]
     },
@@ -118,7 +126,7 @@
       "nuanceInferida": false,
       "nascimento": "1970-11-28",
       "cargo": "Alcalde de Le Havre; primer ministro de 2017 a 2020",
-      "candidatura": "Declarado el 03/09/2024, en una entrevista con el semanario Le Point.",
+      "candidatura": "Declarado el 03/09/2024, en una entrevista con el semanario Le Point. El 30/11/2026 cenó con Gabriel Attal, David Lisnard y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -131,6 +139,10 @@
         {
           "rotulo": "Ouest-France",
           "url": "https://www.ouest-france.fr/politique/edouard-philippe/edouard-philippe-annonce-sa-candidature-a-lelection-presidentielle-de-2027-fb60cd58-6a1d-11ef-87ff-6b83746dd621"
+        },
+        {
+          "rotulo": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/a-ce-stade-les-divergences-demeurent-gerard-larcher-dresse-un-constat-d-echec-apres-le-diner-qu-il-a-organise-entre-les-candidats-du-centre-et-de-la-droite-a-la-presidentielle_8307084.html"
         }
       ]
     },
@@ -164,7 +176,7 @@
       "nuanceInferida": false,
       "nascimento": "1989-03-16",
       "cargo": "Primer ministro en 2024; secretario general de Renaissance",
-      "candidatura": "Declarado el 22/05/2026.",
+      "candidatura": "Declarado el 22/05/2026. El 30/11/2026 cenó con Édouard Philippe, David Lisnard y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -173,6 +185,10 @@
         {
           "rotulo": "Toute l'Europe",
           "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/"
+        },
+        {
+          "rotulo": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/a-ce-stade-les-divergences-demeurent-gerard-larcher-dresse-un-constat-d-echec-apres-le-diner-qu-il-a-organise-entre-les-candidats-du-centre-et-de-la-droite-a-la-presidentielle_8307084.html"
         }
       ]
     },
@@ -183,7 +199,7 @@
       "nuanceInferida": false,
       "nascimento": "1960-11-20",
       "cargo": "Presidente de LR; ministro del Interior de 2024 a 2025",
-      "candidatura": "Elegido por los afiliados de LR el 19/04/2026, con 73,8%.",
+      "candidatura": "Elegido por los afiliados de LR el 19/04/2026, con 73,8%. El 30/11/2026 cenó con Édouard Philippe, Gabriel Attal y David Lisnard por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -192,6 +208,10 @@
         {
           "rotulo": "Toute l'Europe",
           "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/"
+        },
+        {
+          "rotulo": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/a-ce-stade-les-divergences-demeurent-gerard-larcher-dresse-un-constat-d-echec-apres-le-diner-qu-il-a-organise-entre-les-candidats-du-centre-et-de-la-droite-a-la-presidentielle_8307084.html"
         }
       ]
     },
@@ -217,7 +237,7 @@
       "nuanceInferida": false,
       "nascimento": "1956-01-01",
       "cargo": "Presidenta del Banco Central Europeo",
-      "candidatura": "No es candidata declarada. El 29/10/2026, el Banco Central Europeo anunció que deja la presidencia del banco el 07/02/2027. Tiene contrato en el mercado. La primera encuesta que la mide es de Cluster17 para Politico, con trabajo de campo el 9 y el 10/11/2026.",
+      "candidatura": "No es candidata declarada. El 29/10/2026, el Banco Central Europeo anunció que deja la presidencia del banco el 07/02/2027. Tiene contrato en el mercado. La primera encuesta que la mide es de Cluster17 para Politico, con trabajo de campo el 9 y el 10/11/2026. El 01/12/2026, Bloomberg y el Financial Times informaron de que el consejo del Foro Económico Mundial debe votar el 04/12 su elección para la presidencia del foro.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -230,6 +250,10 @@
         {
           "rotulo": "Cluster17",
           "url": "https://cluster17.com/sondage-exclusif-pour-politico-presidentielle-2027-le-bloc-central-toujours-en-quete-dun-candidat/"
+        },
+        {
+          "rotulo": "Euronews",
+          "url": "https://www.euronews.com/2026/12/01/outgoing-ecb-president-christine-lagarde-set-to-chair-the-world-economic-forum-reports-say"
         }
       ]
     },
@@ -259,7 +283,7 @@
       "nuanceInferida": false,
       "nascimento": "1986-08-23",
       "cargo": "Secretaria nacional de Les Écologistes",
-      "candidatura": "Candidata propia de Les Écologistes.",
+      "candidatura": "Candidata de Les Écologistes. El 30/11/2026 anunció un acuerdo de coalición con LFI para apoyar a Jean-Luc Mélenchon; los afiliados votan del 10 al 13/12/2026 y deciden si retira su candidatura.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -268,6 +292,10 @@
         {
           "rotulo": "Toute l'Europe",
           "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/"
+        },
+        {
+          "rotulo": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/marine-tondelier-annonce-que-les-ecologistes-ont-conclu-un-accord-avec-lfi-et-souhaite-faire-campagne-pour-que-jean-luc-melenchon-gagne-l-election-presidentielle_8307546.html"
         }
       ]
     }

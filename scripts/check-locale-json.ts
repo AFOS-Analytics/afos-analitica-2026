@@ -102,7 +102,8 @@ for (const { origem, prefixo, franca } of ALVOS) {
       // 02/07/2027 no perfil, a mesma data escrita de dois jeitos na mesma tela.
       // Acusa a data cuja ordem invertida é a do pt-BR no mesmo campo, e a que
       // só existe como mês/dia (segundo número acima de 12).
-      if (franca) {
+      // Campo `url` fora: o caminho /2026/12/01/ da Euronews parecia data (01/Dez/2026).
+      if (franca && !c.endsWith('.url')) {
         let vpt: any = pt
         for (const p of partes) vpt = vpt?.[p]
         const DATA = /\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/g
