@@ -42,6 +42,9 @@
  *     não lido" deixou de virar "OUTRO campo" na seção 10 (a amostra casa, ou
  *     sai "PODE SER ELA"). Ver `extrairComRecurso`.
  *
+ * 12. UNIVERSO DA LISTA (01/Dez/2026): lista publicável que não é intenção de
+ *     voto, ou que é de um subgrupo da população. Ver `universoDaLista`.
+ *
  * ⛔ País fixo: França. Nada aqui grava no banco, nem lê o Brasil ou os EUA.
  *    O único arquivo escrito é o cache local `.cache/fr-fichas-texto.json`.
  */
@@ -51,7 +54,7 @@ config({ path: '.env' })
 
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { coletarPesquisasFr, baixar, lerListagem, formaDaLista, URL_LISTAGEM } from '../lib/fr-polls/collect.mjs'
+import { coletarPesquisasFr, baixar, lerCsv, lerListagem, formaDaLista, URL_LISTAGEM } from '../lib/fr-polls/collect.mjs'
 import { listaPrincipalPorInstituto, mediaPorCandidato, duelosSegundoTurno, rodadaDe, type FrPollsData, type FrPesquisa, type MediaCandidato } from '../lib/fr/painel'
 import { estatisticasPorCandidato, type EstatCandidato } from '../lib/fr/candidatos'
 
@@ -230,6 +233,7 @@ async function main() {
   await publicadaSemFicha(V)
   await duelosNaWikipedia(V)
   await valoresNaFicha(V)
+  await universoDaLista(V)
 
   console.log('\n== LISTA PRINCIPAL POR INSTITUTO (como a tela vai mostrar com a coleta ao vivo)')
   for (const l of listaPrincipalPorInstituto(V.pesquisas, agora)) {
@@ -1095,6 +1099,118 @@ async function duelosNaWikipedia(V: FrPollsData) {
       : `   📰 DUELO SEM FICHA NEM RODADA NA BASE: ${quem} → listar ao André; entra sozinho com a ficha e a base · ${l.link}`)
   }
   console.log(`   ${unicos.size} duelo(s) na Wikipedia desde ${desde}: ${casados} na base, ${emPend} de ficha pendente`)
+}
+
+
+/**
+ * 🧭 12. UNIVERSO DA LISTA (criado 01/Dez/2026).
+ *
+ * A coleta confere número da ficha, instituto, soma e forma da lista. Nada disso
+ * vê DE QUEM é a resposta nem QUAL é a pergunta, e em 01/Dez/2026 duas das 420
+ * publicáveis estavam fora do universo da tela, com a ficha oficial conferida:
+ *  - 20260708_0709_cl_A (Cluster17/Le Point, 10228): a ficha pergunta "laquelle
+ *    souhaitez-vous voir gagner l'élection présidentielle", desejo de vitória e
+ *    não intenção de voto, sobre a população inteira (MieuxVoter#332, aberta);
+ *  - 20260201_0206_if_A (Ifop/Têtu, 10141): intenção de voto de 742 inscritos
+ *    LGBT+; a amostra que a base traz (10.196) é a da triagem.
+ * As duas são antigas e não tocam a média (30 dias) nem as contagens (45 dias);
+ * contam nas "listas que conferem", nas rodadas por instituto e no dataset.
+ *
+ * Duas leituras independentes:
+ *  (a) a BASE da pergunta que a própria MieuxVoter registra em polls.csv
+ *      (`sous_population1` a 3). Vocabulário FECHADO, medido em 01/Dez/2026:
+ *      435 das 437 listas têm só os valores daqui. Valor novo acusa, não passa;
+ *  (b) o TEXTO da ficha, com o mesmo DETECTOR_IV das pendentes: a ficha citada
+ *      tem de trazer a pergunta de intenção de voto da presidencial. Índice
+ *      primeiro, PDF quando o índice não arquivou (39 das 72, até setembro).
+ * 🧪 Controles: (a) toda lista da base tem linha em polls.csv e a coluna existe;
+ * (b) positivo, 90% das fichas trazem a pergunta; negativo, a 10228, lida
+ * SEM cache, não pode trazê-la. Um que falhe tira o valor da leitura dele.
+ * Só diz; tirar a lista da tela é da coleta, e mudar a coleta é decisão do André.
+ */
+const URL_POLLS = 'https://raw.githubusercontent.com/MieuxVoter/presidentielle2027/main/polls.csv'
+const BASE_ACEITA = new Set([
+  '', 'inscrits sur les listes electorales', 'personnes inscrites sur les listes electorales',
+  "inscrits sur les listes electorales, certains d'aller voter, exprimes", 'exprime une intention de vote', "certains d'aller voter",
+  "certains d'aller voter et ayant exprime une intention de vote", 'votants decides (base brute)', 'votants decides (base ponderee)',
+  'ayant exprime une intention de vote (effectif redresse)', 'comptant aller voter et ayant exprime une intention de vote', 'effectif utile',
+])
+const FICHA_NEGATIVA = { numero: '10228', caminho: '2026/juillet/10228-pres-barometre-cluster17-le-point-14-juillet' }
+const CACHE_CITADAS = '.cache/fr-fichas-citadas.json'
+/** Já relatadas ao André, aguardando decisão dele: continuam saindo, com o selo. */
+const JA_RELATADAS = new Map([['20260708_0709_cl_A', '01/12/2026'], ['20260201_0206_if_A', '01/12/2026']])
+
+async function universoDaLista(V: FrPollsData) {
+  const pub = V.pesquisas.filter((p) => p.publicavel)
+  console.log(`\n== UNIVERSO DA LISTA (a base da pergunta e a pergunta, nas ${pub.length} listas publicáveis)`)
+  const acusadas = new Map<string, string[]>()
+  const acusa = (id: string, m: string) => acusadas.set(id, [...(acusadas.get(id) ?? []), m])
+
+  // (a) a base da pergunta, em polls.csv
+  let baseVale = false
+  try {
+    const linhas = lerCsv(await baixar(URL_POLLS) as string) as Record<string, string>[]
+    const porId = new Map(linhas.map((l) => [l.poll_id, l]))
+    const semLinha = pub.filter((p) => !porId.has(p.pollId))
+    const coluna = linhas.length > 0 && ['sous_population1', 'sous_population2', 'sous_population3'].every((k) => k in linhas[0])
+    const inscritos = pub.filter((p) => /inscrit/i.test(porId.get(p.pollId)?.sous_population1 ?? '')).length
+    baseVale = coluna && !semLinha.length && inscritos > pub.length / 2
+    console.log(`   controle da base: ${pub.length - semLinha.length} de ${pub.length} listas com linha em polls.csv · ${inscritos} com "inscrits" na 1ª base${coluna ? '' : ' · COLUNA AUSENTE'} → ${baseVale ? 'CONFERE' : '⛔ SEM VALOR: nada abaixo vale como "todas de inscritos"'}`)
+    // Coluna ausente ou base sem "inscrits" em massa: acusar seria alarme falso em 420 listas (mutação de 01/Dez/2026).
+    if (coluna && inscritos > pub.length / 2) for (const p of pub) {
+      const l = porId.get(p.pollId)
+      if (!l) continue
+      const pops = [l.sous_population1, l.sous_population2, l.sous_population3].map((x) => normalizaTexto(x ?? '').trim())
+      const estranhas = pops.filter((x) => !BASE_ACEITA.has(x))
+      if (estranhas.length) acusa(p.pollId, `base da pergunta "${estranhas.join('" e "')}"${l.sous_echantillon1 ? ` (${[l.sous_echantillon1, l.sous_echantillon2].filter(Boolean).join(' e ')} pessoas; a amostra da tela é ${p.amostra})` : ''}`)
+      else if (!pops.some((x) => x.includes('inscrit'))) acusa(p.pollId, 'nenhuma das bases da pergunta fala de inscritos')
+    }
+  } catch (e) { console.log(`   controle da base: ⛔ SEM VALOR, polls.csv não lido (${e instanceof Error ? e.message : String(e)})`) }
+
+  // (b) a pergunta, no texto da ficha
+  const porFicha = new Map<string, FrPesquisa[]>()
+  for (const p of pub) if (p.ficha.numero) porFicha.set(p.ficha.numero, [...(porFicha.get(p.ficha.numero) ?? []), p])
+  let cache: Record<string, { pergunta: boolean; origem: string }> = {}
+  try { const c = JSON.parse(readFileSync(CACHE_CITADAS, 'utf8')); if (c.detector === CHAVE_DETECTOR) cache = c.fichas } catch { /* primeira rodada */ }
+  const fila = [...porFicha.entries()], naoLidas: string[] = []
+  const pergunta = new Map<string, boolean>()
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (let x = fila.shift(); x; x = fila.shift()) {
+      const [n, ps] = x
+      const url = ps[0].ficha.url ?? ''
+      // O cache é por ARQUIVO: a Commission já trocou o PDF de uma ficha de lugar.
+      const loc = await fetch(url, { redirect: 'manual', headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(20_000) }).then((r) => r.headers.get('location') ?? '').catch(() => '')
+      const cam = loc.match(/\/notices\/files\/notices\/(\d{4}\/[^/]+\/[^/]+)\.pdf$/i)?.[1]
+      if (!cam) { naoLidas.push(`${n} (sem PDF)`); continue }
+      if (!cache[cam]) {
+        const t = await textoDaFicha(url)
+        if ('erro' in t) { naoLidas.push(`${n} (${t.erro})`); continue }
+        let achou = detectar(t.texto).intencao
+        // Em layout a pergunta quebra entre colunas (OpinionWay): relê em ordem de leitura antes de acusar.
+        if (!achou) { const b = await textoDoPdf(cam, 'leitura'); if (typeof b === 'string') achou = detectar(b).intencao }
+        cache[cam] = { pergunta: achou, origem: t.origem }
+      }
+      pergunta.set(n, cache[cam].pergunta)
+    }
+  }))
+  try { writeFileSync(CACHE_CITADAS, JSON.stringify({ detector: CHAVE_DETECTOR, fichas: cache }, null, 1)) } catch { /* cache é conveniência */ }
+  const neg = await textoDoPdf(FICHA_NEGATIVA.caminho, 'leitura')
+  const negOk = typeof neg === 'string' && /souhaitez-vous voir gagner/.test(normalizaTexto(neg)) && !detectar(neg).intencao
+  const com = [...pergunta.values()].filter(Boolean).length
+  // 71 de 72 em 01/Dez/2026. Com metade, um detector meio cego passava e acusava 32 fichas boas (mutação).
+  const textoVale = negOk && com >= porFicha.size * 0.9
+  console.log(`   controle da pergunta: ${com} de ${porFicha.size} fichas citadas trazem a intenção de voto · negativo (${FICHA_NEGATIVA.numero}, lida sem cache): ${negOk ? 'não traz' : 'FALHOU'} → ${textoVale ? 'CONFERE' : '⛔ SEM VALOR: nada abaixo vale como "todas perguntam o voto"'}`)
+  if (naoLidas.length) console.log(`   ⏳ ${naoLidas.length} ficha(s) não lida(s), ler à mão: ${naoLidas.join(' · ')}`)
+  if (textoVale) for (const [n, tem] of pergunta) if (!tem) for (const p of porFicha.get(n) ?? []) acusa(p.pollId, `a ficha ${n} não traz a pergunta de intenção de voto da presidencial`)
+
+  if (!acusadas.size) console.log(baseVale && textoVale ? '   ✓ todas de inscritos e todas com a pergunta de intenção de voto' : '   nenhuma acusada, mas com leitura SEM VALOR acima')
+  for (const [id, ms] of acusadas) {
+    const p = pub.find((x) => x.pollId === id) as FrPesquisa
+    const dias = Math.floor((agora.getTime() - Date.parse(p.campo.fim)) / DIA)
+    const dito = JA_RELATADAS.get(id)
+    console.log(`   ⚠️ FORA DO UNIVERSO: ${id} ${p.instituto}/${p.cliente} · campo até ${p.campo.fim} · ficha ${p.ficha.numero} · ${ms.join(' · ')}`)
+    console.log(`      ↳ ${dias <= 45 ? `❗ DENTRO DA JANELA (${dias} dias): está na ${dias <= 30 ? 'média e nas contagens' : 'contagem'} da tela, avisar o André AGORA` : 'fora da média e das contagens; conta nas listas que conferem, nas rodadas por instituto e no dataset'}${dito ? ` · já relatada em ${dito}, aguarda a decisão do André` : ' · listar ao André'}`)
+  }
 }
 
 main().catch((e) => { console.error(e); process.exit(1) })
