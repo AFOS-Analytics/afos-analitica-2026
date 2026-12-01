@@ -25,7 +25,8 @@ const R = JSON.parse(readFileSync(join(OUT, 'data', 'fr-2027-case-summary.json')
 // 1.5.1 (20/Nov/2026, noite): séries até 20/Nov; ficha pendente 10392 (Ifop-Fiducial/Sud Radio); manchetes do dia; sem mudança de método
 // 1.5.2 (21/Nov/2026, noite): séries até 21/Nov; Ruffin retira a candidatura (manchetes); sem mudança de método
 // 1.5.9 (29/Nov/2026): mesmos dados da 1.5.8; README, DATASHEET e CITATION.cff passam a citar o DOI do Harvard Dataverse
-const VERSAO = '1.5.10'
+// 1.5.11 (01/Dez/2026): publicável passa a exigir pergunta feita aos inscritos (polls.csv); saem 2 listas, 10228 e 10141; séries até 01/Dez
+const VERSAO = '1.5.11'
 // DOI do deposito no Harvard Dataverse, reservado em 29/Nov/2026 (scripts/harvard-fr2027.mjs).
 // A citacao nao nomeia versao: o DOI resolve para a ultima.
 const DOI = '10.7910/DVN/ILV2NZ'
@@ -94,7 +95,7 @@ Live panel: [afos-analytics.com/en/dashboard/fr](https://www.afos-analytics.com/
 |---|---|
 | **Market, Polymarket** | ${totalMercado} price observations in 4 books, from ${R.markets.series_starts_utc.slice(0, 16)} UTC |
 | **Market, Kalshi** | ${K.rows} price observations in the win book (\`${K.event}\`), from ${K.from?.slice(0, 16)} UTC, plus the log of all ${K.captures} captures |
-| **Polls** | ${P.lists} voting-intention lists; ${P.publishable_lists} of them pass the official-notice check, from ${P.pollsters} pollsters, fieldwork ${P.fieldwork_from} to ${P.fieldwork_to}: ${P.first_round_lists} first-round lists and ${P.runoff_matchups} runoff matchups |
+| **Polls** | ${P.lists} voting-intention lists; ${P.publishable_lists} of them are publishable (official notice, sum, shape and registered-voter checks), from ${P.pollsters} pollsters, fieldwork ${P.fieldwork_from} to ${P.fieldwork_to}: ${P.first_round_lists} first-round lists and ${P.runoff_matchups} runoff matchups |
 | **Press** | ${R.press.rows} headlines from a fixed list of ${R.press.outlets_on_list} French outlets, in ${R.press.daily_records} daily ${R.press.daily_records === 1 ? "record" : "records"} |
 | **Reference** | pollster table: 2022 first-round error against the official result, and formal actions by the Commission des sondages |
 
@@ -123,7 +124,9 @@ Source: Kalshi (kalshi.com), market \`${K.event}\`.
 
 ### Polls
 
-\`polls/fr-voting-intentions.csv\` has one row per candidate per list. Each list is checked against the official notice listing of the **Commission des sondages** (tag 2027-Présidentielle): the notice number must exist and name the same pollster. \`notice_check\` says the outcome (\`matches\`, \`mismatch\`, \`no-notice-cited\`, \`not-on-2027-listing\`), and \`publishable\` is true only when the notice matches, the list sums to 97 to 103 and it has the shape of a presidential list (first round: 6 names or more; runoff: 2). Lists that fail stay in the file with \`publishable\` false; those whose notice check fails are also listed with the reason in \`polls/fr-notice-mismatches.csv\`. \`polls/fr-pending-notices.csv\` lists official notices with voting intentions that the source has not structured yet.
+\`polls/fr-voting-intentions.csv\` has one row per candidate per list. Each list is checked against the official notice listing of the **Commission des sondages** (tag 2027-Présidentielle): the notice number must exist and name the same pollster. \`notice_check\` says the outcome (\`matches\`, \`mismatch\`, \`no-notice-cited\`, \`not-on-2027-listing\`), and \`publishable\` is true only when the notice matches, the list sums to 97 to 103, it has the shape of a presidential list (first round: 6 names or more; runoff: 2) and, since v1.5.11, the question was put to registered voters (first question base in the source's \`polls.csv\`). Lists that fail stay in the file with \`publishable\` false; those whose notice check fails are also listed with the reason in \`polls/fr-notice-mismatches.csv\`. \`polls/fr-pending-notices.csv\` lists official notices with voting intentions that the source has not structured yet.
+
+**Erratum (v1.5.11, 01 Dec 2026).** Two lists that versions up to 1.5.10 carried as \`publishable\` true are now false. Their rows and figures are unchanged. \`20260708_0709_cl_A\` (Cluster17 for Le Point, notice 10228) asks whom respondents wish to see win, put to the general population, not a voting intention (MieuxVoter/presidentielle2027#332). \`20260201_0206_if_A\` (IFOP for Têtu, notice 10141) measures 742 LGBT+ registered voters; the sample size in the source, 10,196, is another base of that notice. Both keep \`notice_check\` \`matches\`. Version 1.0 on Harvard Dataverse (same data as v1.5.9) still carries both as publishable.
 
 Resolved case: the four IFOP/LCI lists with fieldwork 27 to 29 Oct cited notice 10352 until 16 Nov 2026. The Commission first posted that notice as the file \`10352-pres-iv-ifop-lci-3-novembre.pdf\` on 04 Nov and republished it as \`10351-pres-iv-ifop-lci-3-novembre.pdf\` on 05 Nov; on the listing, 10352 is a different survey. Since 16 Nov 2026 the source cites 10351 (MieuxVoter/presidentielle2027#347), and the four lists are checked and publishable. Earlier versions of this bundle flag them \`mismatch\`.
 
@@ -147,13 +150,14 @@ Todo preço e toda pesquisa deste pacote foram registrados **antes da urna**. O 
 |---|---|
 | **Mercado, Polymarket** | ${totalMercado} observações de preço em 4 livros (vencer, mais votado no 1º turno, vai ao 2º turno, estará na cédula), desde ${R.markets.series_starts_utc.slice(0, 16)} UTC |
 | **Mercado, Kalshi** | ${K.rows} observações de preço no livro de vitória, desde ${K.from?.slice(0, 16)} UTC, mais o diário das ${K.captures} capturas |
-| **Pesquisas** | ${P.lists} listas de intenção de voto; ${P.publishable_lists} delas passam na conferência com a ficha oficial da Commission des sondages, de ${P.pollsters} institutos, campo de ${P.fieldwork_from} a ${P.fieldwork_to} |
+| **Pesquisas** | ${P.lists} listas de intenção de voto; ${P.publishable_lists} delas são publicáveis (conferência da ficha oficial da Commission des sondages, da soma, da forma e da base de inscritos), de ${P.pollsters} institutos, campo de ${P.fieldwork_from} a ${P.fieldwork_to} |
 | **Imprensa** | ${R.press.rows} manchetes de uma lista fixa de ${R.press.outlets_on_list} veículos franceses |
 
 - Os dois livros de mercado **nunca são somados nem tirados em média**: taxas, liquidez e quem negocia são diferentes, e a distância entre eles é uma medição própria. O volume da Kalshi é contado em contratos; ao valor de face de US$ 1 por contrato, vira volume nocional em dólares, a mesma convenção do \`volume_usd\` da Polymarket (contratos do lado tomador x US$ 1, não o dinheiro pago; conferido em 24/11/2026). Os dois aparecem lado a lado e nunca somados.
 - O pacote **não subtrai** preço de pesquisa. O mercado paga **vencer a eleição**; a pesquisa mede **intenção de voto no 1º turno**. São grandezas diferentes, e a diferença não teria unidade.
 - Desde 12/11/2026, por volta das 15:50 UTC, o preço da Polymarket é gravado com 2 casas decimais (antes, de 0,1 em 0,1 ponto), e o livro de vitória guarda até 80 contratos (antes, os 20 maiores).
 - Lista que não passa na conferência fica no arquivo, marcada com o motivo.
+- **Errata (v1.5.11, 01/12/2026):** duas listas que eram publicáveis até a v1.5.10 deixam de ser; as linhas e os números não mudam. A \`20260708_0709_cl_A\` (Cluster17/Le Point, ficha 10228) pergunta quem a pessoa deseja que vença, à população geral. A \`20260201_0206_if_A\` (IFOP/Têtu, ficha 10141) mede 742 eleitores inscritos LGBT+. A versão 1.0 no Harvard Dataverse ainda traz as duas como publicáveis.
 - Pesquisas da base aberta da [Mieux Voter](https://github.com/MieuxVoter/presidentielle2027) (licença MIT). Dados sob CC BY 4.0. Nada aqui é convite a apostar.
 
 ## Español
@@ -164,13 +168,14 @@ Todo precio y toda encuesta de este paquete se registraron **antes de la votaci�
 |---|---|
 | **Mercado, Polymarket** | ${totalMercado} observaciones de precio en 4 libros (ganar, más votado en la 1ª vuelta, pasa a la 2ª vuelta, estará en la papeleta), desde ${R.markets.series_starts_utc.slice(0, 16)} UTC |
 | **Mercado, Kalshi** | ${K.rows} observaciones de precio en el libro de victoria, desde ${K.from?.slice(0, 16)} UTC, más el registro de las ${K.captures} capturas |
-| **Encuestas** | ${P.lists} listas de intención de voto; ${P.publishable_lists} de ellas pasan el cotejo con la ficha oficial de la Commission des sondages, de ${P.pollsters} encuestadoras, campo de ${P.fieldwork_from} a ${P.fieldwork_to} |
+| **Encuestas** | ${P.lists} listas de intención de voto; ${P.publishable_lists} de ellas son publicables (cotejo de la ficha oficial de la Commission des sondages, de la suma, de la forma y de la base de inscritos), de ${P.pollsters} encuestadoras, campo de ${P.fieldwork_from} a ${P.fieldwork_to} |
 | **Prensa** | ${R.press.rows} titulares de una lista fija de ${R.press.outlets_on_list} medios franceses |
 
 - Los dos libros de mercado **nunca se suman ni se promedian**: comisiones, liquidez y quién negocia son distintos, y la distancia entre ellos es una medición en sí. El volumen de Kalshi se cuenta en contratos; al valor nominal de 1 USD por contrato, es volumen nocional en dólares, la misma convención del \`volume_usd\` de Polymarket (contratos del lado tomador x 1 USD, no el dinero pagado; verificado el 24/11/2026). Los dos aparecen lado a lado y nunca se suman.
 - El paquete **no resta** precio de encuesta. El mercado paga **ganar la elección**; la encuesta mide **intención de voto en la 1ª vuelta**. Son magnitudes distintas, y la diferencia no tendría unidad.
 - Desde el 12/11/2026, hacia las 15:50 UTC, el precio de Polymarket se guarda con 2 decimales (antes, de 0,1 en 0,1 punto), y el libro de victoria guarda hasta 80 contratos (antes, los 20 mayores).
 - La lista que no pasa el cotejo queda en el archivo, marcada con el motivo.
+- **Errata (v1.5.11, 01/12/2026):** dos listas que eran publicables hasta la v1.5.10 dejan de serlo; las filas y las cifras no cambian. La \`20260708_0709_cl_A\` (Cluster17/Le Point, ficha 10228) pregunta quién desea la persona que gane, a la población general. La \`20260201_0206_if_A\` (IFOP/Têtu, ficha 10141) mide a 742 electores inscritos LGBT+. La versión 1.0 en Harvard Dataverse todavía trae las dos como publicables.
 - Encuestas de la base abierta de [Mieux Voter](https://github.com/MieuxVoter/presidentielle2027) (licencia MIT). Datos bajo CC BY 4.0. Nada aquí es una invitación a apostar.
 
 ## Files
