@@ -1122,6 +1122,9 @@ async function duelosNaWikipedia(V: FrPollsData) {
  *  (a) a BASE da pergunta que a própria MieuxVoter registra em polls.csv
  *      (`sous_population1` a 3). Vocabulário FECHADO, medido em 01/Dez/2026:
  *      435 das 437 listas têm só os valores daqui. Valor novo acusa, não passa;
+ *      desde 02/Dez/2026, valor novo com a 1ª base de inscritos sai como
+ *      ❓ VOCABULÁRIO NOVO, uma linha por ficha: é para ler a base na ficha, não
+ *      alarme de universo (a trava da coleta já tira a 1ª base sem inscritos);
  *  (b) o TEXTO da ficha, com o mesmo DETECTOR_IV das pendentes: a ficha citada
  *      tem de trazer a pergunta de intenção de voto da presidencial. Índice
  *      primeiro, PDF quando o índice não arquivou (39 das 72, até setembro).
@@ -1137,6 +1140,8 @@ const BASE_ACEITA = new Set([
   "inscrits sur les listes electorales, certains d'aller voter, exprimes", 'exprime une intention de vote', "certains d'aller voter",
   "certains d'aller voter et ayant exprime une intention de vote", 'votants decides (base brute)', 'votants decides (base ponderee)',
   'ayant exprime une intention de vote (effectif redresse)', 'comptant aller voter et ayant exprime une intention de vote', 'effectif utile',
+  // 02/Dez/2026, Ifop 10405 (13 listas): a mesma base sem o "et"; a ficha diz "Base : Ensemble des personnes inscrites".
+  "certains d'aller voter ayant exprime une intention de vote",
 ])
 const FICHA_NEGATIVA = { numero: '10228', caminho: '2026/juillet/10228-pres-barometre-cluster17-le-point-14-juillet' }
 const CACHE_CITADAS = '.cache/fr-fichas-citadas.json'
@@ -1146,6 +1151,7 @@ async function universoDaLista(V: FrPollsData) {
   console.log(`\n== UNIVERSO DA LISTA (a base da pergunta e a pergunta, nas ${pub.length} listas publicáveis)`)
   for (const p of V.pesquisas as (FrPesquisa & { foraDoUniverso?: string })[]) if (p.foraDoUniverso) console.log(`   🔒 retida pela coleta: ${p.pollId} ${p.instituto}/${p.cliente} · ficha ${p.ficha.numero ?? 'sem número'} · ${p.foraDoUniverso}`)
   const acusadas = new Map<string, string[]>()
+  const vocab = new Map<string, FrPesquisa[]>()
   const acusa = (id: string, m: string) => acusadas.set(id, [...(acusadas.get(id) ?? []), m])
 
   // (a) a base da pergunta, em polls.csv
@@ -1164,7 +1170,11 @@ async function universoDaLista(V: FrPollsData) {
       if (!l) continue
       const pops = [l.sous_population1, l.sous_population2, l.sous_population3].map((x) => normalizaTexto(x ?? '').trim())
       const estranhas = pops.filter((x) => !BASE_ACEITA.has(x))
-      if (estranhas.length) acusa(p.pollId, `base da pergunta "${estranhas.join('" e "')}"${l.sous_echantillon1 ? ` (${[l.sous_echantillon1, l.sous_echantillon2].filter(Boolean).join(' e ')} pessoas; a amostra da tela é ${p.amostra})` : ''}`)
+      // 02/Dez/2026: a grafia nova da 10405 deu 13 alarmes "FORA DO UNIVERSO" falsos. Com a 1ª base de inscritos, é vocabulário a ler.
+      if (estranhas.length && pops[0].includes('inscrit')) {
+        const k = `${p.ficha.numero ?? 'sem ficha'}|${estranhas.join('" e "')}`
+        vocab.set(k, [...(vocab.get(k) ?? []), p])
+      } else if (estranhas.length) acusa(p.pollId, `base da pergunta "${estranhas.join('" e "')}"${l.sous_echantillon1 ? ` (${[l.sous_echantillon1, l.sous_echantillon2].filter(Boolean).join(' e ')} pessoas; a amostra da tela é ${p.amostra})` : ''}`)
       else if (!pops.some((x) => x.includes('inscrit'))) acusa(p.pollId, 'nenhuma das bases da pergunta fala de inscritos')
     }
   } catch (e) { console.log(`   controle da base: ⛔ SEM VALOR, polls.csv não lido (${e instanceof Error ? e.message : String(e)})`) }
@@ -1205,7 +1215,13 @@ async function universoDaLista(V: FrPollsData) {
   if (naoLidas.length) console.log(`   ⏳ ${naoLidas.length} ficha(s) não lida(s), ler à mão: ${naoLidas.join(' · ')}`)
   if (textoVale) for (const [n, tem] of pergunta) if (!tem) for (const p of porFicha.get(n) ?? []) acusa(p.pollId, `a ficha ${n} não traz a pergunta de intenção de voto da presidencial`)
 
-  if (!acusadas.size) console.log(baseVale && textoVale ? '   ✓ todas de inscritos e todas com a pergunta de intenção de voto' : '   nenhuma acusada, mas com leitura SEM VALOR acima')
+  for (const [k, ps] of vocab) {
+    const [n, valor] = k.split('|')
+    const fim = ps.reduce((m, p) => (p.campo.fim > m ? p.campo.fim : m), '')
+    const dias = Math.floor((agora.getTime() - Date.parse(fim)) / DIA)
+    console.log(`   ❓ VOCABULÁRIO NOVO na base da pergunta (a 1ª base é de inscritos): ficha ${n} · ${ps[0].instituto}/${ps[0].cliente} · ${ps.length} lista(s) · "${valor}" → ler a base na ficha; sendo de inscritos, acrescentar a BASE_ACEITA${dias <= 45 ? ` · na tela (campo até ${fim})` : ''}`)
+  }
+  if (!acusadas.size && !vocab.size) console.log(baseVale && textoVale ? '   ✓ todas de inscritos e todas com a pergunta de intenção de voto' : '   nenhuma acusada, mas com leitura SEM VALOR acima')
   for (const [id, ms] of acusadas) {
     const p = pub.find((x) => x.pollId === id) as FrPesquisa
     const dias = Math.floor((agora.getTime() - Date.parse(p.campo.fim)) / DIA)
