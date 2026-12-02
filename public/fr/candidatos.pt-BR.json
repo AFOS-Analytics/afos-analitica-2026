@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "grade": {
     "nota": "Blocos da grade oficial do Ministério do Interior francês (circular de 02/02/2026, anexo 3), aplicada ao partido de cada candidato. O Conselho de Estado confirmou a grade em 27/02/2026 (decisão nº 512694). O AFOS não classifica candidato: reproduz a classificação oficial.",
     "fontes": [
@@ -176,7 +176,7 @@
       "nuanceInferida": false,
       "nascimento": "1989-03-16",
       "cargo": "Primeiro-ministro em 2024; secretário-geral do Renaissance",
-      "candidatura": "Declarado em 22/05/2026. Em 30/11/2026, jantou com Édouard Philippe, David Lisnard e Bruno Retailleau a convite de Gérard Larcher, presidente do Senado. Segundo Larcher, as divergências entre os quatro sobre o método para escolher um só candidato permanecem.",
+      "candidatura": "Declarado em 22/05/2026. Em 30/11/2026, jantou com Édouard Philippe, David Lisnard e Bruno Retailleau a convite de Gérard Larcher, presidente do Senado. Segundo Larcher, as divergências entre os quatro sobre o método para escolher um só candidato permanecem. Em 02/12/2026, disse que os candidatos têm até o Natal para escolher um método de desempate.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -189,6 +189,10 @@
         {
           "rotulo": "franceinfo",
           "url": "https://www.franceinfo.fr/elections/a-ce-stade-les-divergences-demeurent-gerard-larcher-dresse-un-constat-d-echec-apres-le-diner-qu-il-a-organise-entre-les-candidats-du-centre-et-de-la-droite-a-la-presidentielle_8307084.html"
+        },
+        {
+          "rotulo": "LCP",
+          "url": "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne"
         }
       ]
     },

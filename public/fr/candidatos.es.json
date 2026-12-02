@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "grade": {
     "nota": "Bloques de la grilla oficial del Ministerio del Interior francés (circular del 02/02/2026, anexo 3), aplicada al partido de cada candidato. El Consejo de Estado confirmó la grilla el 27/02/2026 (decisión nº 512694). El AFOS no clasifica candidatos: reproduce la clasificación oficial.",
     "fontes": [
@@ -176,7 +176,7 @@
       "nuanceInferida": false,
       "nascimento": "1989-03-16",
       "cargo": "Primer ministro en 2024; secretario general de Renaissance",
-      "candidatura": "Declarado el 22/05/2026. El 30/11/2026 cenó con Édouard Philippe, David Lisnard y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen.",
+      "candidatura": "Declarado el 22/05/2026. El 30/11/2026 cenó con Édouard Philippe, David Lisnard y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen. El 02/12/2026 dijo que los candidatos tienen hasta Navidad para elegir un método de desempate.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -189,6 +189,10 @@
         {
           "rotulo": "franceinfo",
           "url": "https://www.franceinfo.fr/elections/a-ce-stade-les-divergences-demeurent-gerard-larcher-dresse-un-constat-d-echec-apres-le-diner-qu-il-a-organise-entre-les-candidats-du-centre-et-de-la-droite-a-la-presidentielle_8307084.html"
+        },
+        {
+          "rotulo": "LCP",
+          "url": "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne"
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "grade": {
     "nota": "Blocs from the official grid of the French Interior Ministry (circular of 02/02/2026, annex 3), applied to each candidate's party. The Conseil d'État upheld the grid on 02/27/2026 (decision no. 512694). AFOS does not classify candidates: it reproduces the official classification.",
     "fontes": [
@@ -176,7 +176,7 @@
       "nuanceInferida": false,
       "nascimento": "1989-03-16",
       "cargo": "Prime minister in 2024; secretary-general of Renaissance",
-      "candidatura": "Declared on 05/22/2026. On 11/30/2026, he had dinner with Édouard Philippe, David Lisnard, and Bruno Retailleau at the invitation of Gérard Larcher, president of the Senate. According to Larcher, the differences among the four over the method for choosing a single candidate remain.",
+      "candidatura": "Declared on 05/22/2026. On 11/30/2026, he had dinner with Édouard Philippe, David Lisnard, and Bruno Retailleau at the invitation of Gérard Larcher, president of the Senate. According to Larcher, the differences among the four over the method for choosing a single candidate remain. On 12/02/2026, he said the candidates have until Christmas to choose a tie-break method.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -189,6 +189,10 @@
         {
           "rotulo": "franceinfo",
           "url": "https://www.franceinfo.fr/elections/a-ce-stade-les-divergences-demeurent-gerard-larcher-dresse-un-constat-d-echec-apres-le-diner-qu-il-a-organise-entre-les-candidats-du-centre-et-de-la-droite-a-la-presidentielle_8307084.html"
+        },
+        {
+          "rotulo": "LCP",
+          "url": "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne"
         }
       ]
     },
