@@ -1,0 +1,8 @@
+{
+  "motivo": "ficha pendente saiu da lista porque a base MieuxVoter estruturou a pesquisa dela; a lista de pendentes e um retrato do dia, nao uma serie",
+  "trilha": "lib/fr-polls/collect.mjs",
+  "explicacao": "Na v1.5.11 (01/Dez/2026) havia 1 ficha pendente: 10404 (Cluster17/Politico, campo 24-26/11). Em 02/Dez a base estruturou a 10404 (MieuxVoter PR #377, 5 listas de 1o turno) e a 10405 (Ifop-Fiducial para LCI, Le Figaro e Sud Radio, campo 27-30/11, PR #378, 7 listas e 6 duelos), que passaram a polls/fr-voting-intentions.csv como publicaveis (57 de 57 e 84 de 84 valores conferidos na ficha). A 10406 (OpinionWay para RCF-La Vie, campo 25-26/11) tem a pergunta de intencao de voto no texto, mas nao tem o selo no rotulo, e esta lista le o rotulo: nao entra nela. Pendentes agora: 0. Delta: -1.",
+  "arquivos": {
+    "polls/fr-pending-notices.csv": -1
+  }
+}
