@@ -62,6 +62,15 @@ const T = {
   },
 }
 
+/** Dia de publicação por país. Sem entrada, vale o de `T` (Brasil e EUA, segundas). */
+const CADENCIA_POR_PAIS: Record<string, Partial<Record<'pt-BR' | 'en' | 'es', { badge: string; subtitle: string }>>> = {
+  fr: {
+    'pt-BR': { badge: 'Semanal · Quintas', subtitle: 'Leitura técnica semanal · Toda quinta' },
+    en: { badge: 'Weekly · Thursdays', subtitle: 'Weekly technical reading · Every Thursday' },
+    es: { badge: 'Semanal · Jueves', subtitle: 'Lectura técnica semanal · Todos los jueves' },
+  },
+}
+
 function formatDateShort(dateIso: string, locale: 'pt-BR' | 'en' | 'es'): string {
   const parts = dateIso.split('-').map(Number)
   if (parts.length !== 3 || parts.some(Number.isNaN)) return dateIso
@@ -94,6 +103,8 @@ export function AfosTradeoffHeroCard({ country = 'br', semContainer = false, soC
   const { locale } = useTranslation()
   const tKey = (locale === 'en' || locale === 'es' ? locale : 'pt-BR') as keyof typeof T
   const t = T[tKey]
+  // Cadência por país (03/Dez/2026): a França sai às QUINTAS; o rótulo fixo dizia "Segundas" no painel da França.
+  const cad = { ...t, ...(CADENCIA_POR_PAIS[country]?.[tKey] ?? {}) }
 
   /**
    * ⚠️ O cartão nasceu na LANDING, onde ele mesmo precisa criar a coluna, por
@@ -177,10 +188,10 @@ export function AfosTradeoffHeroCard({ country = 'br', semContainer = false, soC
                 {t.eyebrow}
               </span>
               <span className={`text-xs font-semibold text-dark uppercase tracking-wider px-2 py-0.5 ${c.pilula} rounded whitespace-nowrap`}>
-                {t.badge}
+                {cad.badge}
               </span>
             </div>
-            <span className="text-sm text-gray-700 italic md:ml-auto">{t.subtitle}</span>
+            <span className="text-sm text-gray-700 italic md:ml-auto">{cad.subtitle}</span>
           </div>
           <p className="text-sm text-gray-800 leading-snug mb-2">
             <strong className="text-dark">{t.prePrimeiraTitle} {dateShort}.</strong> {t.prePrimeiraDesc}
@@ -220,7 +231,7 @@ export function AfosTradeoffHeroCard({ country = 'br', semContainer = false, soC
               {t.eyebrow}
             </span>
             <span className={`text-xs font-semibold text-dark uppercase tracking-wider px-2 py-0.5 ${c.pilula} rounded whitespace-nowrap`}>
-              {t.badge}
+              {cad.badge}
             </span>
           </div>
           <span className="text-sm text-gray-700">
