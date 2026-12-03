@@ -28,7 +28,8 @@ const R = JSON.parse(readFileSync(join(OUT, 'data', 'fr-2027-case-summary.json')
 // 1.5.11 (01/Dez/2026): publicável passa a exigir pergunta feita aos inscritos (polls.csv); saem 2 listas, 10228 e 10141; séries até 01/Dez
 // 1.5.12 (02/Dez/2026): séries até 02/Dez; entram Cluster17/Politico 10404 e Ifop/LCI, Le Figaro, Sud Radio 10405 (18 listas); sem mudança de método
 // 1.5.13 (03/Dez/2026): séries de mercado e imprensa até 03/Dez; pesquisas sem mudança; sem mudança de método
-const VERSAO = '1.5.13'
+// 1.5.14 (03/Dez/2026): notice_url no endereço novo da Commission (sem /notices/; os antigos dão 404); Kalshi até 03/Dez noite; sem mudança de método
+const VERSAO = '1.5.14'
 // DOI do deposito no Harvard Dataverse, reservado em 29/Nov/2026 (scripts/harvard-fr2027.mjs).
 // A citacao nao nomeia versao: o DOI resolve para a ultima.
 const DOI = '10.7910/DVN/ILV2NZ'
