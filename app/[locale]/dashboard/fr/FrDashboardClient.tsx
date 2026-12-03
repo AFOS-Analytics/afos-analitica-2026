@@ -270,9 +270,10 @@ function Conteudo(props: FrDashboardProps) {
             `public/fr/analise.*.json`) saiu da tela: envelhecia sozinho à
             meia-noite UTC, e a leitura cruzada da semana é das edições. Os JSON
             ficam no repositório; voltar é recolocar esta linha.
-            O Tradeoff só aparece com edição publicada (№1 em 26/11). */}
-        <AfosTradeoffHeroCard country="fr" semContainer soComEdicao />
+            O Tradeoff só aparece com edição publicada (№1 em 26/11).
+            03/Dez/2026 (decisão do André): a Weekly vem ANTES do Tradeoff. */}
         <AfosWeeklyHeroCard country="fr" semContainer />
+        <AfosTradeoffHeroCard country="fr" semContainer soComEdicao />
         <FrIntroCard />
 
         {silencio.silencio && silencio.turno && silencio.ate ? (
