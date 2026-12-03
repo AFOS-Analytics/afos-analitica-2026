@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-03T19:15:17.360Z",
+  "geradoEm": "2026-12-03T20:02:54.873Z",
   "observacao": "geradoEm usa o registro mais recente do banco, nao o relogio da maquina, para o backup ser reproduzivel e o diff ficar vazio quando nada mudou",
   "repositorioPublico": true,
   "tabelasExcluidasPorConterDadoPessoal": {
@@ -16,8 +16,8 @@
     "llmRun": "pode conter prompt com dado de usuário",
     "modelOutput": "pode conter resposta sobre dado de usuário"
   },
-  "totalLinhas": 202245,
-  "totalBytesComprimidos": 18789504,
+  "totalLinhas": 202289,
+  "totalBytesComprimidos": 18821647,
   "arquivos": [
     {
       "arquivo": "marketPrice/2026-04.csv.gz",
@@ -69,15 +69,15 @@
     },
     {
       "arquivo": "marketPrice/2026-12.csv.gz",
-      "linhas": 4120,
-      "sha256": "e05f06f1b61c275a",
-      "bytesGz": 225019
+      "linhas": 4130,
+      "sha256": "83c834a4c71de3e3",
+      "bytesGz": 225772
     },
     {
       "arquivo": "marketOutcome/2026-04.csv.gz",
       "linhas": 171,
-      "sha256": "1a2549bd97de61bb",
-      "bytesGz": 8687
+      "sha256": "8810c0203f7f83cd",
+      "bytesGz": 8685
     },
     {
       "arquivo": "marketOutcome/2026-05.csv.gz",
@@ -94,8 +94,8 @@
     {
       "arquivo": "marketOutcome/2026-07.csv.gz",
       "linhas": 60,
-      "sha256": "f67e634c4449866d",
-      "bytesGz": 2611
+      "sha256": "5bf9eb565a8009f2",
+      "bytesGz": 2614
     },
     {
       "arquivo": "marketOutcome/2026-08.csv.gz",
@@ -112,8 +112,8 @@
     {
       "arquivo": "marketOutcome/2026-10.csv.gz",
       "linhas": 4,
-      "sha256": "f879477ce7fd52d6",
-      "bytesGz": 413
+      "sha256": "93eb0157e3dcdbcd",
+      "bytesGz": 409
     },
     {
       "arquivo": "marketOutcome/2026-11.csv.gz",
@@ -130,8 +130,8 @@
     {
       "arquivo": "market/2026-04.csv.gz",
       "linhas": 18,
-      "sha256": "a4db6f534d470bd1",
-      "bytesGz": 1827
+      "sha256": "49e4104619abc6be",
+      "bytesGz": 1828
     },
     {
       "arquivo": "market/2026-06.csv.gz",
@@ -166,8 +166,8 @@
     {
       "arquivo": "marketEvent/2026-07.csv.gz",
       "linhas": 15,
-      "sha256": "e899b44c03cf662d",
-      "bytesGz": 1181
+      "sha256": "76f3cad9796b9048",
+      "bytesGz": 1182
     },
     {
       "arquivo": "marketEvent/2026-11.csv.gz",
@@ -357,9 +357,9 @@
     },
     {
       "arquivo": "analysisReport/2026-12.csv.gz",
-      "linhas": 8,
-      "sha256": "4b079d3fa8450d6a",
-      "bytesGz": 53591
+      "linhas": 10,
+      "sha256": "08dd411050922343",
+      "bytesGz": 82696
     },
     {
       "arquivo": "crossSignalLink.csv.gz",
@@ -381,9 +381,9 @@
     },
     {
       "arquivo": "kalshiPreco/2026-12.csv.gz",
-      "linhas": 2015,
-      "sha256": "136714543eb1992e",
-      "bytesGz": 137178
+      "linhas": 2046,
+      "sha256": "7a0a770d8cc44c0b",
+      "bytesGz": 139429
     },
     {
       "arquivo": "kalshiCaptura/2026-11.csv.gz",
@@ -393,9 +393,9 @@
     },
     {
       "arquivo": "kalshiCaptura/2026-12.csv.gz",
-      "linhas": 135,
-      "sha256": "05c4f24d505aec4c",
-      "bytesGz": 4881
+      "linhas": 136,
+      "sha256": "9303cf3734865520",
+      "bytesGz": 4916
     }
   ]
 }
