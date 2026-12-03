@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "grade": {
     "nota": "Blocs from the official grid of the French Interior Ministry (circular of 02/02/2026, annex 3), applied to each candidate's party. The Conseil d'État upheld the grid on 02/27/2026 (decision no. 512694). AFOS does not classify candidates: it reproduces the official classification.",
     "fontes": [
@@ -107,7 +107,7 @@
       "nuanceInferida": false,
       "nascimento": "1979-10-15",
       "cargo": "Member of the European Parliament; co-founder of Place publique",
-      "candidatura": "Won the \"Choisir 2027\" primary (PS, Place publique and allies), 10/09 to 10/11/2026, with 66.13%.",
+      "candidatura": "Won the \"Choisir 2027\" primary (PS, Place publique and allies), 10/09 to 10/11/2026, with 66.13%. On 12/03/2026, Karim Bouamrane, mayor of Saint-Ouen, withdrew his own candidacy and endorsed him.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -116,6 +116,10 @@
         {
           "rotulo": "Toute l'Europe",
           "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/"
+        },
+        {
+          "rotulo": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/le-maire-de-saint-ouen-karim-bouamrane-annonce-le-retrait-de-sa-candidature-a-l-election-presidentielle-et-son-soutien-a-raphael-glucksmann_8312481.html"
         }
       ]
     },
