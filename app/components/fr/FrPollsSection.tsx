@@ -264,7 +264,7 @@ export function FrPollsSection({ v }: { v: FrPollsView }) {
           <p className="mt-3 border-t border-light-border pt-2 text-[11px] text-gray-500">
             {t.fonte}{v.fetchedAt ? ` ${t.lido(dm(v.fetchedAt, locale))}.` : ''}{' '}
             {t.confira}{' '}
-            <a href="https://www.commission-des-sondages.fr/notices/medias/fichiers/bytag/14/2027-Presidentielle" target="_blank" rel="noopener noreferrer" className="text-primary underline decoration-dotted underline-offset-2">{t.listagem}</a>{' · '}
+            <a href="https://www.commission-des-sondages.fr/medias/fichiers/bytag/14/2027-Presidentielle" target="_blank" rel="noopener noreferrer" className="text-primary underline decoration-dotted underline-offset-2">{t.listagem}</a>{' · '}
             <a href="https://github.com/MieuxVoter/presidentielle2027/blob/main/presidentielle2027.csv" target="_blank" rel="noopener noreferrer" className="text-primary underline decoration-dotted underline-offset-2">{t.base}</a>
           </p>
         </Card>

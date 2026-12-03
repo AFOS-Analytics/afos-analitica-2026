@@ -470,7 +470,7 @@ type Leitura = Lida | { semTexto: string } | { erro: string }
 async function lerFicha(url: string, cache: Record<string, Lida>, usarCache = true): Promise<Leitura> {
   try {
     const r = await fetch(url, { redirect: 'manual', headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(20_000) })
-    const caminho = (r.headers.get('location') ?? '').match(/\/notices\/files\/notices\/(\d{4}\/[^/]+\/[^/]+)\.pdf$/i)?.[1]
+    const caminho = (r.headers.get('location') ?? '').match(/(?:\/notices)?\/files\/notices\/(\d{4}\/[^/]+\/[^/]+)\.pdf$/i)?.[1]
     if (!caminho) return { erro: `a ficha não aponta para um PDF (HTTP ${r.status})` }
     if (usarCache && cache[caminho]) return cache[caminho]
     const t = await fetch(URL_INDICE_TXT + caminho + '.txt', { signal: AbortSignal.timeout(20_000) })
@@ -505,7 +505,7 @@ async function lerPdf(caminho: string): Promise<Leitura> {
  */
 async function textoDoPdf(caminho: string, modo: 'layout' | 'leitura' = 'layout'): Promise<string | { erro: string }> {
   try {
-    const r = await fetch(`https://www.commission-des-sondages.fr/notices/files/notices/${caminho}.pdf`, { headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(30_000) })
+    const r = await fetch(`https://www.commission-des-sondages.fr/files/notices/${caminho}.pdf`, { headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(30_000) })
     if (!r.ok) return { erro: `PDF HTTP ${r.status}` }
     const buf = Buffer.from(await r.arrayBuffer())
     if (buf.subarray(0, 5).toString('latin1') !== '%PDF-') return { erro: 'a resposta não é um PDF' }
@@ -522,7 +522,7 @@ async function textoDoPdf(caminho: string, modo: 'layout' | 'leitura' = 'layout'
 async function textoDaFicha(url: string): Promise<{ texto: string; origem: 'índice' | 'PDF'; caminho: string } | { erro: string }> {
   try {
     const r = await fetch(url, { redirect: 'manual', headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(20_000) })
-    const caminho = (r.headers.get('location') ?? '').match(/\/notices\/files\/notices\/(\d{4}\/[^/]+\/[^/]+)\.pdf$/i)?.[1]
+    const caminho = (r.headers.get('location') ?? '').match(/(?:\/notices)?\/files\/notices\/(\d{4}\/[^/]+\/[^/]+)\.pdf$/i)?.[1]
     if (!caminho) return { erro: `a ficha não aponta para um PDF (HTTP ${r.status})` }
     const t = await fetch(URL_INDICE_TXT + caminho + '.txt', { signal: AbortSignal.timeout(20_000) })
     if (t.ok) return { texto: await t.text(), origem: 'índice', caminho }
@@ -1192,7 +1192,7 @@ async function universoDaLista(V: FrPollsData) {
       const url = ps[0].ficha.url ?? ''
       // O cache é por ARQUIVO: a Commission já trocou o PDF de uma ficha de lugar.
       const loc = await fetch(url, { redirect: 'manual', headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(20_000) }).then((r) => r.headers.get('location') ?? '').catch(() => '')
-      const cam = loc.match(/\/notices\/files\/notices\/(\d{4}\/[^/]+\/[^/]+)\.pdf$/i)?.[1]
+      const cam = loc.match(/(?:\/notices)?\/files\/notices\/(\d{4}\/[^/]+\/[^/]+)\.pdf$/i)?.[1]
       if (!cam) { naoLidas.push(`${n} (sem PDF)`); continue }
       if (!cache[cam]) {
         const t = await textoDaFicha(url)
