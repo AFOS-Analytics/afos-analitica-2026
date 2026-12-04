@@ -54,7 +54,7 @@ config({ path: '.env' })
 
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { coletarPesquisasFr, baixar, lerCsv, lerListagem, formaDaLista, URL_LISTAGEM, URL_POLLS } from '../lib/fr-polls/collect.mjs'
+import { coletarPesquisasFr, baixar, lerCsv, lerListagem, formaDaLista, travaDaGravacao, URL_LISTAGEM, URL_POLLS } from '../lib/fr-polls/collect.mjs'
 import { listaPrincipalPorInstituto, mediaPorCandidato, duelosSegundoTurno, rodadaDe, type FrPollsData, type FrPesquisa, type MediaCandidato } from '../lib/fr/painel'
 import { estatisticasPorCandidato, type EstatCandidato } from '../lib/fr/candidatos'
 
@@ -116,7 +116,11 @@ async function main() {
   console.log(`\n== NEON: ${r.slug} gravado ${r.publishedAt?.toISOString()} (${r.publishedAt ? horas(r.publishedAt) : 'n/d'})`)
   if (V.qualidade.falhas.length) console.log(`   ⛔ coleta ao vivo com falha: ${V.qualidade.falhas.join(' | ')} (o cron falharia fechado, nada gravaria)`)
   const igual = N.assinatura === V.assinatura
-  console.log(`   assinatura Neon ${N.assinatura} · ao vivo ${V.assinatura} → ${igual ? 'IGUAL: disparar o cron NÃO grava' : 'MUDOU: disparar o cron GRAVA conteúdo novo'}`)
+  // A MESMA regra da rota (04/Dez/2026): assinatura diferente não basta para gravar.
+  const trava = travaDaGravacao(V.qualidade as unknown as Parameters<typeof travaDaGravacao>[0], typeof N.qualidade.publicaveis === 'number' ? N.qualidade.publicaveis : null)
+  const veredito = trava ? `⛔ disparar o cron NÃO grava: a rota recusa (${trava.tipo}: ${trava.motivo}); a tela segue com ${r.slug}` : igual ? 'IGUAL: disparar o cron NÃO grava' : 'MUDOU: disparar o cron GRAVA conteúdo novo'
+  console.log(`   assinatura Neon ${N.assinatura} · ao vivo ${V.assinatura} → ${veredito}`)
+  if (!Number(V.qualidade.fichasNaListagem)) console.log(`   ⛔ LISTAGEM ILEGÍVEL: a página da Commission veio (${fichasHtml.length} bytes) e o leitor achou 0 fichas. O formato do link mudou? Ver lerListagem em lib/fr-polls/collect.mjs. Nada abaixo que dependa da listagem vale.`)
 
   const pub = (d: FrPollsData) => new Map(d.pesquisas.filter((p) => p.publicavel).map((p) => [p.pollId, p]))
 
@@ -179,8 +183,9 @@ async function main() {
   }
 
   // ── 4 e 5. Por que ficou fora, e renumeração ───────────────────────────────
-  const fichas = [...fichasHtml.matchAll(/href="(\/notices\/medias\/fichiers\/add\/\d+)"[^>]*>\s*([^<]+?)\s*</g)]
-    .map((m) => ({ rotulo: m[2].replace(/\s+/g, ' ').trim(), href: m[1] }))
+  // O MESMO leitor da coleta (04/Dez/2026): a cópia que morava aqui só aceitava
+  // /notices/medias/fichiers/add/N e lia 0 fichas desde 03/Dez, calada.
+  const fichas = lerListagem(fichasHtml) as { numero: string; rotulo: string; url: string }[]
   // O CSV cita o NOME DO ARQUIVO da ficha; a coleta guarda só o número. Lê de novo o CSV para o nome.
   const { lerCsv, URL_CSV } = await import('../lib/fr-polls/collect.mjs')
   const csvTexto = await (baixar(URL_CSV) as Promise<string>).catch((e: unknown) => {
