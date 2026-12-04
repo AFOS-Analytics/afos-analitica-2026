@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "grade": {
     "nota": "Blocos da grade oficial do Ministério do Interior francês (circular de 02/02/2026, anexo 3), aplicada ao partido de cada candidato. O Conselho de Estado confirmou a grade em 27/02/2026 (decisão nº 512694). O AFOS não classifica candidato: reproduz a classificação oficial.",
     "fontes": [
@@ -245,7 +245,7 @@
       "nuanceInferida": false,
       "nascimento": "1956-01-01",
       "cargo": "Presidente do Banco Central Europeu",
-      "candidatura": "Não é candidata declarada. Em 29/10/2026, o Banco Central Europeu anunciou que ela deixa a presidência do banco em 07/02/2027. Tem contrato no mercado. A primeira pesquisa que a testa é da Cluster17 para o Politico, com campo em 9 e 10/11/2026. Em 01/12/2026, a Bloomberg e o Financial Times noticiaram que o conselho do Fórum Econômico Mundial deve votar em 04/12 a eleição dela para a presidência do fórum.",
+      "candidatura": "Não é candidata declarada. Em 29/10/2026, o Banco Central Europeu anunciou que ela deixa a presidência do banco em 07/02/2027. Tem contrato no mercado. A primeira pesquisa que a testa é da Cluster17 para o Politico, com campo em 9 e 10/11/2026. Em 04/12/2026, o conselho do Fórum Econômico Mundial votou por unanimidade oferecer a ela a presidência do fórum, a partir do fim de março de 2027; ela disse aos funcionários do BCE estar \"profundamente honrada\" com a oferta.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -261,7 +261,7 @@
         },
         {
           "rotulo": "Euronews",
-          "url": "https://www.euronews.com/2026/12/01/outgoing-ecb-president-christine-lagarde-set-to-chair-the-world-economic-forum-reports-say"
+          "url": "https://www.euronews.com/2026/12/04/christine-lagarde-elected-as-head-of-world-economic-forum"
         }
       ]
     },
