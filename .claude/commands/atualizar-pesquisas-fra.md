@@ -66,6 +66,8 @@ Roda a coleta AO VIVO sem gravar e compara com o último `fr-polls` do Neon: diz
 
 🆚 **FRENTE A FRENTE** (atalho criado em 24/Nov/2026): `npx tsx scripts/frente-a-frente-fra.ts --a="Édouard Philippe" --b="David Lisnard" [--em=AAAA-MM-DD] [--dias=45]`. Em quantas listas de 1º turno que testam os dois A está à frente de B, por instituto, com as listas minoritárias, sobre o MESMO universo das contagens da tela (`listasNaJanela`, lib/fr/candidatos.ts); `--em` dá a tela de um dia (00:30 UTC) com os dados de agora, para a Weekly (segunda) e o Tradeoff (quinta). Controle: listas de A e de B = `estatisticasPorCandidato`; se não, SEM VALOR. Reproduz a Weekly №1 (25 a 3, 1 empate, em 29 listas).
 
+🔁 **COMMISSION** (linha criada em 05/Dez/2026, logo depois de `UNIVERSO DA LISTA`): o site da Commission responde HTTP 500 de vez em quando sob pedidos em paralelo (medido em 05/12: 2 de 24 com 6 ao mesmo tempo; duas rodadas seguidas deixaram 13 e 6 fichas "não lidas", e eram fichas DIFERENTES). Todo pedido de ficha do `pesquisas-fra.ts`, da `varredura-pesquisas-fra.mjs` e do `conferir-fichas-edicao.mjs` passa por `scripts/lib/buscar-commission.mjs`, que tenta de novo até 3 vezes em 5xx ou erro de rede (404 não se repete). A linha diz quantas novas tentativas foram precisas. Ficha que ainda sai `não lida` falhou nas 3: ler à mão. Conferido com servidor falso: uma falha passageira é recuperada, 500 permanente segue 500 e rede caída segue erro. Na mesma rodada, com as novas tentativas: 0 fichas não lidas, 17 de 17 fichas com tabela conferidas, 72 de 72 citadas com a pergunta.
+
 ## ETAPA 1: Disparar a coleta (se a última tiver mais de 12h, ou se pedido)
 
 ```bash

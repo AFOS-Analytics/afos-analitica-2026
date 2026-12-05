@@ -11,6 +11,7 @@
  * "o que vi?". Fonte sem controle sai ⛔ CEGA e não vale como "nada novo".
  * Ver o que já tem ficha é do `pesquisas-fra.ts`; aqui se procura o que NÃO tem.
  */
+import { buscarCommission } from './lib/buscar-commission.mjs'
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1]
 const DIAS = Number(arg('dias') ?? 4)
 if (!(DIAS > 0 && DIAS <= 30)) { console.error('--dias entre 1 e 30'); process.exit(2) }
@@ -45,7 +46,8 @@ try {
   const geral = lista(await texto(`${COMMISSION}/notices/`))
   fichas = lista(await texto(`${COMMISSION}/medias/fichiers/bytag/14/2027-Presidentielle`))
   const maxId = Math.max(...geral.map((f) => f.id), ...fichas.map((f) => f.id))
-  const cab = async (id) => { const r = await pega(`${COMMISSION}/medias/fichiers/open/${id}`, { redirect: 'manual' }); const l = r.headers.get('location') ?? ''; await r.body?.cancel(); return { status: r.status, pdf: /\.pdf$/i.test(l) ? l.split('/').pop() : null } }
+  // Com nova tentativa em 5xx (05/Dez/2026): um envio novo que caísse num 500 passageiro sairia como "nenhum envio".
+  const cab = async (id) => { const r = await buscarCommission(`${COMMISSION}/medias/fichiers/open/${id}`, { redirect: 'manual', userAgent: UA, timeoutMs: 30_000 }); const l = r.headers.get('location') ?? ''; await r.body?.cancel(); return { status: r.status, pdf: /\.pdf$/i.test(l) ? l.split('/').pop() : null } }
   const c = await cab(maxId)
   if (!c.pdf || fichas.length < 100) cega('commission', `o último envio (add/${maxId}) deu HTTP ${c.status} sem PDF, ou a listagem veio com ${fichas.length} fichas`)
   else {

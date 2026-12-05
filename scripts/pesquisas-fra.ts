@@ -54,6 +54,7 @@ config({ path: '.env' })
 
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { buscarCommission, contagem as contagemCommission } from './lib/buscar-commission.mjs'
 import { coletarPesquisasFr, baixar, lerCsv, lerListagem, formaDaLista, travaDaGravacao, URL_LISTAGEM, URL_POLLS } from '../lib/fr-polls/collect.mjs'
 import { listaPrincipalPorInstituto, mediaPorCandidato, duelosSegundoTurno, rodadaDe, type FrPollsData, type FrPesquisa, type MediaCandidato } from '../lib/fr/painel'
 import { estatisticasPorCandidato, type EstatCandidato } from '../lib/fr/candidatos'
@@ -241,6 +242,7 @@ async function main() {
   await duelosNaWikipedia(V)
   await valoresNaFicha(V)
   await universoDaLista(V)
+  console.log(`\n== COMMISSION: ${contagemCommission.retentativas} nova(s) tentativa(s) depois de HTTP 5xx ou erro de rede (o servidor falha de vez em quando sob pedidos em paralelo; ficha que segue "não lida" falhou nas 3 tentativas)`)
 
   console.log('\n== LISTA PRINCIPAL POR INSTITUTO (como a tela vai mostrar com a coleta ao vivo)')
   for (const l of listaPrincipalPorInstituto(V.pesquisas, agora)) {
@@ -474,7 +476,7 @@ type Leitura = Lida | { semTexto: string } | { erro: string }
  */
 async function lerFicha(url: string, cache: Record<string, Lida>, usarCache = true): Promise<Leitura> {
   try {
-    const r = await fetch(url, { redirect: 'manual', headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(20_000) })
+    const r = await buscarCommission(url, { redirect: 'manual', userAgent: UA_FICHA })
     const caminho = (r.headers.get('location') ?? '').match(/(?:\/notices)?\/files\/notices\/(\d{4}\/[^/]+\/[^/]+)\.pdf$/i)?.[1]
     if (!caminho) return { erro: `a ficha não aponta para um PDF (HTTP ${r.status})` }
     if (usarCache && cache[caminho]) return cache[caminho]
@@ -510,7 +512,7 @@ async function lerPdf(caminho: string): Promise<Leitura> {
  */
 async function textoDoPdf(caminho: string, modo: 'layout' | 'leitura' = 'layout'): Promise<string | { erro: string }> {
   try {
-    const r = await fetch(`https://www.commission-des-sondages.fr/files/notices/${caminho}.pdf`, { headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(30_000) })
+    const r = await buscarCommission(`https://www.commission-des-sondages.fr/files/notices/${caminho}.pdf`, { userAgent: UA_FICHA, timeoutMs: 30_000 })
     if (!r.ok) return { erro: `PDF HTTP ${r.status}` }
     const buf = Buffer.from(await r.arrayBuffer())
     if (buf.subarray(0, 5).toString('latin1') !== '%PDF-') return { erro: 'a resposta não é um PDF' }
@@ -526,7 +528,7 @@ async function textoDoPdf(caminho: string, modo: 'layout' | 'leitura' = 'layout'
 /** Ficha → texto inteiro: o do índice, ou o do PDF quando o índice ainda não arquivou. */
 async function textoDaFicha(url: string): Promise<{ texto: string; origem: 'índice' | 'PDF'; caminho: string } | { erro: string }> {
   try {
-    const r = await fetch(url, { redirect: 'manual', headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(20_000) })
+    const r = await buscarCommission(url, { redirect: 'manual', userAgent: UA_FICHA })
     const caminho = (r.headers.get('location') ?? '').match(/(?:\/notices)?\/files\/notices\/(\d{4}\/[^/]+\/[^/]+)\.pdf$/i)?.[1]
     if (!caminho) return { erro: `a ficha não aponta para um PDF (HTTP ${r.status})` }
     const t = await fetch(URL_INDICE_TXT + caminho + '.txt', { signal: AbortSignal.timeout(20_000) })
@@ -1196,7 +1198,7 @@ async function universoDaLista(V: FrPollsData) {
       const [n, ps] = x
       const url = ps[0].ficha.url ?? ''
       // O cache é por ARQUIVO: a Commission já trocou o PDF de uma ficha de lugar.
-      const loc = await fetch(url, { redirect: 'manual', headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(20_000) }).then((r) => r.headers.get('location') ?? '').catch(() => '')
+      const loc = await buscarCommission(url, { redirect: 'manual', userAgent: UA_FICHA }).then((r) => r.headers.get('location') ?? '').catch(() => '')
       const cam = loc.match(/(?:\/notices)?\/files\/notices\/(\d{4}\/[^/]+\/[^/]+)\.pdf$/i)?.[1]
       if (!cam) { naoLidas.push(`${n} (sem PDF)`); continue }
       if (!cache[cam]) {
