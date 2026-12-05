@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "grade": {
     "nota": "Bloques de la grilla oficial del Ministerio del Interior francés (circular del 02/02/2026, anexo 3), aplicada al partido de cada candidato. El Consejo de Estado confirmó la grilla el 27/02/2026 (decisión nº 512694). El AFOS no clasifica candidatos: reproduce la clasificación oficial.",
     "fontes": [
@@ -207,7 +207,7 @@
       "nuanceInferida": false,
       "nascimento": "1960-11-20",
       "cargo": "Presidente de LR; ministro del Interior de 2024 a 2025",
-      "candidatura": "Elegido por los afiliados de LR el 19/04/2026, con 73,8%. El 30/11/2026 cenó con Édouard Philippe, Gabriel Attal y David Lisnard por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen.",
+      "candidatura": "Elegido por los afiliados de LR el 19/04/2026, con 73,8%. El 30/11/2026 cenó con Édouard Philippe, Gabriel Attal y David Lisnard por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen. El 04/12/2026 pidió al Consejo Constitucional adelantar una semana las dos vueltas, del 18/04 y el 02/05/2027 al 11 y el 25/04/2027, para alejar la segunda vuelta de las manifestaciones del 1 de mayo.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -220,6 +220,10 @@
         {
           "rotulo": "franceinfo",
           "url": "https://www.franceinfo.fr/elections/a-ce-stade-les-divergences-demeurent-gerard-larcher-dresse-un-constat-d-echec-apres-le-diner-qu-il-a-organise-entre-les-candidats-du-centre-et-de-la-droite-a-la-presidentielle_8307084.html"
+        },
+        {
+          "rotulo": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/bruno-retailleau-saisit-le-conseil-constitutionnel-sur-les-dates-de-la-presidentielle_8315901.html"
         }
       ]
     },
