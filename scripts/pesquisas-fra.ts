@@ -52,7 +52,7 @@ import { config } from 'dotenv'
 config({ path: '.env.local' })
 config({ path: '.env' })
 
-import { execFileSync } from 'node:child_process'
+import { execFileSync, execSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { buscarCommission, contagem as contagemCommission } from './lib/buscar-commission.mjs'
 import { coletarPesquisasFr, baixar, lerCsv, lerListagem, formaDaLista, travaDaGravacao, URL_LISTAGEM, URL_POLLS } from '../lib/fr-polls/collect.mjs'
@@ -74,6 +74,73 @@ const O_QUE_FAZER: Record<string, string> = {
   listaForaDaForma: '⚠️ lista sem a forma da presidencial (turno desconhecido, 1º turno com menos de 6 nomes, duelo sem 2): fica fora; ver FORA DA TELA e PRIMÁRIA',
   foraDoUniverso: 'lista que não é do eleitorado inscrito (base da pergunta em polls.csv): fica fora; normal 2 (10228 e 10141)',
   pendentes: 'ficha de intenção de voto ainda sem dado na base: listar ao André',
+}
+
+/**
+ * O cron rodou? (06/Dez/2026) O registro fr-polls só nasce quando o conteúdo muda, então
+ * "gravado há 45.5h" não diz se o cron está vivo. Em 06/12 o atalho mostrou 45.5h, e o cron
+ * tinha rodado nos 3 horários anteriores com HTTP 200, sem nada novo para gravar. Para saber,
+ * foi preciso abrir os logs da Vercel à mão. Esta seção lê esses logs (produção, 48h) e confere
+ * cada horário agendado no `vercel.json`.
+ * Controle positivo: a MESMA leitura tem de achar o cron da imprensa (refresh-fr-press). Sem
+ * ele, a seção diz LEITURA CEGA, e "sem execução" do cron das pesquisas não quer dizer nada.
+ */
+function cronVivo() {
+  const HORAS = 48, FOLGA_MS = 15 * 60_000
+  const hm = (t: number) => new Date(t).toISOString().slice(0, 16).replace('T', ' ')
+  const crons = (JSON.parse(readFileSync('vercel.json', 'utf8')).crons as { path: string; schedule: string }[])
+    .filter((c) => /\/refresh-fr-(polls|press)$/.test(c.path))
+  let regs: { t: number; path: string; status: number }[]
+  try {
+    const out = execSync(`npx vercel logs --environment production --no-branch --since ${HORAS}h --query refresh-fr- --limit 200 --json`,
+      { encoding: 'utf8', timeout: 120_000, stdio: ['ignore', 'pipe', 'ignore'] })
+    regs = out.split('\n').filter((l) => l.trim().startsWith('{')).map((l) => JSON.parse(l) as Record<string, unknown>)
+      .map((x) => ({ t: Number(x.timestamp), path: String(x.requestPath ?? ''), status: Number(x.responseStatusCode) }))
+  } catch (e) {
+    console.log(`\n== CRON (logs da Vercel): ⛔ LEITURA CEGA, \`vercel logs\` falhou (${e instanceof Error ? e.message.split('\n')[0] : String(e)}): nada se conclui sobre o cron`)
+    return
+  }
+  const ini = agora.getTime() - HORAS * 36e5, fim = agora.getTime() - 10 * 60_000
+  // Só a forma "M H1,H2 * * *", a dos dois crons da França. Outra forma não é lida, e diz isso.
+  const horarios = (schedule: string): number[] | null => {
+    const [m, h, ...resto] = schedule.trim().split(/\s+/)
+    if (resto.join(' ') !== '* * *' || !/^\d+$/.test(m) || !/^\d+(,\d+)*$/.test(h)) return null
+    const ts = new Set<number>()
+    for (let d = ini - 864e5; d <= agora.getTime() + 864e5; d += 864e5) {
+      const dia = new Date(d)
+      for (const hh of h.split(',')) {
+        const t = Date.UTC(dia.getUTCFullYear(), dia.getUTCMonth(), dia.getUTCDate(), Number(hh), Number(m))
+        if (t >= ini && t <= fim) ts.add(t)
+      }
+    }
+    return [...ts].sort((a, b) => a - b)
+  }
+  const SIGNIFICA: Record<number, string> = { 200: 'rodou (grava só se algo mudou)', 401: 'sem autorização', 500: 'erro, nada gravado', 502: 'fonte indisponível, falhou fechado, nada gravado', 503: 'banco indisponível, nada gravado' }
+  const usados = new Set<number>()
+  const leitura = crons.map((c) => {
+    const hs = horarios(c.schedule)
+    const achados = (hs ?? []).map((s) => {
+      const i = regs.findIndex((x, k) => !usados.has(k) && x.path === c.path && x.t >= s - 60_000 && x.t <= s + FOLGA_MS)
+      if (i >= 0) usados.add(i)
+      return { s, reg: i >= 0 ? regs[i] : null }
+    })
+    return { c, hs, achados }
+  })
+  console.log(`\n== CRON (logs de produção da Vercel, últimas ${HORAS}h; o registro fr-polls só nasce quando algo muda, então a idade dele não diz se o cron rodou)`)
+  const ctl = leitura.find((l) => l.c.path.endsWith('press'))
+  const ctlOk = !!ctl?.hs?.length && ctl.achados.every((a) => a.reg)
+  console.log(`   controle: refresh-fr-press ${ctl?.achados.filter((a) => a.reg).length ?? 0} de ${ctl?.hs?.length ?? 0} horário(s) achado(s) → ${ctlOk ? 'CONFERE (a leitura enxerga os crons)' : '⛔ LEITURA CEGA, ou o cron da imprensa parou: conferir no painel da Vercel; nada abaixo vale como "o cron não rodou"'}`)
+  const pol = leitura.find((l) => l.c.path.endsWith('polls'))
+  if (!pol?.hs) { console.log(`   ⛔ refresh-fr-polls: agenda "${pol?.c.schedule ?? 'ausente do vercel.json'}" fora da forma lida ("M H1,H2 * * *")`); return }
+  const rodou = pol.achados.filter((a) => a.reg)
+  const ult = pol.achados.at(-1)
+  console.log(`   refresh-fr-polls ("${pol.c.schedule}" UTC): ${rodou.length} de ${pol.hs.length} horário(s) com execução`)
+  for (const a of pol.achados) console.log(`      ${hm(a.s)} → ${a.reg ? `${a.reg.status} ${SIGNIFICA[a.reg.status] ?? ''} (às ${hm(a.reg.t).slice(11)})` : '⚠️ SEM EXECUÇÃO no log'}`)
+  const avulsas = regs.filter((x, k) => !usados.has(k) && x.path === pol.c.path)
+  if (avulsas.length) console.log(`      fora do horário (disparo à mão): ${avulsas.sort((a, b) => a.t - b.t).map((x) => `${hm(x.t)} ${x.status}`).join(' · ')}`)
+  const falhas = rodou.filter((a) => a.reg!.status !== 200).length
+  const vered = !ctlOk ? '⛔ SEM VALOR (controle falhou)' : !ult ? 'nenhum horário na janela' : !ult.reg ? '⚠️ O ÚLTIMO HORÁRIO NÃO RODOU: conferir no painel da Vercel' : ult.reg.status !== 200 ? `⚠️ O ÚLTIMO HORÁRIO FALHOU (${ult.reg.status})` : rodou.length < pol.hs.length ? '⚠️ VIVO no último horário, mas há horário sem execução na janela (ver acima)' : falhas ? `VIVO: o último horário rodou com 200; ${falhas} falha(s) antes, na janela (ver acima)` : 'VIVO: rodou em todos os horários, todos com 200'
+  console.log(`   VEREDITO DO CRON: ${vered}`)
 }
 
 async function main() {
@@ -122,6 +189,7 @@ async function main() {
   const veredito = trava ? `⛔ disparar o cron NÃO grava: a rota recusa (${trava.tipo}: ${trava.motivo}); a tela segue com ${r.slug}` : igual ? 'IGUAL: disparar o cron NÃO grava' : 'MUDOU: disparar o cron GRAVA conteúdo novo'
   console.log(`   assinatura Neon ${N.assinatura} · ao vivo ${V.assinatura} → ${veredito}`)
   if (!Number(V.qualidade.fichasNaListagem)) console.log(`   ⛔ LISTAGEM ILEGÍVEL: a página da Commission veio (${fichasHtml.length} bytes) e o leitor achou 0 fichas. O formato do link mudou? Ver lerListagem em lib/fr-polls/collect.mjs. Nada abaixo que dependa da listagem vale.`)
+  cronVivo()
 
   const pub = (d: FrPollsData) => new Map(d.pesquisas.filter((p) => p.publicavel).map((p) => [p.pollId, p]))
 

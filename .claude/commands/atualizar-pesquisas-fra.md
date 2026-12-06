@@ -68,7 +68,11 @@ Roda a coleta AO VIVO sem gravar e compara com o último `fr-polls` do Neon: diz
 
 🔁 **COMMISSION** (linha criada em 05/Dez/2026, logo depois de `UNIVERSO DA LISTA`): o site da Commission responde HTTP 500 de vez em quando sob pedidos em paralelo (medido em 05/12: 2 de 24 com 6 ao mesmo tempo; duas rodadas seguidas deixaram 13 e 6 fichas "não lidas", e eram fichas DIFERENTES). Todo pedido de ficha do `pesquisas-fra.ts`, da `varredura-pesquisas-fra.mjs` e do `conferir-fichas-edicao.mjs` passa por `scripts/lib/buscar-commission.mjs`, que tenta de novo até 3 vezes em 5xx ou erro de rede (404 não se repete). A linha diz quantas novas tentativas foram precisas. Ficha que ainda sai `não lida` falhou nas 3: ler à mão. Conferido com servidor falso: uma falha passageira é recuperada, 500 permanente segue 500 e rede caída segue erro. Na mesma rodada, com as novas tentativas: 0 fichas não lidas, 17 de 17 fichas com tabela conferidas, 72 de 72 citadas com a pergunta.
 
-## ETAPA 1: Disparar a coleta (se a última tiver mais de 12h, ou se pedido)
+⏱️ **CRON** (seção criada em 06/Dez/2026, logo depois de `NEON`): o registro `fr-polls` só nasce quando o conteúdo muda, então a idade dele ("gravado há 45.5h") não diz se o cron rodou. Em 06/12 o atalho mostrou 45.5h, e o cron tinha rodado nos horários anteriores com HTTP 200, sem nada novo para gravar: a ficha 10414 apareceu depois das 07:40 UTC. A seção lê os logs de produção da Vercel (`vercel logs`, 48h) e mostra cada horário do `vercel.json` (07:40 e 19:40 UTC) com o código de resposta (200 = rodou e grava só se algo mudou; 502 = fonte indisponível, falhou fechado; 503 = banco), mais os disparos à mão. Controle positivo: na mesma leitura, os horários do cron da imprensa (`refresh-fr-press`) têm de aparecer; sem eles, `LEITURA CEGA` e nada vale como "o cron não rodou". Mutações conferidas: busca que não acha nada (controle 0 de 6, `SEM VALOR`), horários deslocados 1h (controle confere, `O ÚLTIMO HORÁRIO NÃO RODOU`), comando da Vercel quebrado (`LEITURA CEGA`).
+
+## ETAPA 1: Disparar a coleta (se o atalho diz `MUDOU`, ou se pedido)
+
+Desde 06/Dez/2026: a regra antiga ("se a última tiver mais de 12h") lia a idade do REGISTRO, que só nasce quando algo muda. Disparar quando a assinatura é igual não grava nada. Se a seção `CRON` disser que o último horário não rodou ou falhou, dizer ao André.
 
 ```bash
 S=$(grep -E "^CRON_SECRET=" .env.local | cut -d= -f2- | tr -d '"\r')

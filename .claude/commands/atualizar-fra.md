@@ -32,7 +32,7 @@ curl -s "https://www.afos-analytics.com/api/kalshi?country=fra&fresh=1"   # entr
 
 Coletadas pelos crons (`refresh-fr-polls` às 07:40 e 19:40 UTC; `refresh-fr-press` às 06:25, 12:25 e 18:25 UTC). Aqui só se CONFERE:
 
-- **Pesquisas:** rodar `/atualizar-pesquisas-fra` se a última coleta tiver mais de 12h ou se houver ficha nova pendente.
+- **Pesquisas:** rodar `/atualizar-pesquisas-fra` se houver ficha nova pendente ou se o atalho `scripts/pesquisas-fra.ts` disser `MUDOU`. A idade do registro `fr-polls` não diz se o cron rodou (ele só grava quando algo muda): quem diz é a seção `CRON` do atalho (06/Dez/2026).
 - **Imprensa:** a seção mostra o último registro `fr-press`. Se ele tiver mais de 8h, disparar a rota do cron (ver `/atualizar-pesquisas-fra`, mesmo método) com `refresh-fr-press`.
 - A lista de 24 veículos foi aprovada pelo André em 08/Nov/2026. Mudar a lista exige ordem dele.
 
