@@ -31,7 +31,8 @@ const R = JSON.parse(readFileSync(join(OUT, 'data', 'fr-2027-case-summary.json')
 // 1.5.14 (03/Dez/2026): notice_url no endereço novo da Commission (sem /notices/; os antigos dão 404); Kalshi até 03/Dez noite; sem mudança de método
 // 1.5.15 (04/Dez/2026): séries até 04/Dez; notice_url no link que a listagem da Commission passou a dar em 04/Dez (/medias/fichiers/open/N); pesquisas sem mudança
 // 1.5.16 (05/Dez/2026): séries de mercado e de imprensa até 05/Dez; pesquisas sem mudança
-const VERSAO = '1.5.16'
+// 1.5.17 (06/Dez/2026): séries de mercado e de imprensa até 06/Dez; ficha 10414 (Toluna Harris Interactive/RTL) entre as pendentes; listas publicadas sem mudança
+const VERSAO = '1.5.17'
 // DOI do deposito no Harvard Dataverse, reservado em 29/Nov/2026 (scripts/harvard-fr2027.mjs).
 // A citacao nao nomeia versao: o DOI resolve para a ultima.
 const DOI = '10.7910/DVN/ILV2NZ'
