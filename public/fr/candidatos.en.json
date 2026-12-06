@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "grade": {
     "nota": "Blocs from the official grid of the French Interior Ministry (circular of 02/02/2026, annex 3), applied to each candidate's party. The Conseil d'État upheld the grid on 02/27/2026 (decision no. 512694). AFOS does not classify candidates: it reproduces the official classification.",
     "fontes": [
@@ -107,7 +107,7 @@
       "nuanceInferida": false,
       "nascimento": "1979-10-15",
       "cargo": "Member of the European Parliament; co-founder of Place publique",
-      "candidatura": "Won the \"Choisir 2027\" primary (PS, Place publique and allies), 10/09 to 10/11/2026, with 66.13%. On 12/03/2026, Karim Bouamrane, mayor of Saint-Ouen, withdrew his own candidacy and endorsed him.",
+      "candidatura": "Won the \"Choisir 2027\" primary (PS, Place publique and allies), 10/09 to 10/11/2026, with 66.13%. On 12/03/2026, Karim Bouamrane, mayor of Saint-Ouen, withdrew his own candidacy and endorsed him. On 12/06/2026, held the campaign's first major rally, in Paris.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -120,6 +120,10 @@
         {
           "rotulo": "franceinfo",
           "url": "https://www.franceinfo.fr/elections/le-maire-de-saint-ouen-karim-bouamrane-annonce-le-retrait-de-sa-candidature-a-l-election-presidentielle-et-son-soutien-a-raphael-glucksmann_8312481.html"
+        },
+        {
+          "rotulo": "France 24",
+          "url": "https://www.france24.com/fr/france/20261206-france-presidentielle-2027-premier-grand-meeting-raphael-glucksmann-fait-le-plein-et-rassure-son-camp"
         }
       ]
     },
@@ -157,15 +161,15 @@
       "nuanceInferida": false,
       "nascimento": "1954-08-12",
       "cargo": "President of the Republic from 2012 to 2017; deputy for Corrèze",
-      "candidatura": "Not declared. On 11/28/2026, in Verdun, he said a decision will be made in January or February 2027. According to Europe 1, on 11/21/2026, he will not attend the launch of Raphaël Glucksmann's campaign on 12/06.",
+      "candidatura": "Not declared. On 11/28/2026, in Verdun, he said a decision will be made in January or February 2027. Did not attend Raphaël Glucksmann's first major rally, in Paris, on 12/06/2026.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
           "url": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Hollande"
         },
         {
-          "rotulo": "Europe 1",
-          "url": "https://europe1.fr/politique/presidentielle-pierre-jouvet-se-dit-certain-que-francois-hollande-soutiendra-raphael-glucksmann-1241659"
+          "rotulo": "France 24",
+          "url": "https://www.france24.com/fr/france/20261206-france-presidentielle-2027-premier-grand-meeting-raphael-glucksmann-fait-le-plein-et-rassure-son-camp"
         },
         {
           "rotulo": "Linternaute",
