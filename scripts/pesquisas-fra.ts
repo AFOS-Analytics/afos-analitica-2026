@@ -45,6 +45,9 @@
  * 12. UNIVERSO DA LISTA (01/Dez/2026): lista publicável que não é intenção de
  *     voto, ou que é de um subgrupo da população. Ver `universoDaLista`.
  *
+ * 13. ÍNDICE DA BASE (07/Dez/2026): o índice da MieuxVoter parou e o robô da base
+ *     não avisa as fichas novas; a tela para calada. Ver `indiceDaBase`.
+ *
  * ⛔ País fixo: França. Nada aqui grava no banco, nem lê o Brasil ou os EUA.
  *    O único arquivo escrito é o cache local `.cache/fr-fichas-texto.json`.
  */
@@ -305,9 +308,10 @@ async function main() {
   console.log(`\n== PENDENTES (ficha oficial sem lista na base): ${V.pendentes.length}`)
   for (const f of V.pendentes) console.log(`   ⏳ ${f.rotulo} · ${f.url}`)
   await oQueAPendenteDiz(V)
-  await pendentesPeloTexto(V, fichasHtml)
-  await publicadaSemFicha(V)
-  await duelosNaWikipedia(V)
+  const pelosTexto = await pendentesPeloTexto(V, fichasHtml)
+  await indiceDaBase(V, fichasHtml)
+  await publicadaSemFicha(V, pelosTexto)
+  await duelosNaWikipedia(V, pelosTexto)
   await valoresNaFicha(V)
   await universoDaLista(V)
   console.log(`\n== COMMISSION: ${contagemCommission.retentativas} nova(s) tentativa(s) depois de HTTP 5xx ou erro de rede (o servidor falha de vez em quando sob pedidos em paralelo; ficha que segue "não lida" falhou nas 3 tentativas)`)
@@ -936,6 +940,66 @@ async function pendentesPeloTexto(V: FrPollsData, fichasHtml: string) {
       : `⛔ não lida (${r.erro})`
     console.log(`   ${f.rotulo} · ${f.url}\n      → ${v}`)
   }
+  // 07/Dez/2026: devolve as pendentes que só o TEXTO acusa, para PUBLICADA SEM FICHA e
+  // DUELOS as casarem. Antes elas casavam só com `V.pendentes` (o rótulo), e a vaga 4 da
+  // Ipsos BVA saiu como "PUBLICADA SEM FICHA" com a ficha 10415 já na listagem.
+  return achou.filter((f) => !(res.get(f.numero) as Lida).primaria).map((f) => ({ numero: f.numero, rotulo: f.rotulo, url: f.url }))
+}
+
+/**
+ * 🗂️ ÍNDICE DA BASE (criado 07/Dez/2026). A base MieuxVoter estrutura uma ficha
+ * depois que o robô dela abre a issue "Nouveau sondage", e o robô só enxerga a ficha
+ * que o índice MieuxVoter/sondages-commission-index catalogou. Em 03/Dez/2026 a
+ * Commission tirou /notices/ dos endereços; o raspador do índice segue pedindo
+ * /notices/medias/dossiers/view/ANO, que agora devolve a página de entrada sem ficha
+ * nenhuma, e falha todo dia desde 04/12 (KeyError 'name'). O robô da base roda verde
+ * ("No new polls detected (was 503, now 503)") e nenhuma ficha nova vira issue: a
+ * 10414 (Harris, COM selo) e a 10415 (Ipsos) ficaram sem aviso, e a linha 📄 só dizia
+ * "nada menciona a ficha ainda", sem dizer por quê.
+ * Aqui: a maior ficha do catálogo contra a maior da listagem, a data do último commit
+ * do índice e as últimas execuções do raspador. Controle: a ficha mais nova citada pela
+ * base tem de estar no catálogo; se não, a leitura do catálogo está cega e sai SEM VALOR.
+ */
+const URL_CATALOGO = 'https://raw.githubusercontent.com/MieuxVoter/sondages-commission-index/main/notices_catalog.csv'
+const API_INDICE = 'https://api.github.com/repos/MieuxVoter/sondages-commission-index'
+async function indiceDaBase(V: FrPollsData, fichasHtml: string) {
+  const num = (n: string) => parseInt(n, 10)
+  const fichas = (lerListagem(fichasHtml) as { numero: string; rotulo: string }[]).filter((f) => Number.isFinite(num(f.numero)))
+  const maiorCitada = Math.max(...V.pesquisas.map((p) => p.ficha.numero).filter((n): n is string => !!n).map(num).filter(Number.isFinite))
+  console.log('\n== ÍNDICE DA BASE (MieuxVoter/sondages-commission-index: o robô da base só abre aviso da ficha que o índice catalogou)')
+  let nums: number[]
+  try {
+    const r = await fetch(URL_CATALOGO, { headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(30_000) })
+    if (!r.ok) throw new Error(`HTTP ${r.status}`)
+    nums = (await r.text()).split('\n').slice(1).map(num).filter(Number.isFinite)
+  } catch (e) { console.log(`   ⛔ catálogo não lido (${e instanceof Error ? e.message : String(e)}): nada desta seção vale`); return }
+  const controle = nums.includes(maiorCitada)
+  console.log(`   controle: a ficha mais nova citada pela base (${maiorCitada}) ${controle ? 'está' : 'NÃO está'} no catálogo (${nums.length} linhas lidas) → ${controle ? 'CONFERE' : '⛔ SEM VALOR: a leitura do catálogo está cega, conferir à mão'}`)
+  if (!controle) return
+  // Ficha a ficha, não pelo maior número: o catálogo tem arquivos "114108-notice-pour-publication.pdf",
+  // e o maior número dizia "✓ o catálogo tem todas" com 10 fichas fora (verde falso, 07/Dez/2026).
+  const noCatalogo = new Set(nums)
+  const maiorCatalogo = Math.max(...fichas.map((f) => num(f.numero)).filter((n) => noCatalogo.has(n)))
+  const acima = fichas.filter((f) => num(f.numero) > maiorCitada && !noCatalogo.has(num(f.numero))).sort((a, b) => num(a.numero) - num(b.numero))
+  const gh = async <T,>(caminho: string): Promise<T | null> => {
+    try {
+      const r = await fetch(API_INDICE + caminho, { headers: { 'User-Agent': UA_FICHA, Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(15_000) })
+      return r.ok ? (await r.json()) as T : null
+    } catch { return null }
+  }
+  const commits = await gh<{ commit: { committer: { date: string } } }[]>('/commits?per_page=1')
+  const ultimo = commits?.[0]?.commit.committer.date ?? null
+  const runs = (await gh<{ workflow_runs: { name: string; conclusion: string | null; created_at: string }[] }>('/actions/runs?per_page=12'))?.workflow_runs
+    .filter((w) => /indexe/i.test(w.name)) ?? null
+  const idadeH = ultimo ? (agora.getTime() - new Date(ultimo).getTime()) / 36e5 : null
+  const execs = runs ? runs.slice(0, 6).map((w) => `${w.created_at.slice(5, 10)} ${w.conclusion === 'success' ? 'ok' : w.conclusion ?? 'rodando'}`).join(' · ') : 'não lidas (API do GitHub)'
+  console.log(`   ficha mais nova da listagem que está no catálogo: ${maiorCatalogo} · listagem da Commission até a ${Math.max(...fichas.map((f) => num(f.numero)))} · último commit do índice ${ultimo ?? 'n/d'}${idadeH != null ? ` (${idadeH.toFixed(0)}h)` : ''} · raspador: ${execs}`)
+  if (!acima.length) { console.log(`   ✓ o catálogo tem todas as fichas da listagem acima da ${maiorCitada}`); return }
+  const lista = acima.map((f) => f.numero).join(' ')
+  if (idadeH != null && idadeH <= 36) { console.log(`   ⏳ ${acima.length} ficha(s) da listagem ainda fora do catálogo (${lista}); o índice anda 1x por dia: normal`); return }
+  const falhas = runs?.filter((w) => w.conclusion === 'failure') ?? []
+  const okUlt = runs?.find((w) => w.conclusion === 'success')
+  console.log(`   ⚠️ ÍNDICE PARADO: ${acima.length} ficha(s) da listagem fora do catálogo (${lista})${falhas.length ? `; o raspador falhou nas ${falhas.length} últimas execuções lidas${okUlt ? `, último sucesso em ${okUlt.created_at.slice(0, 10)}` : ''}` : ''}. O robô da base não abre aviso dessas fichas, e a base só as estrutura se alguém abrir à mão → dizer ao André (a tela não recebe pesquisa nova enquanto isso)`)
 }
 
 /**
@@ -1045,7 +1109,23 @@ function lerWiki(fonte: 'EN' | 'FR', texto: string, turno: 1 | 2 = 1): LinhaWiki
   return out
 }
 
-async function publicadaSemFicha(V: FrPollsData) {
+type PendenteTexto = { numero: string; rotulo: string; url: string }
+/** Pendentes do RÓTULO (`V.pendentes`) e as que só o TEXTO acusa (07/Dez/2026), com a origem para a linha dizer. */
+const todasPendentes = (V: FrPollsData, pelosTexto: PendenteTexto[]) => [
+  ...(V.pendentes as PendenteTexto[]).map((f) => ({ ...f, via: '' })),
+  ...pelosTexto.filter((t) => !(V.pendentes as PendenteTexto[]).some((p) => p.numero === t.numero)).map((f) => ({ ...f, via: ' (pendente pelo TEXTO, sem selo no rótulo)' })),
+]
+/**
+ * Instituto pelo SITE do link (07/Dez/2026). Na Wikipedia EN entrou às 20:05 UTC de
+ * 07/12 uma linha "Odoxa" (campo 2-3/12, n=1.302) cujo link é o PDF da vaga 11 da Toluna
+ * Harris; nenhuma ficha Odoxa com intenção de voto, nenhuma página da Odoxa. O atalho a
+ * listava como "PUBLICADA SEM FICHA". Link no site de OUTRO instituto = linha sem fonte própria.
+ */
+const SITE_INST: [RegExp, string][] = [[/toluna|harris/, 'harris'], [/odoxa/, 'odoxa'], [/ifop/, 'ifop'], [/elabe/, 'elabe'], [/ipsos|bva/, 'ipsos'], [/opinion-?way/, 'opinionway'], [/cluster17/, 'cluster17'], [/yougov/, 'yougov'], [/verian/, 'verian'], [/(^|\.)csa\./, 'csa']]
+const instDoSite = (url: string) => { try { const h = new URL(url).hostname.toLowerCase(); return SITE_INST.find(([re]) => re.test(h))?.[1] ?? '' } catch { return '' } }
+const linkDeOutro = (l: LinhaWiki) => { const s = instDoSite(l.link); return s && s !== l.inst ? s : '' }
+
+async function publicadaSemFicha(V: FrPollsData, pelosTexto: PendenteTexto[] = []) {
   const desde = corteEm(agora, 21)
   const lidas: LinhaWiki[] = [], falhas: string[] = []
   for (const fonte of ['EN', 'FR'] as const) {
@@ -1083,12 +1163,16 @@ async function publicadaSemFicha(V: FrPollsData) {
   // Fim do campo de cada ficha pendente, lido da própria ficha.
   // 23/Nov/2026: "fim não lido" NÃO é "outro campo". Sem o fim, a amostra decide
   // (a da Wikipedia entre as citadas na ficha); sem as duas, "pode ser ela".
-  const pend: { numero: string; rotulo: string; inst: string; fim: string | null; amostras: number[] }[] = []
-  for (const f of V.pendentes as { numero: string; rotulo: string; url: string }[]) {
+  const pend: { numero: string; rotulo: string; inst: string; fim: string | null; amostras: number[]; via: string }[] = []
+  for (const f of todasPendentes(V, pelosTexto)) {
     const t = await textoDaFicha(f.url)
     const e = 'erro' in t ? null : await campoDaFicha(V, t)
-    pend.push({ numero: f.numero, rotulo: f.rotulo, inst: instDoRotulo(f.rotulo), fim: e?.fim ?? null, amostras: e?.amostras ?? [] })
+    pend.push({ numero: f.numero, rotulo: f.rotulo, inst: instDoRotulo(f.rotulo), fim: e?.fim ?? null, amostras: e?.amostras ?? [], via: f.via })
   }
+  // Controle do teste do link: nas linhas da Wikipedia que a base JÁ tem, quantas apontam para o site de outro instituto.
+  const casadasWiki = [...recentes.values()].flat().filter((l) => naBase(l.inst, l.fim, 1))
+  const deOutroNaBase = casadasWiki.filter((l) => linkDeOutro(l))
+  console.log(`   controle do link: ${deOutroNaBase.length} de ${casadasWiki.length} linha(s) da Wikipedia já na base apontam para o site de outro instituto${deOutroNaBase.length ? ` (${deOutroNaBase.map((l) => `${l.nome} → ${linkDeOutro(l)}`).join(', ')}): o teste acusa linha legítima, ler as marcadas abaixo com isso em mente` : ''}`)
   const ultimaPorInst = new Map<string, string>()
   for (const p of V.pesquisas.filter((x) => x.publicavel && x.turno === 1)) {
     const k = chaveInstituto(p.instituto)
@@ -1102,10 +1186,16 @@ async function publicadaSemFicha(V: FrPollsData) {
     const perto = naBase(l.inst, l.fim, 3)
     if (perto) { console.log(`   ≈ ${quem}: na base com fim do campo ${perto.campo.fim} (ficha ${perto.ficha.numero ?? 'sem número'}); data diferente entre as fontes, conferir`); continue }
     const pf = pend.find((p) => p.inst === l.inst && p.fim && diasEntre(p.fim, l.fim) <= 1)
-    if (pf) { console.log(`   ⏳ ${quem}: é a ficha pendente ${pf.numero} ("${pf.rotulo}", fim do campo na ficha ${pf.fim}): aguarda a base`); continue }
+    if (pf) { console.log(`   ⏳ ${quem}: é a ficha pendente ${pf.numero}${pf.via} ("${pf.rotulo}", fim do campo na ficha ${pf.fim}): aguarda a base`); continue }
     const amostraWiki = ls.find((x) => x.amostra)?.amostra ?? null
     const pa = pend.find((p) => p.inst === l.inst && !p.fim && amostraWiki != null && p.amostras.includes(amostraWiki))
-    if (pa) { console.log(`   ⏳ ${quem}: é a ficha pendente ${pa.numero} ("${pa.rotulo}"), casada pela AMOSTRA ${amostraWiki} citada na ficha (fim do campo não lido nela): aguarda a base`); continue }
+    if (pa) { console.log(`   ⏳ ${quem}: é a ficha pendente ${pa.numero}${pa.via} ("${pa.rotulo}"), casada pela AMOSTRA ${amostraWiki} citada na ficha (fim do campo não lido nela): aguarda a base`); continue }
+    const outro = ls.map(linkDeOutro).find(Boolean)
+    if (outro && ls.every((x) => linkDeOutro(x) || !x.link)) {
+      console.log(`   ❔ SEM FONTE PRÓPRIA: ${quem} · o link é do site de OUTRO instituto (${outro}): ${l.link}`)
+      console.log(`      ↳ nenhuma ficha pendente do instituto casa; não listar como pesquisa publicada até achar a fonte (site do instituto, do cliente, ficha da Commission)`)
+      continue
+    }
     const semFim = pend.find((p) => p.inst === l.inst && !p.fim)
     if (semFim) { console.log(`   ❓ ${quem}: há ficha pendente do mesmo instituto (${semFim.numero}, "${semFim.rotulo}") com o campo NÃO LIDO e sem a amostra ${amostraWiki ?? 'n/d'} entre as citadas: PODE SER ELA, ler o PDF à mão · ${l.link}`); continue }
     const pi = pend.find((p) => p.inst === l.inst)
@@ -1133,15 +1223,15 @@ const parDoTitulo = (t: string) => {
  * passaria calado. Aqui cada linha das tabelas de 2º turno é casada por instituto,
  * fim do campo e PAR com um duelo da base; nenhum número da Wikipedia é usado.
  */
-async function duelosNaWikipedia(V: FrPollsData) {
+async function duelosNaWikipedia(V: FrPollsData, pelosTexto: PendenteTexto[] = []) {
   const desde = corteEm(agora, 45)
   const base = V.pesquisas.filter((p) => p.turno === 2 && p.publicavel && p.campo.fim >= desde)
     .map((p) => ({ inst: chaveInstituto(p.instituto), fim: p.campo.fim, par: p.intencoes.map((i) => sobrenomeFinal(i.candidato)).sort().join('|'), nome: p.instituto }))
-  const pend: { numero: string; inst: string; fim: string | null; amostras: number[] }[] = []
-  for (const f of V.pendentes as { numero: string; rotulo: string; url: string }[]) {
+  const pend: { numero: string; inst: string; fim: string | null; amostras: number[]; via: string }[] = []
+  for (const f of todasPendentes(V, pelosTexto)) {
     const t = await textoDaFicha(f.url)
     const e = 'erro' in t ? null : await campoDaFicha(V, t)
-    pend.push({ numero: f.numero, inst: instDoRotulo(f.rotulo), fim: e?.fim ?? null, amostras: e?.amostras ?? [] })
+    pend.push({ numero: f.numero, inst: instDoRotulo(f.rotulo), fim: e?.fim ?? null, amostras: e?.amostras ?? [], via: f.via })
   }
   const lidas: LinhaWiki[] = []
   console.log(`\n== DUELOS NA WIKIPEDIA (tabelas do 2º turno EN e FR, só como detector de existência; campo desde ${desde}): ${base.length} duelo(s) publicável(is) na base`)
@@ -1169,7 +1259,7 @@ async function duelosNaWikipedia(V: FrPollsData) {
     const perto = base.find((b) => b.inst === l.inst && b.par === par && diasEntre(b.fim, l.fim) <= 3)
     if (perto) { console.log(`   ≈ ${quem}: na base com fim do campo ${perto.fim}; data diferente entre as fontes, conferir`); continue }
     const pf = pend.find((p) => p.inst === l.inst && (p.fim ? diasEntre(p.fim, l.fim) <= 1 : l.amostra != null && p.amostras.includes(l.amostra)))
-    if (pf) { emPend++; console.log(`   ⏳ ${quem}: é da ficha pendente ${pf.numero}, aguarda a base`); continue }
+    if (pf) { emPend++; console.log(`   ⏳ ${quem}: é da ficha pendente ${pf.numero}${pf.via}, aguarda a base`); continue }
     const rodada = V.pesquisas.find((p) => chaveInstituto(p.instituto) === l.inst && diasEntre(p.campo.fim, l.fim) <= 1)
     console.log(rodada
       ? `   ⚠️ DUELO FORA DA BASE numa rodada que a base tem (ficha ${rodada.ficha.numero ?? 'sem número'}): ${quem} → ler a ficha e avisar a base; nenhum número entra à mão · ${l.link}`
