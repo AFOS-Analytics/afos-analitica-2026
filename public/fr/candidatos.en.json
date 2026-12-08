@@ -80,7 +80,7 @@
       "nuanceInferida": true,
       "nascimento": "1969-02-02",
       "cargo": "Mayor of Cannes since 2014 (re-elected in 2026); president of the Association of Mayors of France",
-      "candidatura": "Declared on 03/31/2026, when he left Les Républicains. On 11/25/2026, he was re-elected president of the Association of Mayors of France with 72% of the vote, against Philippe Laurent, mayor of Sceaux. On 11/30/2026, he had dinner with Édouard Philippe, Gabriel Attal, and Bruno Retailleau at the invitation of Gérard Larcher, president of the Senate. According to Larcher, the differences among the four over the method for choosing a single candidate remain. His party has announced a major campaign rally in Lyon (Eurexpo, Chassieu) for 12/13/2026.",
+      "candidatura": "Declared on 03/31/2026, when he left Les Républicains. On 11/25/2026, he was re-elected president of the Association of Mayors of France with 72% of the vote, against Philippe Laurent, mayor of Sceaux. On 11/30/2026, he had dinner with Édouard Philippe, Gabriel Attal, and Bruno Retailleau at the invitation of Gérard Larcher, president of the Senate. According to Larcher, the differences among the four over the method for choosing a single candidate remain. On 12/06/2026, deputy Guillaume Kasbarian, a former minister of housing and of the civil service, left Renaissance and endorsed him. Nouvelle Énergie has announced a major campaign rally in Lyon (Eurexpo, Chassieu) for 12/13/2026.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -101,6 +101,10 @@
         {
           "rotulo": "Nouvelle Énergie",
           "url": "https://www.unenouvelleenergie.fr/event/meeting-de-david-lisnard-a-lyon/"
+        },
+        {
+          "rotulo": "Brut",
+          "url": "https://www.brut.media/fr/articles/l-ancien-ministre-guillaume-kasbarian-soutient-david-lisnard-a-l-election-presidentielle-de-2027"
         }
       ]
     },

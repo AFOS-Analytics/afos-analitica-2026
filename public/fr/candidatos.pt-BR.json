@@ -80,7 +80,7 @@
       "nuanceInferida": true,
       "nascimento": "1969-02-02",
       "cargo": "Prefeito de Cannes desde 2014 (reeleito em 2026); presidente da Associação dos Prefeitos da França",
-      "candidatura": "Declarado em 31/03/2026, quando deixou Les Républicains. Em 25/11/2026, foi reeleito presidente da Associação dos Prefeitos da França, com 72% dos votos, contra Philippe Laurent, prefeito de Sceaux. Em 30/11/2026, jantou com Édouard Philippe, Gabriel Attal e Bruno Retailleau a convite de Gérard Larcher, presidente do Senado. Segundo Larcher, as divergências entre os quatro sobre o método para escolher um só candidato permanecem. O partido anunciou para 13/12/2026 um grande comício de campanha em Lyon (Eurexpo, Chassieu).",
+      "candidatura": "Declarado em 31/03/2026, quando deixou Les Républicains. Em 25/11/2026, foi reeleito presidente da Associação dos Prefeitos da França, com 72% dos votos, contra Philippe Laurent, prefeito de Sceaux. Em 30/11/2026, jantou com Édouard Philippe, Gabriel Attal e Bruno Retailleau a convite de Gérard Larcher, presidente do Senado. Segundo Larcher, as divergências entre os quatro sobre o método para escolher um só candidato permanecem. Em 06/12/2026, o deputado Guillaume Kasbarian, ex-ministro da Habitação e da Função Pública, deixou o Renaissance e declarou apoio a ele. A Nouvelle Énergie anunciou para 13/12/2026 um grande comício de campanha em Lyon (Eurexpo, Chassieu).",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -101,6 +101,10 @@
         {
           "rotulo": "Nouvelle Énergie",
           "url": "https://www.unenouvelleenergie.fr/event/meeting-de-david-lisnard-a-lyon/"
+        },
+        {
+          "rotulo": "Brut",
+          "url": "https://www.brut.media/fr/articles/l-ancien-ministre-guillaume-kasbarian-soutient-david-lisnard-a-l-election-presidentielle-de-2027"
         }
       ]
     },
