@@ -1193,7 +1193,7 @@ async function publicadaSemFicha(V: FrPollsData, pelosTexto: PendenteTexto[] = [
     const outro = ls.map(linkDeOutro).find(Boolean)
     if (outro && ls.every((x) => linkDeOutro(x) || !x.link)) {
       console.log(`   ❔ SEM FONTE PRÓPRIA: ${quem} · o link é do site de OUTRO instituto (${outro}): ${l.link}`)
-      console.log(`      ↳ nenhuma ficha pendente do instituto casa; não listar como pesquisa publicada até achar a fonte (site do instituto, do cliente, ficha da Commission)`)
+      console.log(`      ↳ nenhuma ficha pendente do instituto casa ainda. Pode ser pesquisa REAL com link errado: em 07/Dez/2026 a linha "Odoxa" (2-3/12, n=1.302) tinha o link da Harris e a ficha 10419 saiu no dia seguinte. Dizer ao André "sem fonte confirmada AINDA", nunca "não existe"; procurar no site do instituto e esperar a ficha`)
       continue
     }
     const semFim = pend.find((p) => p.inst === l.inst && !p.fim)
