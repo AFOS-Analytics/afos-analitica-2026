@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-08",
   "grade": {
     "nota": "Bloques de la grilla oficial del Ministerio del Interior francés (circular del 02/02/2026, anexo 3), aplicada al partido de cada candidato. El Consejo de Estado confirmó la grilla el 27/02/2026 (decisión nº 512694). El AFOS no clasifica candidatos: reproduce la clasificación oficial.",
     "fontes": [
@@ -80,7 +80,7 @@
       "nuanceInferida": true,
       "nascimento": "1969-02-02",
       "cargo": "Alcalde de Cannes desde 2014 (reelegido en 2026); presidente de la Asociación de Alcaldes de Francia",
-      "candidatura": "Declarado el 31/03/2026, cuando dejó Les Républicains. El 25/11/2026 fue reelegido presidente de la Asociación de Alcaldes de Francia, con el 72% de los votos, frente a Philippe Laurent, alcalde de Sceaux. El 30/11/2026 cenó con Édouard Philippe, Gabriel Attal y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen.",
+      "candidatura": "Declarado el 31/03/2026, cuando dejó Les Républicains. El 25/11/2026 fue reelegido presidente de la Asociación de Alcaldes de Francia, con el 72% de los votos, frente a Philippe Laurent, alcalde de Sceaux. El 30/11/2026 cenó con Édouard Philippe, Gabriel Attal y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen. Su partido anunció para el 13/12/2026 un gran mitin de campaña en Lyon (Eurexpo, Chassieu).",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -97,6 +97,10 @@
         {
           "rotulo": "franceinfo",
           "url": "https://www.franceinfo.fr/elections/a-ce-stade-les-divergences-demeurent-gerard-larcher-dresse-un-constat-d-echec-apres-le-diner-qu-il-a-organise-entre-les-candidats-du-centre-et-de-la-droite-a-la-presidentielle_8307084.html"
+        },
+        {
+          "rotulo": "Nouvelle Énergie",
+          "url": "https://www.unenouvelleenergie.fr/event/meeting-de-david-lisnard-a-lyon/"
         }
       ]
     },
