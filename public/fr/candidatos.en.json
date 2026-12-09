@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "grade": {
     "nota": "Blocs from the official grid of the French Interior Ministry (circular of 02/02/2026, annex 3), applied to each candidate's party. The Conseil d'État upheld the grid on 02/27/2026 (decision no. 512694). AFOS does not classify candidates: it reproduces the official classification.",
     "fontes": [
@@ -142,7 +142,7 @@
       "nuanceInferida": false,
       "nascimento": "1970-11-28",
       "cargo": "Mayor of Le Havre; prime minister from 2017 to 2020",
-      "candidatura": "Declared on 09/03/2024, in an interview with the weekly Le Point. On 11/30/2026, he had dinner with Gabriel Attal, David Lisnard, and Bruno Retailleau at the invitation of Gérard Larcher, president of the Senate. According to Larcher, the differences among the four over the method for choosing a single candidate remain.",
+      "candidatura": "Declared on 09/03/2024, in an interview with the weekly Le Point. On 11/30/2026, he had dinner with Gabriel Attal, David Lisnard, and Bruno Retailleau at the invitation of Gérard Larcher, president of the Senate. According to Larcher, the differences among the four over the method for choosing a single candidate remain. On 12/09/2026, he released the book \"Le Pari de la vérité\".",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -159,6 +159,10 @@
         {
           "rotulo": "franceinfo",
           "url": "https://www.franceinfo.fr/elections/a-ce-stade-les-divergences-demeurent-gerard-larcher-dresse-un-constat-d-echec-apres-le-diner-qu-il-a-organise-entre-les-candidats-du-centre-et-de-la-droite-a-la-presidentielle_8307084.html"
+        },
+        {
+          "rotulo": "Sud Radio",
+          "url": "https://www.sudradio.fr/sud-radio/presidentielle-2027-edouard-philippe-mise-t-il-sur-son-livre-programme-pour-relancer-sa-campagne"
         }
       ]
     },
@@ -219,7 +223,7 @@
       "nuanceInferida": false,
       "nascimento": "1960-11-20",
       "cargo": "President of LR; interior minister from 2024 to 2025",
-      "candidatura": "Chosen by LR members on 04/19/2026, with 73.8%. On 11/30/2026, he had dinner with Édouard Philippe, Gabriel Attal, and David Lisnard at the invitation of Gérard Larcher, president of the Senate. According to Larcher, the differences among the four over the method for choosing a single candidate remain. On 12/04/2026, he asked the Constitutional Council to move both rounds one week earlier, from 04/18 and 05/02/2027 to 04/11 and 04/25/2027, to keep the runoff away from the May 1 demonstrations.",
+      "candidatura": "Chosen by LR members on 04/19/2026, with 73.8%. On 11/30/2026, he had dinner with Édouard Philippe, Gabriel Attal, and David Lisnard at the invitation of Gérard Larcher, president of the Senate. According to Larcher, the differences among the four over the method for choosing a single candidate remain. On 12/04/2026, he asked the Constitutional Council to move both rounds one week earlier, from 04/18 and 05/02/2027 to 04/11 and 04/25/2027, to keep the runoff away from the May 1 demonstrations. On 12/09/2026, Emmanuel Macron asked for new consultations on the dates of both rounds; the option under debate is to bring them forward to 04/11 and 04/25/2027.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -236,6 +240,10 @@
         {
           "rotulo": "franceinfo",
           "url": "https://www.franceinfo.fr/elections/bruno-retailleau-saisit-le-conseil-constitutionnel-sur-les-dates-de-la-presidentielle_8315901.html"
+        },
+        {
+          "rotulo": "Ouest-France",
+          "url": "https://www.ouest-france.fr/elections/presidentielle/election-presidentielle-2027-cinq-questions-sur-le-debat-autour-des-dates-des-premier-et-second-tours-3b1b692c-e720-11f1-afa7-9a0bb82a33d1"
         }
       ]
     },
