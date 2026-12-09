@@ -738,6 +738,27 @@ async function oQueAPendenteDiz(V: FrPollsData) {
       const j = r.ok ? (await r.json()) as { items: { number: number; state: string; title: string; pull_request?: unknown; created_at: string }[] } : null
       const itens = (j?.items ?? []).map((i) => `${i.pull_request ? 'PR' : 'issue'} #${i.number} ${i.state} ${i.created_at.slice(0, 16)}Z "${i.title.slice(0, 70)}"`)
       console.log(`      ↳ base MieuxVoter: ${j ? (itens.length ? itens.join(' · ') : 'nada menciona a ficha ainda') : `busca HTTP ${r.status}`}`)
+      /**
+       * Veredito do robô de triagem da base (09/Dez/2026). O robô (LLM) comenta em cada issue
+       * "Oui, il y a des intentions de vote" ou "Non, il n'y a pas d'intentions de vote", e a
+       * base estrutura a partir disso. Na 10419 (Odoxa, rótulo "Pres IV") ele disse NÃO porque a
+       * ficha da Odoxa traz só o QUESTIONÁRIO (T1H1-3, T2H1-4), sem tabela de resultado; os
+       * números estão no relatório do instituto. Um "Não" numa ficha que o atalho trata como
+       * pendente de intenção de voto pode fazer a pesquisa nunca entrar: avisar o André.
+       */
+      for (const it of (j?.items ?? []).filter((i) => !i.pull_request && i.state === 'open')) {
+        try {
+          const rc = await fetch(`https://api.github.com/repos/MieuxVoter/presidentielle2027/issues/${it.number}/comments`, { headers: { 'User-Agent': UA_FICHA, Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(15_000) })
+          const cs = rc.ok ? (await rc.json()) as { body: string; created_at: string }[] : null
+          if (!cs) { console.log(`      ↳ #${it.number}: comentários não lidos (HTTP ${rc.status})`); continue }
+          const tri = cs.find((c) => /il y a des intentions de vote|il n[’']y a pas d[’']intentions de vote/i.test(c.body))
+          if (!tri) { console.log(`      ↳ #${it.number}: sem veredito do robô de triagem ainda (${cs.length} comentário(s))`); continue }
+          const nao = /il n[’']y a pas d[’']intentions de vote/i.test(tri.body)
+          console.log(nao
+            ? `      ↳ ⚠️ #${it.number}: o robô de triagem da base disse NÃO ("il n'y a pas d'intentions de vote", ${tri.created_at.slice(0, 16)}Z), mas a ficha está entre as pendentes de intenção de voto. Provável ficha só com questionário: os resultados estão no relatório do instituto. Avisar o André (comentar na issue só com ordem dele)`
+            : `      ↳ #${it.number}: o robô de triagem da base disse SIM (${tri.created_at.slice(0, 16)}Z); aguarda alguém estruturar`)
+        } catch (err) { console.log(`      ↳ #${it.number}: comentários não lidos (${err instanceof Error ? err.message : String(err)})`) }
+      }
     } catch (err) { console.log(`      ↳ base MieuxVoter: busca falhou (${err instanceof Error ? err.message : String(err)})`) }
   }
 }
