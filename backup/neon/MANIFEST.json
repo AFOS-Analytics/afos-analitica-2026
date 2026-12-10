@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-09T23:45:17.194Z",
+  "geradoEm": "2026-12-10T05:15:17.278Z",
   "observacao": "geradoEm usa o registro mais recente do banco, nao o relogio da maquina, para o backup ser reproduzivel e o diff ficar vazio quando nada mudou",
   "repositorioPublico": true,
   "tabelasExcluidasPorConterDadoPessoal": {
@@ -16,8 +16,8 @@
     "llmRun": "pode conter prompt com dado de usuário",
     "modelOutput": "pode conter resposta sobre dado de usuário"
   },
-  "totalLinhas": 215711,
-  "totalBytesComprimidos": 19708299,
+  "totalLinhas": 216221,
+  "totalBytesComprimidos": 19736855,
   "arquivos": [
     {
       "arquivo": "marketPrice/2026-04.csv.gz",
@@ -69,20 +69,20 @@
     },
     {
       "arquivo": "marketPrice/2026-12.csv.gz",
-      "linhas": 13019,
-      "sha256": "264fea89f529f05c",
-      "bytesGz": 700617
+      "linhas": 13394,
+      "sha256": "752745dd56c849c0",
+      "bytesGz": 720378
     },
     {
       "arquivo": "marketOutcome/2026-04.csv.gz",
       "linhas": 171,
-      "sha256": "03c67b25b74dbd43",
-      "bytesGz": 8698
+      "sha256": "8ffd66430603b294",
+      "bytesGz": 8708
     },
     {
       "arquivo": "marketOutcome/2026-05.csv.gz",
       "linhas": 5,
-      "sha256": "c37de85502e7bf46",
+      "sha256": "08b3ed1b7bfdb7af",
       "bytesGz": 475
     },
     {
@@ -94,8 +94,8 @@
     {
       "arquivo": "marketOutcome/2026-07.csv.gz",
       "linhas": 60,
-      "sha256": "8a73c457430f6a47",
-      "bytesGz": 2610
+      "sha256": "f5b88bcf42ace25d",
+      "bytesGz": 2614
     },
     {
       "arquivo": "marketOutcome/2026-08.csv.gz",
@@ -112,25 +112,25 @@
     {
       "arquivo": "marketOutcome/2026-10.csv.gz",
       "linhas": 4,
-      "sha256": "6aa60fef46c44c10",
-      "bytesGz": 412
+      "sha256": "6176839cee5de9f3",
+      "bytesGz": 413
     },
     {
       "arquivo": "marketOutcome/2026-11.csv.gz",
       "linhas": 126,
-      "sha256": "6749202574e79ad5",
-      "bytesGz": 5228
+      "sha256": "1374ce93e38462ee",
+      "bytesGz": 5225
     },
     {
       "arquivo": "marketOutcome/2026-12.csv.gz",
       "linhas": 7,
-      "sha256": "7bbe1cfcb5dceb51",
-      "bytesGz": 605
+      "sha256": "490d2871eaf88b5b",
+      "bytesGz": 606
     },
     {
       "arquivo": "market/2026-04.csv.gz",
       "linhas": 18,
-      "sha256": "6565eac43cee52b1",
+      "sha256": "d7db1d02ae194e10",
       "bytesGz": 1822
     },
     {
@@ -142,20 +142,20 @@
     {
       "arquivo": "market/2026-07.csv.gz",
       "linhas": 7,
-      "sha256": "f36f3dd363e56d5a",
+      "sha256": "7e43500cc3458f51",
       "bytesGz": 901
     },
     {
       "arquivo": "market/2026-11.csv.gz",
       "linhas": 4,
-      "sha256": "4b5100502f2373a5",
+      "sha256": "d9cdcd51fd35893f",
       "bytesGz": 578
     },
     {
       "arquivo": "marketEvent/2026-04.csv.gz",
       "linhas": 8,
-      "sha256": "325b5a6038138362",
-      "bytesGz": 704
+      "sha256": "e6316c18dd224d3b",
+      "bytesGz": 703
     },
     {
       "arquivo": "marketEvent/2026-06.csv.gz",
@@ -166,14 +166,14 @@
     {
       "arquivo": "marketEvent/2026-07.csv.gz",
       "linhas": 15,
-      "sha256": "5e7a80e68854d607",
-      "bytesGz": 1178
+      "sha256": "fd1e91bdcb9639f9",
+      "bytesGz": 1179
     },
     {
       "arquivo": "marketEvent/2026-11.csv.gz",
       "linhas": 4,
-      "sha256": "fa950ba72cbc2b02",
-      "bytesGz": 430
+      "sha256": "c8924b1ac0e70ea3",
+      "bytesGz": 431
     },
     {
       "arquivo": "source/2026-04.csv.gz",
@@ -381,9 +381,9 @@
     },
     {
       "arquivo": "kalshiPreco/2026-12.csv.gz",
-      "linhas": 6262,
-      "sha256": "b1aadec92505203e",
-      "bytesGz": 425314
+      "linhas": 6386,
+      "sha256": "3259e083a734644f",
+      "bytesGz": 433704
     },
     {
       "arquivo": "kalshiCaptura/2026-11.csv.gz",
@@ -393,9 +393,9 @@
     },
     {
       "arquivo": "kalshiCaptura/2026-12.csv.gz",
-      "linhas": 432,
-      "sha256": "aa91676cb9b857e8",
-      "bytesGz": 15278
+      "linhas": 443,
+      "sha256": "c9371b2af960dc79",
+      "bytesGz": 15669
     }
   ]
 }
