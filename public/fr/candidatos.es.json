@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-12",
   "grade": {
     "nota": "Bloques de la grilla oficial del Ministerio del Interior francés (circular del 02/02/2026, anexo 3), aplicada al partido de cada candidato. El Consejo de Estado confirmó la grilla el 27/02/2026 (decisión nº 512694). El AFOS no clasifica candidatos: reproduce la clasificación oficial.",
     "fontes": [
@@ -80,7 +80,7 @@
       "nuanceInferida": true,
       "nascimento": "1969-02-02",
       "cargo": "Alcalde de Cannes desde 2014 (reelegido en 2026); presidente de la Asociación de Alcaldes de Francia",
-      "candidatura": "Declarado el 31/03/2026, cuando dejó Les Républicains. El 25/11/2026 fue reelegido presidente de la Asociación de Alcaldes de Francia, con el 72% de los votos, frente a Philippe Laurent, alcalde de Sceaux. El 30/11/2026 cenó con Édouard Philippe, Gabriel Attal y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen. El 06/12/2026, el diputado Guillaume Kasbarian, exministro de Vivienda y de Función Pública, dejó Renaissance y le dio su apoyo. Nouvelle Énergie anunció para el 13/12/2026 un gran mitin de campaña en Lyon (Eurexpo, Chassieu).",
+      "candidatura": "Declarado el 31/03/2026, cuando dejó Les Républicains. El 25/11/2026 fue reelegido presidente de la Asociación de Alcaldes de Francia, con el 72% de los votos, frente a Philippe Laurent, alcalde de Sceaux. El 30/11/2026 cenó con Édouard Philippe, Gabriel Attal y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen. El 06/12/2026, el diputado Guillaume Kasbarian, exministro de Vivienda y de Función Pública, dejó Renaissance y le dio su apoyo. Nouvelle Énergie anunció para el 13/12/2026 un gran mitin de campaña en Lyon (Eurexpo, Chassieu). El 10/12/2026 dijo oponerse a un debate sin votación al final; Édouard Philippe, Gabriel Attal y Bruno Retailleau aceptaron un debate el 12/01/2027 ante unos 200 parlamentarios de su campo.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -105,6 +105,10 @@
         {
           "rotulo": "Brut",
           "url": "https://www.brut.media/fr/articles/l-ancien-ministre-guillaume-kasbarian-soutient-david-lisnard-a-l-election-presidentielle-de-2027"
+        },
+        {
+          "rotulo": "AFP (Boursorama)",
+          "url": "https://www.boursorama.com/actualite-economique/actualites/philippe-et-ses-soutiens-affichent-leur-unite-et-appellent-lisnard-au-debat-c011366f5f4f371df41fa85d3ba49683"
         }
       ]
     },
@@ -142,7 +146,7 @@
       "nuanceInferida": false,
       "nascimento": "1970-11-28",
       "cargo": "Alcalde de Le Havre; primer ministro de 2017 a 2020",
-      "candidatura": "Declarado el 03/09/2024, en una entrevista con el semanario Le Point. El 30/11/2026 cenó con Gabriel Attal, David Lisnard y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen. El 09/12/2026 publicó el libro \"Le Pari de la vérité\".",
+      "candidatura": "Declarado el 03/09/2024, en una entrevista con el semanario Le Point. El 30/11/2026 cenó con Gabriel Attal, David Lisnard y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen. El 09/12/2026 publicó el libro \"Le Pari de la vérité\". El 12/12/2026, de visita en Mayenne, defendió un debate de fondo entre los cuatro candidatos de la derecha y el centro y aplazó a finales de febrero de 2027 la elección de un candidato único. Él, Gabriel Attal y Bruno Retailleau aceptaron un debate el 12/01/2027 ante unos 200 parlamentarios de su campo; David Lisnard se opone a un debate sin votación al final.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -163,6 +167,10 @@
         {
           "rotulo": "Sud Radio",
           "url": "https://www.sudradio.fr/sud-radio/presidentielle-2027-edouard-philippe-mise-t-il-sur-son-livre-programme-pour-relancer-sa-campagne"
+        },
+        {
+          "rotulo": "AFP (Boursorama)",
+          "url": "https://www.boursorama.com/actualite-economique/actualites/philippe-et-ses-soutiens-affichent-leur-unite-et-appellent-lisnard-au-debat-c011366f5f4f371df41fa85d3ba49683"
         }
       ]
     },
@@ -196,7 +204,7 @@
       "nuanceInferida": false,
       "nascimento": "1989-03-16",
       "cargo": "Primer ministro en 2024; secretario general de Renaissance",
-      "candidatura": "Declarado el 22/05/2026. El 30/11/2026 cenó con Édouard Philippe, David Lisnard y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen. El 02/12/2026 dijo que los candidatos tienen hasta Navidad para elegir un método de desempate.",
+      "candidatura": "Declarado el 22/05/2026. El 30/11/2026 cenó con Édouard Philippe, David Lisnard y Bruno Retailleau por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen. El 02/12/2026 dijo que los candidatos tienen hasta Navidad para elegir un método de desempate. Según la AFP (12/12/2026), él, Édouard Philippe y Bruno Retailleau aceptaron un debate el 12/01/2027 ante unos 200 parlamentarios de su campo; David Lisnard se opone a un debate sin votación al final.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -213,6 +221,10 @@
         {
           "rotulo": "LCP",
           "url": "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne"
+        },
+        {
+          "rotulo": "AFP (Boursorama)",
+          "url": "https://www.boursorama.com/actualite-economique/actualites/philippe-et-ses-soutiens-affichent-leur-unite-et-appellent-lisnard-au-debat-c011366f5f4f371df41fa85d3ba49683"
         }
       ]
     },
@@ -223,7 +235,7 @@
       "nuanceInferida": false,
       "nascimento": "1960-11-20",
       "cargo": "Presidente de LR; ministro del Interior de 2024 a 2025",
-      "candidatura": "Elegido por los afiliados de LR el 19/04/2026, con 73,8%. El 30/11/2026 cenó con Édouard Philippe, Gabriel Attal y David Lisnard por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen. El 04/12/2026 pidió al Consejo Constitucional adelantar una semana las dos vueltas, del 18/04 y el 02/05/2027 al 11 y el 25/04/2027, para alejar la segunda vuelta de las manifestaciones del 1 de mayo. El 09/12/2026, Emmanuel Macron pidió nuevas consultas sobre las fechas de las dos vueltas; la opción en debate es adelantarlas al 11 y 25/04/2027.",
+      "candidatura": "Elegido por los afiliados de LR el 19/04/2026, con 73,8%. El 30/11/2026 cenó con Édouard Philippe, Gabriel Attal y David Lisnard por invitación de Gérard Larcher, presidente del Senado. Según Larcher, las diferencias entre los cuatro sobre el método para elegir a un solo candidato se mantienen. El 04/12/2026 pidió al Consejo Constitucional adelantar una semana las dos vueltas, del 18/04 y el 02/05/2027 al 11 y el 25/04/2027, para alejar la segunda vuelta de las manifestaciones del 1 de mayo. El 09/12/2026, Emmanuel Macron pidió nuevas consultas sobre las fechas de las dos vueltas; la opción en debate es adelantarlas al 11 y 25/04/2027. El mismo día, el ministro del Interior, Laurent Nuñez, dijo en el Senado que las fechas se fijarán a más tardar diez semanas antes de la primera vuelta. Según la AFP (12/12/2026), él, Édouard Philippe y Gabriel Attal aceptaron un debate el 12/01/2027 ante unos 200 parlamentarios de su campo; David Lisnard se opone a un debate sin votación al final.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -244,6 +256,14 @@
         {
           "rotulo": "Ouest-France",
           "url": "https://www.ouest-france.fr/elections/presidentielle/election-presidentielle-2027-cinq-questions-sur-le-debat-autour-des-dates-des-premier-et-second-tours-3b1b692c-e720-11f1-afa7-9a0bb82a33d1"
+        },
+        {
+          "rotulo": "AFP (Boursorama)",
+          "url": "https://www.boursorama.com/actualite-economique/actualites/philippe-et-ses-soutiens-affichent-leur-unite-et-appellent-lisnard-au-debat-c011366f5f4f371df41fa85d3ba49683"
+        },
+        {
+          "rotulo": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-l-ecologiste-marine-tondelier-se-dit-fiere-de-l-alliance-avec-lfi_8321136.html"
         }
       ]
     },
