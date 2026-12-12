@@ -42,7 +42,7 @@ console.log(`Varredura de pesquisas FRA · agora ${new Date(AGORA).toISOString()
 console.log('\n== COMMISSION DES SONDAGES')
 let fichas = []
 try {
-  const lista = (h) => [...h.matchAll(/fichiers\/(?:add|open)\/(\d+)"[^>]*>\s*([^<]+)/g)].map((m) => ({ id: +m[1], rotulo: ent(m[2]), numero: +(ent(m[2]).match(/^(\d{4,5})/)?.[1] ?? 0) }))
+  const lista = (h) => [...h.matchAll(/\/(?:add|open)\/(\d+)"[^>]*>\s*([^<]+)/g)].map((m) => ({ id: +m[1], rotulo: ent(m[2]), numero: +(ent(m[2]).match(/^(\d{4,5})/)?.[1] ?? 0) }))
   const geral = lista(await texto(`${COMMISSION}/notices/`))
   fichas = lista(await texto(`${COMMISSION}/medias/fichiers/bytag/14/2027-Presidentielle`))
   const maxId = Math.max(...geral.map((f) => f.id), ...fichas.map((f) => f.id))

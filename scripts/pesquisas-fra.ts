@@ -241,8 +241,13 @@ async function main() {
   const sai = [...pn.values()].filter((p) => !pv.has(p.pollId))
   console.log(`\n== TELA: publicáveis Neon ${pn.size} · ao vivo ${pv.size} · entrariam ${entra.length} · sairiam ${sai.length}`)
   const desc = (p: FrPesquisa) => `${p.pollId} ${p.instituto}/${p.cliente} campo ${p.campo.inicio}..${p.campo.fim} ficha ${p.ficha.numero} T${p.turno} ${p.hipotese ?? ''}`.trim()
-  for (const p of entra) console.log(`   + ${desc(p)}`)
-  for (const p of sai) console.log(`   - ${desc(p)}`)
+  // Coleta ao vivo VAZIA (12/Dez/2026): as 436 linhas "sairiam" não são pesquisa saindo, são leitura cega.
+  const aoVivoVazia = !Number(V.qualidade.fichasNaListagem) || !V.pesquisas.length
+  if (aoVivoVazia) console.log('   (coleta ao vivo vazia: a lista do que "sairia" não é pesquisa saindo, é leitura cega; omitida)')
+  else {
+    for (const p of entra) console.log(`   + ${desc(p)}`)
+    for (const p of sai) console.log(`   - ${desc(p)}`)
+  }
 
   // ── 3. Qualidade ───────────────────────────────────────────────────────────
   console.log('\n== QUALIDADE (Neon → ao vivo)')
@@ -252,6 +257,13 @@ async function main() {
     const nota = O_QUE_FAZER[k] && Number(b) > 0 ? `  · ${O_QUE_FAZER[k]}` : ''
     const mudou = a === undefined ? '  (campo novo, o registro do Neon não o tem)' : a !== b ? '  (mudou)' : ''
     console.log(`   ${k.padEnd(20)} ${String(a ?? '—').padStart(5)} → ${String(b).padStart(5)}${mudou}${nota}`)
+  }
+  // Com a coleta ao vivo vazia, as seções seguintes comparam a base e a imprensa com NADA: em
+  // 12/Dez/2026 saíram "0 de 0 rodadas achadas → CONFERE" (controle verde sem caso), "PRÓXIMOS 7
+  // DIAS: nada sai → CONFERE" e "sem lista na base" para pesquisas que estão na tela. Para aqui.
+  if (aoVivoVazia) {
+    console.log(`\n⛔ PARADO AQUI: a coleta ao vivo veio vazia (fichas ${V.qualidade.fichasNaListagem}, pesquisas ${V.pesquisas.length}${V.qualidade.falhas?.length ? `; falhas: ${V.qualidade.falhas.join(' | ')}` : ''}). As seções seguintes comparam com a coleta ao vivo e dariam controle verde sem caso. Consertar a leitura e rodar de novo; a tela segue com ${r.slug}.`)
+    return
   }
 
   // ── 4 e 5. Por que ficou fora, e renumeração ───────────────────────────────
@@ -1015,9 +1027,20 @@ async function indiceDaBase(V: FrPollsData, fichasHtml: string) {
   const idadeH = ultimo ? (agora.getTime() - new Date(ultimo).getTime()) / 36e5 : null
   const execs = runs ? runs.slice(0, 6).map((w) => `${w.created_at.slice(5, 10)} ${w.conclusion === 'success' ? 'ok' : w.conclusion ?? 'rodando'}`).join(' · ') : 'não lidas (API do GitHub)'
   console.log(`   ficha mais nova da listagem que está no catálogo: ${maiorCatalogo} · listagem da Commission até a ${Math.max(...fichas.map((f) => num(f.numero)))} · último commit do índice ${ultimo ?? 'n/d'}${idadeH != null ? ` (${idadeH.toFixed(0)}h)` : ''} · raspador: ${execs}`)
-  if (!acima.length) { console.log(`   ✓ o catálogo tem todas as fichas da listagem acima da ${maiorCitada}`); return }
+  // A última execução TERMINADA do raspador (12/Dez/2026): o índice tinha commit de 23h e a seção
+  // dizia "normal", com o raspador do dia quebrado (a Commission voltou a /notices/ e um endereço
+  // fixo no download.py deixou de levar ao PDF). A falha de hoje é o índice parado de amanhã.
+  const ultRun = runs?.find((w) => w.conclusion !== null)
+  const avisoFalha = ultRun?.conclusion === 'failure'
+    ? `   ⚠️ a ÚLTIMA execução do raspador FALHOU (${ultRun.created_at.slice(0, 16).replace('T', ' ')} UTC): se a próxima também falhar, o índice para e o robô da base deixa de abrir aviso de ficha nova → ler o log (gh run list -R MieuxVoter/sondages-commission-index; gh run view <id> --log-failed) e dizer ao André`
+    : null
+  if (!acima.length) { console.log(`   ✓ o catálogo tem todas as fichas da listagem acima da ${maiorCitada}`); if (avisoFalha) console.log(avisoFalha); return }
   const lista = acima.map((f) => f.numero).join(' ')
-  if (idadeH != null && idadeH <= 36) { console.log(`   ⏳ ${acima.length} ficha(s) da listagem ainda fora do catálogo (${lista}); o índice anda 1x por dia: normal`); return }
+  if (idadeH != null && idadeH <= 36) {
+    console.log(`   ⏳ ${acima.length} ficha(s) da listagem ainda fora do catálogo (${lista}); o índice anda 1x por dia${avisoFalha ? '' : ': normal'}`)
+    if (avisoFalha) console.log(avisoFalha)
+    return
+  }
   const falhas = runs?.filter((w) => w.conclusion === 'failure') ?? []
   const okUlt = runs?.find((w) => w.conclusion === 'success')
   console.log(`   ⚠️ ÍNDICE PARADO: ${acima.length} ficha(s) da listagem fora do catálogo (${lista})${falhas.length ? `; o raspador falhou nas ${falhas.length} últimas execuções lidas${okUlt ? `, último sucesso em ${okUlt.created_at.slice(0, 10)}` : ''}` : ''}. O robô da base não abre aviso dessas fichas, e a base só as estrutura se alguém abrir à mão → dizer ao André (a tela não recebe pesquisa nova enquanto isso)`)
