@@ -36,7 +36,8 @@ const R = JSON.parse(readFileSync(join(OUT, 'data', 'fr-2027-case-summary.json')
 // 1.5.19 (08/Dez/2026): séries até 08/Dez ~02:30 UTC, dia da Weekly Nº 3; pesquisas sem mudança
 // 1.5.20 (08/Dez/2026, noite): séries até 08/Dez ~21:00 UTC; ficha 10419 (Odoxa) entre as pendentes; listas publicadas sem mudança
 // 1.5.21 (09/Dez/2026, noite): séries até 09/Dez ~23:57 UTC; listas publicadas e pendentes sem mudança
-const VERSAO = '1.5.21'
+// 1.5.22 (12/Dez/2026, noite): séries até 12/Dez ~22:53 UTC; fichas 10423 (Ifop) e 10424 (OpinionWay) entre as pendentes; listas publicadas sem mudança
+const VERSAO = '1.5.22'
 // DOI do deposito no Harvard Dataverse, reservado em 29/Nov/2026 (scripts/harvard-fr2027.mjs).
 // A citacao nao nomeia versao: o DOI resolve para a ultima.
 const DOI = '10.7910/DVN/ILV2NZ'
