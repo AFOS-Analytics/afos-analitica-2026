@@ -85,6 +85,18 @@ Conferir que a 1ª linha diz **`país = FR`**. Ele conta os blocos pelo loader, 
 5. **Broadcast:** `npx tsx scripts/broadcast-afos-weekly.ts AAAA-MM-DD --pais=fr --dry-run`, conferir contagem e idiomas; `curl` nos 3 links conferindo o **`og:title`** (307 e 200 são sucesso, código sozinho não prova país); só então o envio real.
 6. **IndexNow**, depois do deploy de produção: `node scripts/indexnow-ping.mjs --edicao=weekly/fr/AAAA-MM-DD --dry-run`, conferir a lista, e rodar sem `--dry-run`.
 
+## Edição ATRASADA, com a data da segunda (15/Dez/2026, №4)
+
+A №4 era de segunda 14/12 e foi escrita na terça 15/12, por pedido do André ("publicar com a data original de segunda e enviar broadcast"). Valem as regras da edição atrasada do `/tradeoff-fra` (seção "Edição ATRASADA"), trocando quinta por segunda:
+- **O fim da semana é o FECHAMENTO da segunda** (último ponto gravado no dia UTC) e a âncora é o fechamento da segunda anterior. Se a edição anterior publicou uma leitura de outra hora (a №3 publicou a de 01:15 UTC de 08/12), a metodologia diz qual preço dela não é o ponto de partida.
+- **Nada depois do corte entra**: nem fato de imprensa (a reserva de Lisnard na AMF, de 15/12, ficou fora), nem lista que entrou na base depois (a OpinionWay/RCF 10406 entrou na tela em 15/12 e ficou fora).
+- **A trava não se roda no passado**: `npx tsx scripts/fechamento-certificado-fra.ts --dia=AAAA-MM-DD --de=<segunda anterior> --ordem="A>B"`; a metodologia diz que nenhum preço é leitura certificada.
+- **Séries**: `semana-do-contrato.mjs --neon --de=<terça seguinte à segunda anterior> --ate=<segunda>` (a linha "véspera" é a âncora); `semana-kalshi.ts --de=<segunda anterior>`.
+- 🆕 **Pesquisas COMO A TELA ESTAVA no dia**: `npx tsx scripts/tela-pesquisas-fra-no-dia.ts --dia=AAAA-MM-DD [--par="A|B"]...` usa o ÚLTIMO registro `fr-polls` gravado até o fim do dia (o `frente-a-frente-fra.ts --em=` e o `medidas-fra.ts` usam o registro de AGORA: em 15/12 trariam a 10406). Imprime média de 30 dias, contagens de 45, lista principal, duelos, fichas pendentes daquele registro e os pares pedidos, com controle (listas de cada um = função da tela). Controle positivo conferido: com `--dia=<hoje>` dá o mesmo que o `medidas-fra.ts` (51 listas, Le Pen 33.6 em 27). `semana-pesquisas-fra.ts --de= --ate=` dá a variação da média.
+- **Volume no corte**: `node scripts/volume-acumulado-fra.mjs --de=<segunda anterior> --ate=<segunda>`, linha SEMANA (Neon); a frase pronta usa a rota de agora, então trocar o acumulado pelo do fechamento.
+- **Imprensa da semana**: os registros `fr-press-DD-MM-AAAA` de cada dia (um por dia, com as manchetes do dia).
+- 📨 **Broadcast**: o André pediu o envio no próprio pedido; mesmo assim o texto e o dry-run vão a ele antes do envio real (regra de mostrar o texto antes de enviar).
+
 ## 📅 Calendário
 
 **№1 na segunda 23/Nov/2026** (sugestão de 08/Nov, aguardando confirmação do André), no mesmo dia em que a tela da França vira pública (as 5 chaves: `robots`, `sitemap.ts`, `llms-txt.ts`, IndexNow, `CountrySelector`). Segundas até **03/Mai/2027**, a edição do resultado do 2º turno; **19/Abr/2027** é a do 1º turno.
