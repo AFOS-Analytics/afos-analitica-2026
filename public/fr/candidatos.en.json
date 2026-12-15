@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-15",
   "grade": {
     "nota": "Blocs from the official grid of the French Interior Ministry (circular of 02/02/2026, annex 3), applied to each candidate's party. The Conseil d'État upheld the grid on 02/27/2026 (decision no. 512694). AFOS does not classify candidates: it reproduces the official classification.",
     "fontes": [
@@ -53,7 +53,7 @@
       "nuanceInferida": false,
       "nascimento": "1951-08-19",
       "cargo": "Founder of LFI; candidate in 2012, 2017 and 2022",
-      "candidatura": "Declared on 05/03/2026. On 11/23/2026, the Génération·s party decided to back him, with 85% of its members' votes. On 11/30/2026, Marine Tondelier announced a coalition agreement between Les Écologistes and LFI to back him; Les Écologistes members vote from 12/10 to 12/13/2026.",
+      "candidatura": "Declared on 05/03/2026. On 11/23/2026, the Génération·s party decided to back him, with 85% of its members' votes. On 11/30/2026, Marine Tondelier announced a coalition agreement between Les Écologistes and LFI to back him; Les Écologistes members approved the agreement in a vote held from 12/10 to 12/13/2026, with 67% of the votes cast and 75% turnout.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -70,6 +70,10 @@
         {
           "rotulo": "franceinfo",
           "url": "https://www.franceinfo.fr/elections/marine-tondelier-annonce-que-les-ecologistes-ont-conclu-un-accord-avec-lfi-et-souhaite-faire-campagne-pour-que-jean-luc-melenchon-gagne-l-election-presidentielle_8307546.html"
+        },
+        {
+          "rotulo": "Public Sénat",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-67-des-adherents-ecologistes-approuvent-la-coalition-avec-lfi-et-jean-luc-melenchon"
         }
       ]
     },
@@ -80,7 +84,7 @@
       "nuanceInferida": true,
       "nascimento": "1969-02-02",
       "cargo": "Mayor of Cannes since 2014 (re-elected in 2026); president of the Association of Mayors of France",
-      "candidatura": "Declared on 03/31/2026, when he left Les Républicains. On 11/25/2026, he was re-elected president of the Association of Mayors of France with 72% of the vote, against Philippe Laurent, mayor of Sceaux. On 11/30/2026, he had dinner with Édouard Philippe, Gabriel Attal, and Bruno Retailleau at the invitation of Gérard Larcher, president of the Senate. According to Larcher, the differences among the four over the method for choosing a single candidate remain. On 12/06/2026, deputy Guillaume Kasbarian, a former minister of housing and of the civil service, left Renaissance and endorsed him. Nouvelle Énergie has announced a major campaign rally in Lyon (Eurexpo, Chassieu) for 12/13/2026. On 12/10/2026, he said he opposes a debate with no vote at the end; Édouard Philippe, Gabriel Attal, and Bruno Retailleau have agreed to a debate on 01/12/2027 before about 200 members of parliament from their camp.",
+      "candidatura": "Declared on 03/31/2026, when he left Les Républicains. On 11/25/2026, he was re-elected president of the Association of Mayors of France with 72% of the vote, against Philippe Laurent, mayor of Sceaux. On 11/30/2026, he had dinner with Édouard Philippe, Gabriel Attal, and Bruno Retailleau at the invitation of Gérard Larcher, president of the Senate. According to Larcher, the differences among the four over the method for choosing a single candidate remain. On 12/06/2026, deputy Guillaume Kasbarian, a former minister of housing and of the civil service, left Renaissance and endorsed him. On 12/13/2026, he held his first major campaign rally in Chassieu, near Lyon (Eurexpo). On 12/10/2026, he said he opposes a debate with no vote at the end; Édouard Philippe, Gabriel Attal, and Bruno Retailleau have agreed to a debate on 01/12/2027 before about 200 members of parliament from their camp.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -109,6 +113,10 @@
         {
           "rotulo": "AFP (Boursorama)",
           "url": "https://www.boursorama.com/actualite-economique/actualites/philippe-et-ses-soutiens-affichent-leur-unite-et-appellent-lisnard-au-debat-c011366f5f4f371df41fa85d3ba49683"
+        },
+        {
+          "rotulo": "France 24",
+          "url": "https://www.france24.com/fr/france/20261213-il-se-passe-quelque-chose-lyon-electeurs-de-david-lisnard-veulent-croire-nouvel-espoir-presidentielle-2027-france"
         }
       ]
     },
@@ -204,7 +212,7 @@
       "nuanceInferida": false,
       "nascimento": "1989-03-16",
       "cargo": "Prime minister in 2024; secretary-general of Renaissance",
-      "candidatura": "Declared on 05/22/2026. On 11/30/2026, he had dinner with Édouard Philippe, David Lisnard, and Bruno Retailleau at the invitation of Gérard Larcher, president of the Senate. According to Larcher, the differences among the four over the method for choosing a single candidate remain. On 12/02/2026, he said the candidates have until Christmas to choose a tie-break method. According to AFP (12/12/2026), he, Édouard Philippe, and Bruno Retailleau have agreed to a debate on 01/12/2027 before about 200 members of parliament from their camp; David Lisnard opposes a debate with no vote at the end.",
+      "candidatura": "Declared on 05/22/2026. On 11/30/2026, he had dinner with Édouard Philippe, David Lisnard, and Bruno Retailleau at the invitation of Gérard Larcher, president of the Senate. According to Larcher, the differences among the four over the method for choosing a single candidate remain. On 12/02/2026, he said the candidates have until Christmas to choose a tie-break method. On 12/14/2026, he told Le Figaro that the primary of the right and the centre will not take place and that he is maintaining his candidacy. According to AFP (12/12/2026), he, Édouard Philippe, and Bruno Retailleau have agreed to a debate on 01/12/2027 before about 200 members of parliament from their camp; David Lisnard opposes a debate with no vote at the end.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -225,6 +233,10 @@
         {
           "rotulo": "AFP (Boursorama)",
           "url": "https://www.boursorama.com/actualite-economique/actualites/philippe-et-ses-soutiens-affichent-leur-unite-et-appellent-lisnard-au-debat-c011366f5f4f371df41fa85d3ba49683"
+        },
+        {
+          "rotulo": "LCP",
+          "url": "https://lcp.fr/actualites/presidentielle-gabriel-attal-prend-acte-que-la-primaire-n-aura-pas-lieu-et-maintient-sa"
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-15",
   "grade": {
     "nota": "Blocos da grade oficial do Ministério do Interior francês (circular de 02/02/2026, anexo 3), aplicada ao partido de cada candidato. O Conselho de Estado confirmou a grade em 27/02/2026 (decisão nº 512694). O AFOS não classifica candidato: reproduz a classificação oficial.",
     "fontes": [
@@ -53,7 +53,7 @@
       "nuanceInferida": false,
       "nascimento": "1951-08-19",
       "cargo": "Fundador da LFI; candidato em 2012, 2017 e 2022",
-      "candidatura": "Declarado em 03/05/2026. Em 23/11/2026, o partido Génération·s decidiu apoiá-lo, com 85% dos votos dos filiados. Em 30/11/2026, Marine Tondelier anunciou um acordo de coalizão dos Écologistes com a LFI para apoiá-lo; os filiados dos Écologistes votam de 10 a 13/12/2026.",
+      "candidatura": "Declarado em 03/05/2026. Em 23/11/2026, o partido Génération·s decidiu apoiá-lo, com 85% dos votos dos filiados. Em 30/11/2026, Marine Tondelier anunciou um acordo de coalizão dos Écologistes com a LFI para apoiá-lo; os filiados dos Écologistes aprovaram o acordo numa votação de 10 a 13/12/2026, com 67% dos votos e participação de 75%.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -70,6 +70,10 @@
         {
           "rotulo": "franceinfo",
           "url": "https://www.franceinfo.fr/elections/marine-tondelier-annonce-que-les-ecologistes-ont-conclu-un-accord-avec-lfi-et-souhaite-faire-campagne-pour-que-jean-luc-melenchon-gagne-l-election-presidentielle_8307546.html"
+        },
+        {
+          "rotulo": "Public Sénat",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-67-des-adherents-ecologistes-approuvent-la-coalition-avec-lfi-et-jean-luc-melenchon"
         }
       ]
     },
@@ -80,7 +84,7 @@
       "nuanceInferida": true,
       "nascimento": "1969-02-02",
       "cargo": "Prefeito de Cannes desde 2014 (reeleito em 2026); presidente da Associação dos Prefeitos da França",
-      "candidatura": "Declarado em 31/03/2026, quando deixou Les Républicains. Em 25/11/2026, foi reeleito presidente da Associação dos Prefeitos da França, com 72% dos votos, contra Philippe Laurent, prefeito de Sceaux. Em 30/11/2026, jantou com Édouard Philippe, Gabriel Attal e Bruno Retailleau a convite de Gérard Larcher, presidente do Senado. Segundo Larcher, as divergências entre os quatro sobre o método para escolher um só candidato permanecem. Em 06/12/2026, o deputado Guillaume Kasbarian, ex-ministro da Habitação e da Função Pública, deixou o Renaissance e declarou apoio a ele. A Nouvelle Énergie anunciou para 13/12/2026 um grande comício de campanha em Lyon (Eurexpo, Chassieu). Em 10/12/2026, disse ser contra um debate sem votação no final; Édouard Philippe, Gabriel Attal e Bruno Retailleau aceitaram um debate em 12/01/2027 diante de cerca de 200 parlamentares do campo deles.",
+      "candidatura": "Declarado em 31/03/2026, quando deixou Les Républicains. Em 25/11/2026, foi reeleito presidente da Associação dos Prefeitos da França, com 72% dos votos, contra Philippe Laurent, prefeito de Sceaux. Em 30/11/2026, jantou com Édouard Philippe, Gabriel Attal e Bruno Retailleau a convite de Gérard Larcher, presidente do Senado. Segundo Larcher, as divergências entre os quatro sobre o método para escolher um só candidato permanecem. Em 06/12/2026, o deputado Guillaume Kasbarian, ex-ministro da Habitação e da Função Pública, deixou o Renaissance e declarou apoio a ele. Em 13/12/2026, fez em Chassieu, perto de Lyon (Eurexpo), o primeiro grande comício da campanha. Em 10/12/2026, disse ser contra um debate sem votação no final; Édouard Philippe, Gabriel Attal e Bruno Retailleau aceitaram um debate em 12/01/2027 diante de cerca de 200 parlamentares do campo deles.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -109,6 +113,10 @@
         {
           "rotulo": "AFP (Boursorama)",
           "url": "https://www.boursorama.com/actualite-economique/actualites/philippe-et-ses-soutiens-affichent-leur-unite-et-appellent-lisnard-au-debat-c011366f5f4f371df41fa85d3ba49683"
+        },
+        {
+          "rotulo": "France 24",
+          "url": "https://www.france24.com/fr/france/20261213-il-se-passe-quelque-chose-lyon-electeurs-de-david-lisnard-veulent-croire-nouvel-espoir-presidentielle-2027-france"
         }
       ]
     },
@@ -204,7 +212,7 @@
       "nuanceInferida": false,
       "nascimento": "1989-03-16",
       "cargo": "Primeiro-ministro em 2024; secretário-geral do Renaissance",
-      "candidatura": "Declarado em 22/05/2026. Em 30/11/2026, jantou com Édouard Philippe, David Lisnard e Bruno Retailleau a convite de Gérard Larcher, presidente do Senado. Segundo Larcher, as divergências entre os quatro sobre o método para escolher um só candidato permanecem. Em 02/12/2026, disse que os candidatos têm até o Natal para escolher um método de desempate. Segundo a AFP (12/12/2026), ele, Édouard Philippe e Bruno Retailleau aceitaram um debate em 12/01/2027 diante de cerca de 200 parlamentares do campo deles; David Lisnard se opõe a um debate sem votação no final.",
+      "candidatura": "Declarado em 22/05/2026. Em 30/11/2026, jantou com Édouard Philippe, David Lisnard e Bruno Retailleau a convite de Gérard Larcher, presidente do Senado. Segundo Larcher, as divergências entre os quatro sobre o método para escolher um só candidato permanecem. Em 02/12/2026, disse que os candidatos têm até o Natal para escolher um método de desempate. Em 14/12/2026, disse ao Le Figaro que a primária da direita e do centro não vai acontecer e que mantém a candidatura. Segundo a AFP (12/12/2026), ele, Édouard Philippe e Bruno Retailleau aceitaram um debate em 12/01/2027 diante de cerca de 200 parlamentares do campo deles; David Lisnard se opõe a um debate sem votação no final.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -225,6 +233,10 @@
         {
           "rotulo": "AFP (Boursorama)",
           "url": "https://www.boursorama.com/actualite-economique/actualites/philippe-et-ses-soutiens-affichent-leur-unite-et-appellent-lisnard-au-debat-c011366f5f4f371df41fa85d3ba49683"
+        },
+        {
+          "rotulo": "LCP",
+          "url": "https://lcp.fr/actualites/presidentielle-gabriel-attal-prend-acte-que-la-primaire-n-aura-pas-lieu-et-maintient-sa"
         }
       ]
     },
