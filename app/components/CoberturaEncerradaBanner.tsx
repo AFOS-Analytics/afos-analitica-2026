@@ -9,11 +9,10 @@
 // preço é uma leitura única.
 //
 // EUA: cobertura editorial encerrada em 09/Nov/2026 (última edição do Tradeoff;
-// relatório final em 06/Nov), mas o painel AINDA NÃO está congelado: por decisão
-// do André (10/Nov), o congelamento espera a última disputa projetada pela AP, o
-// 2º turno da Louisiana em 12/Dez. O texto abaixo diz exatamente isso. Ao
-// congelar, trocar o texto dos EUA (o pacote está pronto, sem commit, em
-// C:/temp/afos-congela-us, com a MESMA interface `pais` + `semContainer`).
+// relatório final em 06/Nov) e painel CONGELADO em 15/Dez/2026, por ordem do
+// André, depois que a AP projetou a última disputa (os dois 2º turnos da
+// Louisiana em 12/Dez). Regra dele (10/Nov): projeção, não certificação.
+// O preço é a leitura da véspera, 02/Nov (public/us-congelado/).
 import { useTranslation } from '../i18n/context'
 
 type Pais = 'br' | 'us'
@@ -49,19 +48,19 @@ const T: Record<Pais, Record<'pt-BR' | 'en' | 'es', { titulo: string; texto: str
   us: {
     'pt-BR': {
       titulo: 'Cobertura encerrada em 09/11/2026.',
-      texto: 'A eleição foi em 03/11, o relatório final saiu em 06/11 e a última edição do AFOS Tradeoff em 09/11. O painel segue no ar até a última disputa projetada pela AP, o 2º turno da Louisiana em 12/12, e depois será congelado.',
+      texto: 'Este painel está congelado desde 15/12/2026. A eleição foi em 03/11, o relatório final saiu em 06/11 e a última edição do AFOS Tradeoff em 09/11. Resultado pela projeção da AP, completa em 12/12 com os 2º turnos da Louisiana: Câmara, 260 democratas e 175 republicanos; Senado, 56 democratas, contando 2 independentes, e 44 republicanos. Os preços do Polymarket são a leitura da véspera, 02/11.',
       relatorio: 'Ler o relatório final',
       dados: 'Dados no Harvard Dataverse',
     },
     en: {
       titulo: 'Coverage closed on Nov 9, 2026.',
-      texto: 'The election was held on Nov 3, the final report came out on Nov 6 and the last AFOS Tradeoff edition on Nov 9. The panel stays online until the last race projected by the AP, the Louisiana runoff on Dec 12, and will then be frozen.',
+      texto: 'This panel has been frozen since Dec 15, 2026. The election was held on Nov 3, the final report came out on Nov 6 and the last AFOS Tradeoff edition on Nov 9. Result by the AP projection, complete on Dec 12 with the Louisiana runoffs: House, 260 Democrats and 175 Republicans; Senate, 56 Democrats, counting 2 independents, and 44 Republicans. The Polymarket prices are the eve reading, Nov 2.',
       relatorio: 'Read the final report',
       dados: 'Data on Harvard Dataverse',
     },
     es: {
       titulo: 'Cobertura cerrada el 09/11/2026.',
-      texto: 'La elección fue el 03/11, el informe final salió el 06/11 y la última edición de AFOS Tradeoff el 09/11. El panel sigue en línea hasta la última contienda proyectada por la AP, la segunda vuelta de Luisiana el 12/12, y después quedará congelado.',
+      texto: 'Este panel está congelado desde el 15/12/2026. La elección fue el 03/11, el informe final salió el 06/11 y la última edición de AFOS Tradeoff el 09/11. Resultado según la proyección de la AP, completa el 12/12 con las segundas vueltas de Luisiana: Cámara, 260 demócratas y 175 republicanos; Senado, 56 demócratas, contando 2 independientes, y 44 republicanos. Los precios de Polymarket son la lectura de la víspera, 02/11.',
       relatorio: 'Leer el informe final',
       dados: 'Datos en Harvard Dataverse',
     },

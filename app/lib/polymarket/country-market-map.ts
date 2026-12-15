@@ -123,25 +123,29 @@ export const ELECTION_REGISTRY: ElectionRegistryEntry[] = [
   { slug: 'uk-election-called-by', iso3: 'GBR', countryName: 'United Kingdom', flag: 'gb', electionDate: '2029-01-01', electionType: 'Election Timeline', isPrimary: true, enabled: true },
 
   // ── US Senate 2026 ────────────────────
-  { slug: 'which-party-will-win-the-senate-in-2026', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'Senate 2026', isPrimary: false, enabled: true },
-  { slug: 'texas-republican-senate-primary-winner', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-03-03', electionType: 'Texas Senate Primary', isPrimary: false, enabled: true },
+  // 🧊 Congelado em 15/Dez/2026 (decidido em 10/Nov, à espera da última projeção da AP, que veio em 12/Dez): cobertura das midterms encerrada em 09/Nov, painel EUA
+  // congelado na leitura da véspera (public/us-congelado/). Os 9 mercados de
+  // 2026 saem da coleta de 30 min por ordem do André; os 3 de 2028 continuam
+  // (outra eleição, e mantêm os EUA no mapa global). Religar só com nova cobertura.
+  { slug: 'which-party-will-win-the-senate-in-2026', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'Senate 2026', isPrimary: false, enabled: false },
+  { slug: 'texas-republican-senate-primary-winner', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-03-03', electionType: 'Texas Senate Primary', isPrimary: false, enabled: false },
 
   // ── US midterms 03/Nov/2026 — COLETA ligada em 28/Jul/2026 ──────────
   // Slugs conferidos um a um pelo proxy /api/polymarket/lookup em 28/Jul.
   // A coleta começa AGORA, antes de existir tela, porque histórico de mercado
   // não se recupera: o que não for gravado hoje não existe em outubro.
-  { slug: 'which-party-will-win-the-house-in-2026', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'House 2026', isPrimary: false, enabled: true },
-  { slug: 'republican-senate-seats-after-the-2026-midterm-elections-927', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'Senate Seats 2026', isPrimary: false, enabled: true, isDistribution: true },
-  { slug: 'republican-house-seats-after-the-2026-midterm-elections', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'House Seats 2026', isPrimary: false, enabled: true, isDistribution: true },
-  { slug: 'how-many-republican-governors-after-the-2026-midterm-elections', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'Governors 2026', isPrimary: false, enabled: true, isDistribution: true },
+  { slug: 'which-party-will-win-the-house-in-2026', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'House 2026', isPrimary: false, enabled: false },
+  { slug: 'republican-senate-seats-after-the-2026-midterm-elections-927', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'Senate Seats 2026', isPrimary: false, enabled: false, isDistribution: true },
+  { slug: 'republican-house-seats-after-the-2026-midterm-elections', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'House Seats 2026', isPrimary: false, enabled: false, isDistribution: true },
+  { slug: 'how-many-republican-governors-after-the-2026-midterm-elections', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'Governors 2026', isPrimary: false, enabled: false, isDistribution: true },
   // ⭐ O mercado que decide o cruzamento limpo (saída D): mede a MESMA grandeza
   // do generic ballot. Hoje NÃO serve, e isso está medido: as faixas somam 1,4610
   // em 28/Jul (1,4975 em 27/Jul) contra ~1,00 de um mercado coerente, com só
   // USD 112 mil de volume. Entra para GUARDAR SÉRIE, não para publicar. O portão
   // para subir à tela é soma entre 0,95 e 1,05 E volume acima de um piso.
-  { slug: '2026-midterms-house-popular-vote-margin-of-victory-224', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'House Popular Vote Margin', isPrimary: false, enabled: true, isDistribution: true },
-  { slug: '2026-midterms-house-turnout', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'House Turnout 2026', isPrimary: false, enabled: true, isDistribution: true },
-  { slug: 'will-the-2026-midterm-elections-happen-as-scheduled', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'Midterms As Scheduled', isPrimary: false, enabled: true },
+  { slug: '2026-midterms-house-popular-vote-margin-of-victory-224', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'House Popular Vote Margin', isPrimary: false, enabled: false, isDistribution: true },
+  { slug: '2026-midterms-house-turnout', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'House Turnout 2026', isPrimary: false, enabled: false, isDistribution: true },
+  { slug: 'will-the-2026-midterm-elections-happen-as-scheduled', iso3: 'USA', countryName: 'United States', flag: 'us', electionDate: '2026-11-03', electionType: 'Midterms As Scheduled', isPrimary: false, enabled: false },
 
   // ── Chile ─────────────────────────────
   { slug: 'chile-presidential-election', iso3: 'CHL', countryName: 'Chile', flag: 'cl', electionDate: '2025-11-16', electionType: 'Presidential', isPrimary: true, enabled: true },

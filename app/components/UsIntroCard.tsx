@@ -28,6 +28,9 @@ const T = {
     titulo: 'Painel Estados Unidos',
     subtitulo: 'Eleições de meio de mandato · 3 de novembro de 2026',
     faltam: (d: number) => (d > 0 ? `faltam ${d} dias` : d === 0 ? 'é hoje' : 'eleição realizada'),
+    resultadoRotulo: 'Resultado.',
+    resultado:
+      'Os democratas conquistaram o controle das duas casas. Pela projeção da AP, completa em 12/12 com os 2º turnos da Louisiana, o Senado fica com 56 democratas, contando 2 independentes, e 44 republicanos, e a Câmara com 260 democratas e 175 republicanos. Os contratos de controle do Polymarket resolveram em 100 para os democratas em 04/11. A comparação com o voto é feita só com a contagem certificada pelos estados.',
     oQueE:
       'Este painel põe lado a lado o que o mercado de previsão precifica e o que as pesquisas medem sobre a disputa pelo Congresso americano.',
     regra:
@@ -41,6 +44,9 @@ const T = {
     titulo: 'United States panel',
     subtitulo: 'Midterm elections · November 3, 2026',
     faltam: (d: number) => (d > 0 ? `${d} days to go` : d === 0 ? 'today' : 'election held'),
+    resultadoRotulo: 'Result.',
+    resultado:
+      'Democrats won control of both chambers. Under the AP projection, complete on Dec 12 with the Louisiana runoffs, the Senate stands at 56 Democrats, counting 2 independents, and 44 Republicans, and the House at 260 Democrats and 175 Republicans. The Polymarket control contracts resolved at 100 for the Democrats on Nov 4. The comparison with the vote is made only against the count certified by the states.',
     oQueE:
       'This panel places side by side what the prediction market prices and what the polls measure about the race for the American Congress.',
     regra:
@@ -54,6 +60,9 @@ const T = {
     titulo: 'Panel Estados Unidos',
     subtitulo: 'Elecciones de medio término · 3 de noviembre de 2026',
     faltam: (d: number) => (d > 0 ? `faltan ${d} días` : d === 0 ? 'es hoy' : 'elección realizada'),
+    resultadoRotulo: 'Resultado.',
+    resultado:
+      'Los demócratas obtuvieron el control de las dos cámaras. Según la proyección de la AP, completa el 12/12 con las segundas vueltas de Luisiana, el Senado queda con 56 demócratas, contando 2 independientes, y 44 republicanos, y la Cámara con 260 demócratas y 175 republicanos. Los contratos de control de Polymarket se resolvieron en 100 a favor de los demócratas el 04/11. La comparación con el voto se hace solo con el conteo certificado por los estados.',
     oQueE:
       'Este panel pone lado a lado lo que el mercado de predicción fija y lo que las encuestas miden sobre la disputa por el Congreso estadounidense.',
     regra:
@@ -83,6 +92,12 @@ export function UsIntroCard() {
           {t.faltam(dias)}
         </span>
       </div>
+
+      {/* 🧊 Resultado da eleição, entrou no congelamento de 15/12/2026, com a projeção completa da AP de 12/12. Projeção,
+          não certificação: a v2 do dataset troca pelo número certificado. */}
+      <p className="mt-3 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-sm leading-snug text-dark">
+        <strong className="text-primary">{t.resultadoRotulo}</strong> {t.resultado}
+      </p>
 
       <p className="mt-3 text-sm leading-snug text-gray-800">{t.oQueE}</p>
 

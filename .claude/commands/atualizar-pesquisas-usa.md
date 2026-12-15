@@ -1,5 +1,11 @@
 # AFOS Analytics — Atualização do Generic Ballot (EUA, midterms 2026)
 
+## 🧊⛔ PAINEL DOS EUA CONGELADO desde 15/Dez/2026: NÃO RODAR sem ordem nova do André
+
+A cobertura das midterms 2026 terminou em 09/Nov com a Tradeoff №16 (publicada, sem disparo por decisão do André). Em 10/Nov o André decidiu congelar o painel só depois da última disputa projetada pela AP; ela veio em 12/Dez (2º turnos da Louisiana) e o congelamento foi em 15/Dez, por ordem dele: resultado no cartão de abertura (projeção da AP: Câmara 260 D x 175 R, Senado 56 D, com 2 independentes, x 44 R; a certificação dos estados não é a régua), aviso de cobertura encerrada, preço fixo da véspera 02/Nov 22:00Z (`public/us-congelado/`, montado por `scripts/build-us-congelado.ts`), os 9 mercados de 2026 fora da coleta de 30 min e os crons `refresh-us-polls` e `refresh-us-press` removidos.
+
+⛔ Este comando **não roda** sobre o painel dos EUA e não publica peça nova dos EUA. Se for pedido, avisar que o painel está congelado e perguntar. O que ainda vem, só com ordem: dataset v2 padrão-ouro e relatório v1.1 depois da certificação. → `memory/project_painel_eua_congelado.md`
+
 ## 🌐 Rede externa: rodar ANTES, se não estiver na rede de casa (17/Set/2026)
 
 ```bash

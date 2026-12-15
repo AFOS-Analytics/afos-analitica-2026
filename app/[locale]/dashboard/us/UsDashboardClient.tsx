@@ -93,34 +93,26 @@ function UsDashboardContent({ pollsData, context, pressData }: { pollsData: UsPo
    * falhar, o quadro fica exatamente como era. Por isso nada aqui toca
    * `setMarketLoading`, e o erro é engolido em silêncio deliberado.
    */
-  const [amplitudes, setAmplitudes] = useState<Record<string, { min: number; max: number; n: number; dentro: number }>>({});
+  //
+  // 🧊 PAINEL CONGELADO em 15/Dez/2026 (ordem do André, depois da última disputa projetada pela AP em 12/Dez). O preço é a leitura
+  // FIXA da véspera, 02/Nov 22:00Z, montada da série gravada por
+  // `scripts/build-us-congelado.ts`, e não mais `/api/polymarket?country=us`,
+  // que depois da resolução devolve 1 e 0. A amplitude das 24h saiu junto: com
+  // a coleta desligada, "as últimas 24h" ficariam vazias e o quadro cai na regra
+  // do instante, que é a certa para uma leitura única.
+  // Religar (nova cobertura): voltar a URL da API e a busca de
+  // `/api/market/faixas-amplitude` (ver o commit do congelamento).
+  const amplitudes: Record<string, { min: number; max: number; n: number; dentro: number }> = {};
 
   useEffect(() => {
     let vivo = true;
-    fetch('/api/polymarket?country=us')
+    fetch('/us-congelado/polymarket-2026-11-02.json')
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (vivo) setMarketData(d); })
       .catch(() => { if (vivo) setMarketData(null); })
       .finally(() => { if (vivo) setMarketLoading(false); });
     return () => { vivo = false; };
   }, []);
-
-  useEffect(() => {
-    if (!marketData) return;
-    const slugs = [
-      marketData.senateSeats, marketData.houseSeats, marketData.governors,
-      marketData.turnout, marketData.popularVoteMargin,
-    ].map((e) => e?.slug).filter(Boolean) as string[];
-    if (!slugs.length) return;
-    let vivo = true;
-    fetch(`/api/market/faixas-amplitude?slugs=${encodeURIComponent(slugs.join(','))}`)
-      .then((r) => (r.ok ? r.json() : {}))
-      .then((d: Record<string, { min: number; max: number; n: number; dentro: number }>) => {
-        if (vivo && d && typeof d === 'object') setAmplitudes(d);
-      })
-      .catch(() => { /* silêncio deliberado: sem amplitude o quadro segue igual */ });
-    return () => { vivo = false; };
-  }, [marketData]);
 
   /**
    * Dado do grafo do cruzamento.
@@ -307,8 +299,8 @@ function UsDashboardContent({ pollsData, context, pressData }: { pollsData: UsPo
             EUA não existia; a Edição №1 destravou. O cartão de apresentação
             desceu uma posição e continua: ele diz o que o painel é, e isso o
             Tradeoff não diz. */}
-        {/* 🧭 Aviso de cobertura encerrada (12/11/2026, regra do painel ao vivo em
-            primeiro plano): acima do relatório, na mesma ordem do painel do Brasil. */}
+        {/* 🧊 Aviso do painel CONGELADO (15/12/2026, depois da última disputa projetada
+            pela AP, regra do André de 10/11): acima do relatório, como no Brasil. */}
         <CoberturaEncerradaBanner pais="us" semContainer />
 
         {/* Relatório de fechamento EUA 2026 (06/11/2026): acima de tudo, como o do
