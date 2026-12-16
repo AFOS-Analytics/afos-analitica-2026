@@ -23,6 +23,14 @@
  * bater com o `ultimo` da rota /api/kalshi ao vivo. Diferença = o cron ainda não
  * gravou o movimento (até 30 min) ou o leitor está errado; o atalho diz qual.
  *
+ * 🚦 PRONTIDÃO (desde 16/Dez/2026): a 1ª linha depois do cabeçalho diz se a série
+ * está PRONTA pela mesma regra da tela (`avaliarProntidao`, lib/kalshi/prontidao.ts)
+ * e lista cada captura com defeito e cada buraco acima de 75 min entre --de e --ate.
+ * Nasceu de 16/Dez: uma leitura que falhou em 13/12 13:45 UTC (nada gravado) zerou
+ * o relógio, e a Weekly №4 (14/12) saiu com variação e superlativo da Kalshi sem que
+ * nenhum comando da edição lesse a prontidão. Com `AINDA NÃO`, a regra do
+ * /atualizar-fra vale: nada de variação semanal nem superlativo da Kalshi.
+ *
  * ⛔ País sempre explícito; sem --pais o atalho para. Nada aqui grava.
  */
 import { config } from 'dotenv'
@@ -30,6 +38,7 @@ config({ path: '.env.local' })
 config({ path: '.env' })
 
 import { resolverPaisKalshi } from '../lib/kalshi/leitura'
+import { avaliarProntidao, MAX_BURACO_MIN } from '../lib/kalshi/prontidao'
 
 const arg = (n: string) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3)
 const DIA = 864e5
@@ -59,6 +68,7 @@ async function main() {
     orderBy: { snapshotAt: 'asc' },
   })
   const capturas = await prisma.kalshiCaptura.count({ where: { pais, ok: true, startedAt: { gt: fimDoDia(de), lte: fimDoDia(ate) } } })
+  const diario = await prisma.kalshiCaptura.findMany({ where: { pais }, select: { startedAt: true, ok: true, defeitos: true }, orderBy: { startedAt: 'asc' } })
   await prisma.$disconnect()
   if (!linhas.length) throw new Error('nenhum preço da Kalshi no Neon para esse país')
   const inicioSerie = linhas[0].snapshotAt
@@ -85,6 +95,22 @@ async function main() {
   console.log(`📆 SEMANA DA KALSHI · ${pais.toUpperCase()} · ${eventos.join(', ')} · fechamento de ${de} a ${ate} (UTC)`)
   console.log(`   fonte: Neon market.kalshi_precos (só capturas ok) · série desde ${inicioSerie.toISOString()} · ${capturas} captura(s) ok na semana`)
   console.log('   preço = último negócio, em pontos · volume em CONTRATOS · "herdado" = o dia não teve ponto gravado')
+  // 🚦 Prontidão com a MESMA função da tela, medida agora e no fechamento de --ate.
+  const agora = new Date()
+  const prontoAgora = avaliarProntidao(diario, agora)
+  const corteAte = new Date(Math.min(fimDoDia(ate).getTime(), agora.getTime()))
+  const prontoAte = avaliarProntidao(diario.filter((c) => c.startedAt <= corteAte), corteAte)
+  const st = (x: typeof prontoAgora) => (x.pronto ? 'PRONTO' : `AINDA NÃO (volta a PRONTO em ${x.prontoEm?.toISOString().slice(0, 16).replace('T', ' ')} UTC se nada falhar)`)
+  console.log(`   🚦 PRONTIDÃO DA SÉRIE (regra da tela, 14 dias sem defeito nem buraco > ${MAX_BURACO_MIN} min): agora ${st(prontoAgora)} · no fechamento de ${ate} ${st(prontoAte)}`)
+  const ini = fimDoDia(maisDias(de, -14))
+  for (let i = 0; i < diario.length; i++) {
+    const c = diario[i]
+    if (c.startedAt <= ini || c.startedAt > fimDoDia(ate)) continue
+    if (!c.ok) console.log(`      ⛔ captura com defeito em ${c.startedAt.toISOString()}: ${c.defeitos.join('; ') || 'sem detalhe'}`)
+    const b = i > 0 ? (c.startedAt.getTime() - diario[i - 1].startedAt.getTime()) / 60_000 : 0
+    if (b > MAX_BURACO_MIN) console.log(`      ⛔ buraco de ${Math.round(b)} min antes de ${c.startedAt.toISOString()}`)
+  }
+  if (!prontoAte.pronto || !prontoAgora.pronto) console.log('      → regra do /atualizar-fra: antes de PRONTO, NADA de variação semanal nem superlativo da Kalshi (preço da hora segue valendo se passar na avaliação). Mudar a regra é decisão do André.')
 
   const dias: string[] = []
   for (let d = de; d <= ate; d = maisDias(d, 1)) dias.push(d)

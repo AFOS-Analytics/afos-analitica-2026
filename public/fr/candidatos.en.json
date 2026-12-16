@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "grade": {
     "nota": "Blocs from the official grid of the French Interior Ministry (circular of 02/02/2026, annex 3), applied to each candidate's party. The Conseil d'État upheld the grid on 02/27/2026 (decision no. 512694). AFOS does not classify candidates: it reproduces the official classification.",
     "fontes": [
@@ -30,7 +30,7 @@
       "nuanceInferida": false,
       "nascimento": "1968-08-05",
       "cargo": "Candidate in 2012, 2017 and 2022",
-      "candidatura": "Declared on 07/07/2026. Her appeal to the Cour de cassation against her ineligibility is due to be ruled on by early April 2027. On 12/16/2026, the Cour de cassation examines the priority constitutional questions raised in the case; its decision on them is due, in principle, the same day.",
+      "candidatura": "Declared on 07/07/2026. On 12/16/2026, the Cour de cassation decided not to refer the priority constitutional questions raised in the case to the Constitutional Council, and set 03/04/2027 for the hearing of her appeal against her ineligibility. According to AFP, the ruling on the appeal is expected about a month later, a few days before the first round.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -43,6 +43,10 @@
         {
           "rotulo": "Actu-Juridique",
           "url": "https://www.actu-juridique.fr/penal/situation-judiciaire-de-marine-le-pen-lorsque-les-avis-des-plus-hauts-magistrats-divergent/"
+        },
+        {
+          "rotulo": "AFP (ICI)",
+          "url": "https://www.ici.fr/infos/faits-divers-justice/marine-le-pen-la-cour-de-cassation-refuse-de-transmettre-sa-qpc-son-pourvoi-examine-le-4-mars-7258090"
         }
       ]
     },

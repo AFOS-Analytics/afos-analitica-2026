@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "grade": {
     "nota": "Blocos da grade oficial do Ministério do Interior francês (circular de 02/02/2026, anexo 3), aplicada ao partido de cada candidato. O Conselho de Estado confirmou a grade em 27/02/2026 (decisão nº 512694). O AFOS não classifica candidato: reproduz a classificação oficial.",
     "fontes": [
@@ -30,7 +30,7 @@
       "nuanceInferida": false,
       "nascimento": "1968-08-05",
       "cargo": "Candidata em 2012, 2017 e 2022",
-      "candidatura": "Declarada em 07/07/2026. O recurso dela na Cour de cassation contra a inelegibilidade deve ser julgado até o início de abril de 2027. Em 16/12/2026, a Cour de cassation examina as questões prioritárias de constitucionalidade do caso; a decisão sobre elas sai, em princípio, no mesmo dia.",
+      "candidatura": "Declarada em 07/07/2026. Em 16/12/2026, a Cour de cassation decidiu não enviar ao Conselho Constitucional as questões prioritárias de constitucionalidade do caso e marcou para 04/03/2027 o exame do recurso dela contra a inelegibilidade. Segundo a AFP, a decisão sobre o recurso é esperada cerca de um mês depois, poucos dias antes do 1º turno.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -43,6 +43,10 @@
         {
           "rotulo": "Actu-Juridique",
           "url": "https://www.actu-juridique.fr/penal/situation-judiciaire-de-marine-le-pen-lorsque-les-avis-des-plus-hauts-magistrats-divergent/"
+        },
+        {
+          "rotulo": "AFP (ICI)",
+          "url": "https://www.ici.fr/infos/faits-divers-justice/marine-le-pen-la-cour-de-cassation-refuse-de-transmettre-sa-qpc-son-pourvoi-examine-le-4-mars-7258090"
         }
       ]
     },
