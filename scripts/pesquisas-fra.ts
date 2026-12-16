@@ -56,7 +56,8 @@ config({ path: '.env.local' })
 config({ path: '.env' })
 
 import { execFileSync, execSync } from 'node:child_process'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { buscarCommission, contagem as contagemCommission } from './lib/buscar-commission.mjs'
 import { coletarPesquisasFr, baixar, lerCsv, lerListagem, formaDaLista, travaDaGravacao, URL_LISTAGEM, URL_POLLS } from '../lib/fr-polls/collect.mjs'
 import { listaPrincipalPorInstituto, mediaPorCandidato, duelosSegundoTurno, rodadaDe, type FrPollsData, type FrPesquisa, type MediaCandidato } from '../lib/fr/painel'
@@ -810,11 +811,67 @@ function conferirNoTexto(texto: string, ls: FrPesquisa[]): Conferencia {
     // Bloco: uma janela de linhas que contém TODOS os candidatos da lista com o seu valor.
     const W = Math.max(25, Math.ceil(l.intencoes.length * 2.5))
     const inicios = new Set(ondeAcha.flat())
-    if (ondeAcha.every((a) => a.length) && [...inicios].some((s0) => ondeAcha.every((a) => a.some((k) => k >= s0 && k < s0 + W)))) c.emBloco++
+    // DUELO EM GRÁFICO (relatório da Odoxa, 16/Dez/2026): os dois nomes numa linha SEM
+    // número e, até 2 linhas abaixo, uma linha que COMEÇA com os dois valores na MESMA
+    // ordem dos nomes ("Lisnard Le Pen" / "53% 47%"). A janela de linhas não pega esse
+    // desenho (o valor do nome está noutra linha); valores trocados não passam.
+    const duelo = l.intencoes.length === 2 ? l.intencoes : null
+    const dueloEmGrafico = () => !!duelo && linhas.some((x, k) => {
+      const ia = x.indexOf(sobrenomeDe(duelo[0].candidato)), ib = x.indexOf(sobrenomeDe(duelo[1].candidato))
+      if (ia < 0 || ib < 0 || numerosDa(x).length) return false
+      const [p, q] = ia < ib ? [duelo[0].pct, duelo[1].pct] : [duelo[1].pct, duelo[0].pct]
+      return [k + 1, k + 2].some((j) => { const ns = j < linhas.length ? numerosDa(linhas[j]) : []; return ns.length >= 2 && ns[0] === p && ns[1] === q })
+    })
+    if (ondeAcha.every((a) => a.length) && ([...inicios].some((s0) => ondeAcha.every((a) => a.some((k) => k >= s0 && k < s0 + W))) || dueloEmGrafico())) c.emBloco++
     else c.foraDoBloco.push(l.pollId)
   }
   return c
 }
+
+/**
+ * 📑 RELATÓRIO DO INSTITUTO, para ficha SEM TABELA (criado 16/Dez/2026). A ficha
+ * que a Odoxa deposita na Commission traz só o questionário (10310 em outubro,
+ * 10419 em dezembro), e os valores dessas listas iam para a tela sem conferência
+ * nenhuma ("NÃO conferíveis"). O relatório que o próprio instituto publica traz
+ * as tabelas. O ENDEREÇO dele (nunca um número de pesquisa) se registra à mão em
+ * `scripts/lib/relatorios-instituto-fr.json`; a conferência é a MESMA da ficha
+ * (`conferirNoTexto`), e a identidade do relatório se confere pela AMOSTRA da
+ * base no texto (relatório de outra vaga não passa). O texto fica em
+ * `.cache/fr-relatorios/` (o relatório publicado não muda; trocar o endereço
+ * refaz a leitura). Medido em 16/Dez/2026 na 10419 (Odoxa para Public Sénat, a
+ * Presse Régionale e o Nouvel Obs): 39 de 39 valores, 7 de 7 listas em bloco.
+ * Mutações conferidas no mesmo dia: 17,5% trocado por 18,5% em todo o relatório
+ * tira a hipótese 1 do bloco (o valor ainda aparece solto); o duelo Lisnard x
+ * Le Pen invertido no gráfico, na tabela por perfil e no texto tira o duelo do
+ * bloco (invertido só no gráfico, passa: a tabela por perfil traz o mesmo
+ * duelo); amostra trocada dá OUTRO RELATÓRIO.
+ */
+const RELATORIOS_INSTITUTO = 'scripts/lib/relatorios-instituto-fr.json'
+function enderecoDoRelatorio(num: string): string | null {
+  try {
+    const reg = JSON.parse(readFileSync(RELATORIOS_INSTITUTO, 'utf8')) as Record<string, { url?: string }>
+    return typeof reg[num]?.url === 'string' ? reg[num].url as string : null
+  } catch { return null }
+}
+async function textoDoRelatorio(url: string, num: string): Promise<string | { erro: string }> {
+  const dir = '.cache/fr-relatorios'
+  const base = `${dir}/${num}-${createHash('sha1').update(url).digest('hex').slice(0, 10)}`
+  if (existsSync(base + '.txt')) return readFileSync(base + '.txt', 'utf8')
+  try {
+    const r = await fetch(url, { headers: { 'User-Agent': UA_FICHA }, signal: AbortSignal.timeout(60_000) })
+    if (!r.ok) return { erro: `relatório HTTP ${r.status}` }
+    const buf = Buffer.from(await r.arrayBuffer())
+    if (buf.subarray(0, 5).toString('latin1') !== '%PDF-') return { erro: 'o endereço não devolve um PDF' }
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(base + '.pdf', buf)
+    const texto = execFileSync('pdftotext', ['-layout', '-enc', 'UTF-8', base + '.pdf', '-'], { encoding: 'utf8', timeout: 60_000, stdio: ['ignore', 'pipe', 'ignore'] })
+    if (texto.replace(/\s/g, '').length < 200) return { erro: 'relatório sem camada de texto (imagem?): ler à mão' }
+    writeFileSync(base + '.txt', texto)
+    return texto
+  } catch (e) { return { erro: e instanceof Error ? e.message.split('\n')[0] : String(e) } }
+}
+/** A amostra da base no texto, com o milhar escrito de qualquer jeito ("1 302", "1.302", "1302"). */
+const amostraNoTexto = (texto: string, n: number) => texto.replace(/(\d)[\s\u00a0\u202f.]+(?=\d{3}(?!\d))/g, '$1').includes(String(n))
 
 /**
  * 🔢 8. VALORES DA BASE CONFERIDOS NA FICHA (criado 19/Nov/2026).
@@ -871,11 +928,25 @@ async function valoresNaFicha(V: FrPollsData) {
   const blocoTot = lidas.reduce((s, r) => s + r.emBloco, 0), listasTot = lidas.reduce((s, r) => s + r.listas, 0)
   const semTabela = res.filter((r) => 'valores' in r && r.achados === 0).length
   console.log(`\n== VALORES DA BASE NA FICHA (listas publicáveis, campo nos últimos 45 dias), nas ${lidas.length} fichas com tabela legível: ${ach} de ${tot} valores achados, ${conv} por convenção ("<1%"→0,5, "-"→0) · ${blocoTot} de ${listasTot} listas inteiras num mesmo bloco` +
-    (semTabela ? ` · ${semTabela} ficha(s) sem tabela, não conferíveis` : ''))
+    (semTabela ? ` · ${semTabela} ficha(s) sem tabela (conferida no relatório do instituto quando o endereço está registrado, linha abaixo)` : ''))
   if (!blocoTot) console.log('   ⛔ CONFERÊNCIA CEGA: nenhuma lista achada em bloco. O formato do texto mudou? NADA abaixo vale como "confere"')
   for (const r of res) {
     if ('erro' in r) { console.log(`   ⛔ ${r.rotulo}: não lida (${r.erro})`); continue }
-    if (r.achados === 0) { console.log(`   · ${r.rotulo} (${r.origem}): ficha sem tabela de resultado legível, ${r.valores} valores NÃO conferíveis${blocoTot ? ' (não é divergência)' : ''}`); continue }
+    if (r.achados === 0) {
+      const url = enderecoDoRelatorio(r.num)
+      if (!url) { console.log(`   · ${r.rotulo} (${r.origem}): ficha sem tabela de resultado legível, ${r.valores} valores NÃO conferíveis${blocoTot ? ' (não é divergência)' : ''} · para conferir, registrar o ENDEREÇO do relatório do instituto em ${RELATORIOS_INSTITUTO}`); continue }
+      const ls = porFicha.get(r.num)!
+      const tx = await textoDoRelatorio(url, r.num)
+      if (typeof tx !== 'string') { console.log(`   ⛔ ${r.rotulo}: ficha sem tabela; relatório do instituto NÃO lido (${tx.erro}) · ${url}`); continue }
+      const n = ls[0].amostra
+      if (!n || !amostraNoTexto(tx, n)) { console.log(`   ⛔ ${r.rotulo}: ficha sem tabela; o relatório registrado não traz a amostra da base (n=${n}): OUTRO RELATÓRIO? nada conferido · ${url}`); continue }
+      const c = conferirNoTexto(tx, ls)
+      const ok = c.falhas.length === 0 && c.emBloco === ls.length && c.achados > 0
+      console.log(`   ${ok ? '✓' : '⚠️'} ${r.rotulo} (ficha sem tabela; RELATÓRIO DO INSTITUTO, ${new URL(url).host}, amostra ${n} no texto): ${c.achados + c.convencao}/${c.valores} valores · ${c.emBloco}/${ls.length} listas em bloco`)
+      for (const f of c.falhas.slice(0, 10)) console.log(`      ↳ VALOR NÃO ACHADO NO RELATÓRIO: ${f} → conferir à mão; se o relatório diverge da base, registrar (não corrigir aqui)`)
+      if (c.falhas.length === 0 && c.foraDoBloco.length) console.log(`      ↳ lista sem bloco único no relatório: ${c.foraDoBloco.join(' ')} (conferir se a hipótese é a mesma)`)
+      continue
+    }
     const ok = r.falhas.length === 0 && r.emBloco === r.listas
     console.log(`   ${ok ? '✓' : '⚠️'} ${r.rotulo} (${r.origem}): ${r.achados + r.convencao}/${r.valores} valores · ${r.emBloco}/${r.listas} listas em bloco`)
     for (const f of r.falhas.slice(0, 10)) console.log(`      ↳ VALOR NÃO ACHADO NA FICHA: ${f} → conferir à mão; se a ficha diverge da base, registrar (não corrigir aqui)`)

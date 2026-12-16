@@ -1,0 +1,9 @@
+{
+  "_leia": "Endereço do relatório publicado pelo PRÓPRIO instituto, para ficha da Commission des sondages que não traz a tabela de resultado (a da Odoxa traz só o questionário). Só o ENDEREÇO entra aqui, nunca um número de pesquisa. Lido pela seção VALORES DA BASE NA FICHA do scripts/pesquisas-fra.ts, que confere os valores da base no relatório e a amostra da base no texto. Criado em 16/Dez/2026.",
+  "10419": {
+    "instituto": "Odoxa",
+    "cliente": "Public Sénat, la Presse Régionale, Le Nouvel Obs",
+    "url": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+    "registradoEm": "2026-12-16"
+  }
+}
