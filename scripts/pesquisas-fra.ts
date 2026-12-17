@@ -321,6 +321,7 @@ async function main() {
   console.log(`\n== PENDENTES (ficha oficial sem lista na base): ${V.pendentes.length}`)
   for (const f of V.pendentes) console.log(`   ⏳ ${f.rotulo} · ${f.url}`)
   await oQueAPendenteDiz(V)
+  await prsAbertosDaBase(V)
   const pelosTexto = await pendentesPeloTexto(V, fichasHtml)
   await indiceDaBase(V, fichasHtml)
   await publicadaSemFicha(V, pelosTexto)
@@ -952,6 +953,110 @@ async function valoresNaFicha(V: FrPollsData) {
     for (const f of r.falhas.slice(0, 10)) console.log(`      ↳ VALOR NÃO ACHADO NA FICHA: ${f} → conferir à mão; se a ficha diverge da base, registrar (não corrigir aqui)`)
     if (r.falhas.length === 0 && r.foraDoBloco.length) console.log(`      ↳ lista sem bloco único na ficha: ${r.foraDoBloco.join(" ")} (valores todos achados, mas espalhados: conferir se a hipótese é a mesma)`)
     if (r.falhas.length > 10) console.log(`      ↳ e mais ${r.falhas.length - 10}`)
+  }
+}
+
+/**
+ * 🔀 PRs ABERTOS NA BASE (criado 17/Dez/2026). As outras seções só enxergam a base
+ * DEPOIS do merge: a lista nova aparece em `DESDE O REGISTRO ANTERIOR` quando já está
+ * na tela, e a lista que a base TIRA só aparece como "saíram" depois de sair. Em
+ * 17/Dez havia 3 PRs abertos: #387 (Toluna Harris 10414, aberto desde 15/12), #398
+ * (OpinionWay/CNews 10433) e #397, que RETIRA a lista da Cluster17/Le Point de julho
+ * (ficha 10228, MieuxVoter#332). Nenhuma seção dizia que um PR retirava lista.
+ *
+ * O que a seção faz, para cada PR aberto (só leitura, API pública do GitHub):
+ *  - listas NOVAS (`polls/<pollId>.csv` adicionado): lê o CSV da cabeça do PR e confere
+ *    os valores na ficha que o `polls.csv` do PR cita, com a MESMA `conferirNoTexto`
+ *    da seção VALORES (controlada lá: listas em bloco nas fichas citadas). Erro da base
+ *    aparece ANTES de chegar à tela. Diz também se o PR fecha uma ficha pendente;
+ *  - listas RETIRADAS: se a lista está na tela hoje (publicável) ou fora, e o efeito no
+ *    dataset do HF (o portão acusa encolhimento: declarar);
+ *  - listas EDITADAS: candidato a candidato, o que muda.
+ * ⛔ Nenhum número daqui vai para a tela, para o texto ou para as edições: o que vale
+ * é a base depois do merge. Comentar no PR é ação externa: só com ordem do André.
+ */
+type IntencaoPr = { candidato: string; pct: number }
+async function prsAbertosDaBase(V: FrPollsData) {
+  const api = (p: string) => fetch(`https://api.github.com/repos/MieuxVoter/presidentielle2027/${p}`, { headers: { 'User-Agent': UA_FICHA, Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(20_000) })
+  type Pr = { number: number; title: string; created_at: string; user: { login: string }; head: { sha: string; repo: { full_name: string } | null } }
+  let prs: Pr[]
+  try {
+    const r = await api('pulls?state=open&per_page=50')
+    if (!r.ok) { console.log(`\n== PRs ABERTOS NA BASE: lista NÃO lida (HTTP ${r.status}) → olhar à mão em github.com/MieuxVoter/presidentielle2027/pulls`); return }
+    prs = (await r.json()) as Pr[]
+  } catch (e) { console.log(`\n== PRs ABERTOS NA BASE: lista NÃO lida (${e instanceof Error ? e.message : String(e)})`); return }
+  console.log(`\n== PRs ABERTOS NA BASE (MieuxVoter/presidentielle2027; o que muda quando forem aceitos; valores das listas novas conferidos na ficha ANTES do merge; nada daqui vai para a tela): ${prs.length}`)
+  if (!prs.length) return
+  const porId = new Map(V.pesquisas.map((p) => [p.pollId, p]))
+  const pendentes = new Map(V.pendentes.map((f) => [f.numero, f]))
+  const urlDaFicha = (num: string) => pendentes.get(num)?.url ?? V.pesquisas.find((p) => p.ficha.numero === num && p.ficha.url)?.ficha.url ?? null
+  const ID = /^polls\/(\d{8}_\d{4}_[a-z0-9]+_[A-Za-z0-9]+)\.csv$/
+  for (const pr of prs.sort((a, b) => a.number - b.number)) {
+    console.log(`   #${pr.number} de ${pr.user.login}, aberto ${pr.created_at.slice(0, 16)}Z: "${pr.title.slice(0, 90)}"`)
+    let arquivos: { filename: string; status: string }[]
+    try {
+      const r = await api(`pulls/${pr.number}/files?per_page=100`)
+      if (!r.ok) { console.log(`      ⛔ arquivos NÃO lidos (HTTP ${r.status})`); continue }
+      arquivos = (await r.json()) as { filename: string; status: string }[]
+    } catch (e) { console.log(`      ⛔ arquivos NÃO lidos (${e instanceof Error ? e.message : String(e)})`); continue }
+    const ids = (st: (s: string) => boolean) => arquivos.filter((a) => st(a.status)).map((a) => a.filename.match(ID)?.[1]).filter((x): x is string => !!x)
+    const novas = ids((s) => s === 'added'), tiradas = ids((s) => s === 'removed'), editadas = ids((s) => s === 'modified' || s === 'renamed')
+    if (!novas.length && !tiradas.length && !editadas.length) { console.log(`      sem lista tocada (${arquivos.map((a) => a.filename).slice(0, 6).join(', ')}): nada muda na tela`); continue }
+
+    for (const id of tiradas) {
+      const p = porId.get(id)
+      if (!p) console.log(`      − RETIRA ${id}: a lista não está no registro de hoje (nada muda na tela)`)
+      else if (p.publicavel) console.log(`      ⚠️ RETIRA ${id} (${p.instituto}, campo até ${p.campo.fim}, ficha ${p.ficha.numero ?? '-'}, ${p.turno}º turno): está NA TELA hoje e SAI no 1º cron depois do merge · dataset HF: o portão acusa encolhimento, declarar · avisar o André`)
+      else console.log(`      − RETIRA ${id} (${p.instituto}, campo até ${p.campo.fim}, ficha ${p.ficha.numero ?? '-'}): fora da tela hoje, a tela não muda · dataset HF: ${p.intencoes.length} linha(s) a menos em fr-voting-intentions, o portão acusa encolhimento, declarar`)
+    }
+    if (!novas.length && !editadas.length) continue
+    if (!pr.head.repo) { console.log('      ⛔ o repositório da cabeça do PR não existe mais: listas não lidas'); continue }
+    const raiz = `https://raw.githubusercontent.com/${pr.head.repo.full_name}/${pr.head.sha}/`
+    let meta: Map<string, Record<string, string>>
+    try { meta = new Map((lerCsv(await baixar(raiz + 'polls.csv') as string) as Record<string, string>[]).map((l) => [l.poll_id, l])) }
+    catch (e) { console.log(`      ⛔ polls.csv do PR NÃO lido (${e instanceof Error ? e.message : String(e)})`); continue }
+    const lidas: { pollId: string; intencoes: IntencaoPr[]; ficha: string | null; amostra: number | null }[] = []
+    for (const id of [...novas, ...editadas]) {
+      try {
+        const linhas = lerCsv(await baixar(`${raiz}polls/${id}.csv`) as string) as Record<string, string>[]
+        const m = meta.get(id)
+        lidas.push({ pollId: id, intencoes: linhas.map((l) => ({ candidato: l.candidat, pct: Number(l.intentions) })), ficha: m?.filename?.match(/^(\d+[A-Z]?)-/)?.[1] ?? null, amostra: m?.echantillon ? Number(m.echantillon) : null })
+      } catch (e) { console.log(`      ⛔ ${id} NÃO lido (${e instanceof Error ? e.message : String(e)})`) }
+    }
+    for (const id of editadas) {
+      const novo = lidas.find((l) => l.pollId === id), velho = porId.get(id)
+      if (!novo) continue
+      if (!velho) { console.log(`      ~ EDITA ${id}: lista fora do registro de hoje`); continue }
+      const v = new Map(velho.intencoes.map((i) => [i.candidato, i.pct])), n = new Map(novo.intencoes.map((i) => [i.candidato, i.pct]))
+      const dif = [...new Set([...v.keys(), ...n.keys()])].filter((c) => v.get(c) !== n.get(c)).map((c) => `${c} ${v.get(c) ?? '-'}→${n.get(c) ?? '-'}`)
+      console.log(`      ${velho.publicavel ? '⚠️' : '~'} EDITA ${id}${velho.publicavel ? ' (NA TELA hoje)' : ''}: ${dif.length ? dif.join(' · ') : 'valores iguais (mudou só outro campo)'}`)
+    }
+    const porFicha = new Map<string, typeof lidas>()
+    for (const l of lidas.filter((x) => novas.includes(x.pollId))) porFicha.set(l.ficha ?? '?', [...(porFicha.get(l.ficha ?? '?') ?? []), l])
+    for (const [num, ls] of porFicha) {
+      const fecha = pendentes.has(num) ? ` · fecha a pendente ${num}` : ''
+      const url = num === '?' ? null : urlDaFicha(num)
+      if (!url) { console.log(`      + ${ls.length} lista(s) nova(s) citando a ficha ${num}${fecha}: ficha sem endereço conhecido, valores NÃO conferidos`); continue }
+      const tx = await textoDaFicha(url)
+      if ('erro' in tx) { console.log(`      + ${ls.length} lista(s) nova(s), ficha ${num}${fecha}: ficha NÃO lida (${tx.erro}), valores NÃO conferidos`); continue }
+      const comoLista = ls as unknown as FrPesquisa[]
+      let c = conferirNoTexto(tx.texto, comoLista), origem: string = tx.origem
+      if (tx.origem === 'índice' && (c.achados === 0 || c.falhas.length || c.foraDoBloco.length)) {
+        const p = await textoDoPdf(tx.caminho)
+        if (typeof p === 'string') { const cp = conferirNoTexto(p, comoLista); if (cp.achados + cp.convencao - cp.foraDoBloco.length > c.achados + c.convencao - c.foraDoBloco.length) { c = cp; origem = 'PDF' } }
+      }
+      if (c.achados === 0) {
+        const rel = enderecoDoRelatorio(num)
+        const rt = rel ? await textoDoRelatorio(rel, num) : null
+        const n = ls[0].amostra
+        if (typeof rt === 'string' && n && amostraNoTexto(rt, n)) { c = conferirNoTexto(rt, comoLista); origem = `RELATÓRIO DO INSTITUTO, ${new URL(rel as string).host}` }
+        else { console.log(`      + ${ls.length} lista(s) nova(s), ficha ${num}${fecha}: ficha sem tabela legível, valores NÃO conferidos${rel ? '' : ` (registrar o endereço do relatório do instituto em ${RELATORIOS_INSTITUTO})`}`); continue }
+      }
+      const ok = c.falhas.length === 0 && c.emBloco === ls.length
+      console.log(`      ${ok ? '✓' : '⚠️'} + ${ls.length} lista(s) nova(s) [${ls.map((l) => l.pollId.replace(/^\d{8}_\d{4}_/, '')).join(' ')}], ficha ${num} (${origem})${fecha}: ${c.achados + c.convencao}/${c.valores} valores na ficha · ${c.emBloco}/${ls.length} listas em bloco`)
+      for (const f of c.falhas.slice(0, 8)) console.log(`         ↳ VALOR DO PR NÃO ACHADO NA FICHA: ${f} → conferir à mão; se o PR diverge da ficha, avisar o André (comentar no PR só com ordem dele)`)
+      if (!c.falhas.length && c.foraDoBloco.length) console.log(`         ↳ lista sem bloco único na ficha: ${c.foraDoBloco.join(' ')} (conferir se a hipótese é a mesma)`)
+    }
   }
 }
 
