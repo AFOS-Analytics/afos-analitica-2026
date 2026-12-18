@@ -42,7 +42,7 @@ const R = JSON.parse(readFileSync(join(OUT, 'data', 'fr-2027-case-summary.json')
 // 1.5.25 (15/Dez/2026, 22:00 UTC): séries até 15/Dez ~21:30 UTC; entra a lista da OpinionWay/RCF, La Vie (ficha 10406, campo 25-26/11), publicável desde 15/Dez 17:53
 // 1.5.26 (17/Dez/2026, ~01:00 UTC): séries até 16/Dez ~23:30 UTC; +30 listas publicáveis (437 -> 467): Elabe 10430, Ifop 10423, Ipsos BVA 10415, Odoxa 10419 (conferida no relatório do instituto); pendentes 10414, 10424 e 10433
 // 1.5.27 (17/Dez/2026, ~22:40 UTC): séries até 17/Dez; +3 listas publicáveis (467 -> 470): OpinionWay Présitrack 5, ficha 10424; pendentes 10414, 10433, 10434 e 10436
-const VERSAO = '1.5.27'
+const VERSAO = '1.5.28'
 // DOI do deposito no Harvard Dataverse, reservado em 29/Nov/2026 (scripts/harvard-fr2027.mjs).
 // A citacao nao nomeia versao: o DOI resolve para a ultima.
 const DOI = '10.7910/DVN/ILV2NZ'
