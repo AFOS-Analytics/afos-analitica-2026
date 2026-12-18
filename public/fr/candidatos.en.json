@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-18",
   "grade": {
     "nota": "Blocs from the official grid of the French Interior Ministry (circular of 02/02/2026, annex 3), applied to each candidate's party. The Conseil d'État upheld the grid on 02/27/2026 (decision no. 512694). AFOS does not classify candidates: it reproduces the official classification.",
     "fontes": [
@@ -135,7 +135,7 @@
       "nuanceInferida": false,
       "nascimento": "1979-10-15",
       "cargo": "Member of the European Parliament; co-founder of Place publique",
-      "candidatura": "Won the \"Choisir 2027\" primary (PS, Place publique and allies), 10/09 to 10/11/2026, with 66.13%. On 12/03/2026, Karim Bouamrane, mayor of Saint-Ouen, withdrew his own candidacy and endorsed him. On 12/06/2026, held the campaign's first major rally, in Paris.",
+      "candidatura": "Won the \"Choisir 2027\" primary (PS, Place publique and allies), 10/09 to 10/11/2026, with 66.13%. On 12/03/2026, Karim Bouamrane, mayor of Saint-Ouen, withdrew his own candidacy and endorsed him. On 12/06/2026, held the campaign's first major rally, in Paris. On 12/18/2026, former prime minister Bernard Cazeneuve declared support for him at a joint press conference in Paris.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -152,6 +152,10 @@
         {
           "rotulo": "France 24",
           "url": "https://www.france24.com/fr/france/20261206-france-presidentielle-2027-premier-grand-meeting-raphael-glucksmann-fait-le-plein-et-rassure-son-camp"
+        },
+        {
+          "rotulo": "AFP (France 24)",
+          "url": "https://www.france24.com/fr/info-en-continu/20261218-pr%C3%A9sidentielle-cazeneuve-rejoint-glucksmann-sur-une-ligne-de-rassemblement-large"
         }
       ]
     },
