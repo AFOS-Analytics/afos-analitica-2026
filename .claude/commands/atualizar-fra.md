@@ -54,7 +54,7 @@ Arquivos: `public/fr/analise.pt-BR.json` (ORIGEM, como no painel do Brasil), `.e
 
 ## ETAPA 4: Perfil dos candidatos
 
-Quando a seção de perfis existir, os textos dela também moram em JSON nos 3 idiomas e seguem as regras da ETAPA 3. São os **8 candidatos com mais de 5 pontos no mercado ou na média das pesquisas** (decisão do André, 08/Nov/2026). Candidato que cair abaixo dos dois limites sai na rodada seguinte; quem passar entra.
+Quando a seção de perfis existir, os textos dela também moram em JSON nos 3 idiomas e seguem as regras da ETAPA 3. São os **8 candidatos com mais de 5 pontos no mercado ou na média das pesquisas** (decisão do André, 08/Nov/2026). 🔢 **A média só conta com 3 listas ou mais** (decisão do André, 18/Dez/2026; `MIN_LISTAS_MEDIA_PERFIL` em `lib/fr/candidatos.ts`): com 1 ou 2 listas, só o mercado leva o candidato aos perfis. Caso que motivou: Hollande, 8,0 em 1 lista e 2,10 no contrato de vencer, saiu dos perfis. O texto dele fica no JSON e volta sozinho se ele passar. Candidato que cair abaixo dos dois limites sai na rodada seguinte; quem passar entra.
 
 ## ETAPA 5: Cartão social (NÃO se regera)
 

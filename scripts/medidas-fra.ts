@@ -159,7 +159,7 @@ async function main() {
   // ── Quem entra em cada seção ───────────────────────────────────────────────
   const med = montarMedidas(medias, vencer, segundo, cedula)
   const sel = selecionarAnalise(med)
-  console.log(`\n== PERFIS (8, mais de 5 no mercado ou na média): ${selecionarPerfis(med).join(' · ')}`)
+  console.log(`\n== PERFIS (8, mais de 5 no mercado ou na média de 3 listas ou mais): ${selecionarPerfis(med).join(' · ')}`)
   console.log(`== ANÁLISE CRITERIOSA: ${sel.nomes.join(' · ')}  (só pesquisa: ${sel.soPesquisa.join(', ') || '-'}; só mercado: ${sel.soMercado.join(', ') || '-'})`)
 
   // ── Conferência do texto publicado ─────────────────────────────────────────

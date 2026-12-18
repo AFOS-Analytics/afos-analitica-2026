@@ -109,10 +109,18 @@ export function montarMedidas(
   return out
 }
 
-/** PERFIL: os 8 com mais de 5 pontos no mercado ou na média, pelo maior dos dois. */
-export function selecionarPerfis(medidas: ReadonlyMap<string, Medidas>, n = 8, piso = 5): string[] {
+/**
+ * Listas mínimas para a média das pesquisas contar na escolha dos PERFIS
+ * (decisão do André, 18/Dez/2026): uma média de 1 ou 2 listas não leva ninguém
+ * aos perfis. Caso que motivou: François Hollande, 8,0 de média em 1 lista e
+ * 2,10 no mercado, entrava pelos 8,0.
+ */
+export const MIN_LISTAS_MEDIA_PERFIL = 3
+
+/** PERFIL: os 8 com mais de 5 pontos no mercado ou na média (de 3 listas ou mais), pelo maior dos dois. */
+export function selecionarPerfis(medidas: ReadonlyMap<string, Medidas>, n = 8, piso = 5, minListas = MIN_LISTAS_MEDIA_PERFIL): string[] {
   return [...medidas.entries()]
-    .map(([c, m]) => ({ c, v: Math.max(m.vencer ?? 0, m.media ?? 0) }))
+    .map(([c, m]) => ({ c, v: Math.max(m.vencer ?? 0, (m.listasMedia ?? 0) >= minListas ? (m.media ?? 0) : 0) }))
     .filter((x) => x.v > piso)
     .sort((a, b) => b.v - a.v)
     .slice(0, n)
