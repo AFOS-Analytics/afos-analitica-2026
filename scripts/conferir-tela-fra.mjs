@@ -43,7 +43,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright'
-import { mesmaMateriaComRubrica } from '../lib/fr-press/collect.mjs'
+import { mesmaMateriaComRubrica, naoEhNoticia } from '../lib/fr-press/collect.mjs'
 
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3)
 const BASE = arg('base') ?? 'https://www.afos-analytics.com'
@@ -140,6 +140,12 @@ try {
     const pares = []
     for (let i = 0; i < manchetes.length; i++) for (let j = i + 1; j < manchetes.length; j++) if (mesmaMateriaComRubrica(manchetes[i], manchetes[j])) pares.push(`"${manchetes[j].slice(0, 50)}"`)
     ok(manchetes.length > 0 && !pares.length, `imprensa: ${manchetes.length} manchete(s), ${pares.length ? `REPETIDAS com e sem rubrica: ${pares.join(' | ')}` : 'nenhuma repetida'}`)
+    // 9. Imprensa: nenhuma página que não é notícia (direto, mapa, resultado por comuna).
+    //    19/Dez/2026: "Saint-Maur-des-Fossés (94100) - Résultats de l'élection présidentielle 2027"
+    //    (Le Figaro, modelo vazio) passou pelo item 8, que só procura repetição.
+    ok(naoEhNoticia("Valbonne (06560) - Résultats de l'élection présidentielle 2027"), 'imprensa: a regra acusa a página de comuna real de 19/12 (controle positivo)')
+    const naoNoticia = manchetes.filter(naoEhNoticia)
+    ok(!naoNoticia.length, `imprensa: ${naoNoticia.length ? `PÁGINA QUE NÃO É NOTÍCIA na seção: ${naoNoticia.map((t) => `"${t.slice(0, 60)}"`).join(' | ')}` : 'nenhuma página que não é notícia'}`)
     await page.close()
   }
 } finally { await browser.close() }
