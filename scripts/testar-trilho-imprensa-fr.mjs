@@ -16,7 +16,7 @@
  *
  * Uso: node scripts/testar-trilho-imprensa-fr.mjs
  */
-import { trilhoDaMateria } from '../lib/fr-press/collect.mjs'
+import { trilhoDaMateria, naoEhNoticia } from '../lib/fr-press/collect.mjs'
 
 let passes = 0
 let falhas = 0
@@ -66,6 +66,29 @@ for (const t of [
   'Les sondeurs face à la candidature de Teddy Riner',
   'Polymarket : les paris sur l\'élection française s\'envolent',
 ]) conferir(t, 'metodo')
+
+// 19/Dez/2026: página de resultado por comuna (modelo vazio do Le Figaro) não é
+// notícia; matéria sobre resultado e direto seguem a regra de antes.
+function conferirPagina(titulo, esperado) {
+  const r = naoEhNoticia(titulo)
+  if (r === esperado) passes++
+  else {
+    falhas++
+    console.log(`❌ naoEhNoticia esperado ${esperado}, veio ${r}: ${titulo}`)
+  }
+}
+console.log('⚪ página que não é notícia (fica fora da seção)')
+for (const t of [
+  "Saint-Maur-des-Fossés (94100) - Résultats de l'élection présidentielle 2027",
+  "Valbonne (06560) - Résultats de l'élection présidentielle 2027",
+  "Villeneuve-de-Rivière (31800) - Résultats de l'élection présidentielle 2027",
+  'DIRECT. Présidentielle 2027 : suivez la soirée électorale',
+]) conferirPagina(t, true)
+for (const t of [
+  'Présidentielle 2027 : les résultats du premier tour commune par commune ont-ils changé la donne ?',
+  "Présidentielle 2027 : « Il faut partir maintenant »… David Lisnard répond à François Bayrou",
+  'Résultats de la primaire : David Lisnard en tête',
+]) conferirPagina(t, false)
 
 console.log(`\n${falhas === 0 ? '✅' : '❌'} ${passes} passaram, ${falhas} falharam.\n`)
 process.exit(falhas === 0 ? 0 : 1)
