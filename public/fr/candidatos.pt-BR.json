@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-20",
   "grade": {
     "nota": "Blocos da grade oficial do Ministério do Interior francês (circular de 02/02/2026, anexo 3), aplicada ao partido de cada candidato. O Conselho de Estado confirmou a grade em 27/02/2026 (decisão nº 512694). O AFOS não classifica candidato: reproduz a classificação oficial.",
     "fontes": [
@@ -57,7 +57,7 @@
       "nuanceInferida": false,
       "nascimento": "1951-08-19",
       "cargo": "Fundador da LFI; candidato em 2012, 2017 e 2022",
-      "candidatura": "Declarado em 03/05/2026. Em 23/11/2026, o partido Génération·s decidiu apoiá-lo, com 85% dos votos dos filiados. Em 30/11/2026, Marine Tondelier anunciou um acordo de coalizão dos Écologistes com a LFI para apoiá-lo; os filiados dos Écologistes aprovaram o acordo numa votação de 10 a 13/12/2026, com 67% dos votos e participação de 75%.",
+      "candidatura": "Declarado em 03/05/2026. Em 23/11/2026, o partido Génération·s decidiu apoiá-lo, com 85% dos votos dos filiados. Em 30/11/2026, Marine Tondelier anunciou um acordo de coalizão dos Écologistes com a LFI para apoiá-lo; os filiados dos Écologistes aprovaram o acordo numa votação de 10 a 13/12/2026, com 67% dos votos e participação de 75%. Em 20/12/2026, o banqueiro Matthieu Pigasse, que cogitara se candidatar, anunciou na Sud Radio que não será candidato e defendeu uma coalizão da esquerda liderada por Mélenchon.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -78,6 +78,10 @@
         {
           "rotulo": "Public Sénat",
           "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-67-des-adherents-ecologistes-approuvent-la-coalition-avec-lfi-et-jean-luc-melenchon"
+        },
+        {
+          "rotulo": "AFP (franceinfo)",
+          "url": "https://www.franceinfo.fr/elections/presidentielle-2027-le-banquier-d-affaires-matthieu-pigasse-prone-une-coalition-autour-de-jean-luc-melenchon_8337375.html"
         }
       ]
     },

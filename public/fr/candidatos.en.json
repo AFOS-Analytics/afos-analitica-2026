@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-20",
   "grade": {
     "nota": "Blocs from the official grid of the French Interior Ministry (circular of 02/02/2026, annex 3), applied to each candidate's party. The Conseil d'État upheld the grid on 02/27/2026 (decision no. 512694). AFOS does not classify candidates: it reproduces the official classification.",
     "fontes": [
@@ -57,7 +57,7 @@
       "nuanceInferida": false,
       "nascimento": "1951-08-19",
       "cargo": "Founder of LFI; candidate in 2012, 2017 and 2022",
-      "candidatura": "Declared on 05/03/2026. On 11/23/2026, the Génération·s party decided to back him, with 85% of its members' votes. On 11/30/2026, Marine Tondelier announced a coalition agreement between Les Écologistes and LFI to back him; Les Écologistes members approved the agreement in a vote held from 12/10 to 12/13/2026, with 67% of the votes cast and 75% turnout.",
+      "candidatura": "Declared on 05/03/2026. On 11/23/2026, the Génération·s party decided to back him, with 85% of its members' votes. On 11/30/2026, Marine Tondelier announced a coalition agreement between Les Écologistes and LFI to back him; Les Écologistes members approved the agreement in a vote held from 12/10 to 12/13/2026, with 67% of the votes cast and 75% turnout. On 12/20/2026, banker Matthieu Pigasse, who had considered running, announced on Sud Radio that he will not be a candidate and called for a left-wing coalition led by Mélenchon.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -78,6 +78,10 @@
         {
           "rotulo": "Public Sénat",
           "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-67-des-adherents-ecologistes-approuvent-la-coalition-avec-lfi-et-jean-luc-melenchon"
+        },
+        {
+          "rotulo": "AFP (franceinfo)",
+          "url": "https://www.franceinfo.fr/elections/presidentielle-2027-le-banquier-d-affaires-matthieu-pigasse-prone-une-coalition-autour-de-jean-luc-melenchon_8337375.html"
         }
       ]
     },
