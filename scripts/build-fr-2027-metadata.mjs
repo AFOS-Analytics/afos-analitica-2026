@@ -45,7 +45,8 @@ const R = JSON.parse(readFileSync(join(OUT, 'data', 'fr-2027-case-summary.json')
 // 1.5.28 (18/Dez/2026, ~03:00 UTC): séries até a madrugada de 18/Dez; listas publicadas e pendentes sem mudança
 // 1.5.29 (18/Dez/2026, ~23:15 UTC): séries até 18/Dez ~23:00 UTC; +8 listas publicáveis (470 -> 478): Ifop/LCI, Le Figaro, Sud Radio, ficha 10434, campo 14-16/12; pendentes 10414, 10433 e 10436 (encolhimento declarado de fr-pending-notices)
 // 1.5.30 (19/Dez/2026, ~20:15 UTC): séries até 19/Dez ~20:00 UTC; listas publicadas e pendentes sem mudança; manchetes até a coleta de 19/12 19:46
-const VERSAO = '1.5.30'
+// 1.5.31 (20/Dez/2026, ~23:15 UTC): séries até 20/Dez ~23:00 UTC; listas publicadas e pendentes sem mudança; manchetes até a coleta de 20/12 18:25
+const VERSAO = '1.5.31'
 // DOI do deposito no Harvard Dataverse, reservado em 29/Nov/2026 (scripts/harvard-fr2027.mjs).
 // A citacao nao nomeia versao: o DOI resolve para a ultima.
 const DOI = '10.7910/DVN/ILV2NZ'
