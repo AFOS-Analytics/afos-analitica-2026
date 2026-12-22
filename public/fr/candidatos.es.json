@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-22",
   "grade": {
     "nota": "Bloques de la grilla oficial del Ministerio del Interior francés (circular del 02/02/2026, anexo 3), aplicada al partido de cada candidato. El Consejo de Estado confirmó la grilla el 27/02/2026 (decisión nº 512694). El AFOS no clasifica candidatos: reproduce la clasificación oficial.",
     "fontes": [
@@ -139,7 +139,7 @@
       "nuanceInferida": false,
       "nascimento": "1979-10-15",
       "cargo": "Eurodiputado; cofundador de Place publique",
-      "candidatura": "Ganó la primaria \"Choisir 2027\" (PS, Place publique y aliados), del 09 al 11/10/2026, con 66,13%. El 03/12/2026, Karim Bouamrane, alcalde de Saint-Ouen, retiró su propia candidatura y le dio su apoyo. El 06/12/2026, celebró en París el primer gran mitin de su campaña. El 18/12/2026, el ex primer ministro Bernard Cazeneuve le dio su apoyo en una rueda de prensa conjunta en París.",
+      "candidatura": "Ganó la primaria \"Choisir 2027\" (PS, Place publique y aliados), del 09 al 11/10/2026, con 66,13%. El 03/12/2026, Karim Bouamrane, alcalde de Saint-Ouen, retiró su propia candidatura y le dio su apoyo. El 06/12/2026, celebró en París el primer gran mitin de su campaña. El 18/12/2026, el ex primer ministro Bernard Cazeneuve le dio su apoyo en una rueda de prensa conjunta en París. El 22/12/2026, Amine Kessaci, activista contra el narcotráfico en Marsella que esa mañana había dejado Les Écologistes por el acuerdo del partido con LFI, le dio su apoyo durante una visita del candidato a los barrios del norte de Marsella.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -160,6 +160,10 @@
         {
           "rotulo": "AFP (France 24)",
           "url": "https://www.france24.com/fr/info-en-continu/20261218-pr%C3%A9sidentielle-cazeneuve-rejoint-glucksmann-sur-une-ligne-de-rassemblement-large"
+        },
+        {
+          "rotulo": "AFP (Yahoo Actualités)",
+          "url": "https://fr.news.yahoo.com/amine-kessaci-ex-%C3%A9cologistes-annonce-151452111.html"
         }
       ]
     },
