@@ -107,7 +107,7 @@ const corpo = `![AFOS France 2027 Presidential Electoral Divergence](banner.png)
 
 **English** · [Português](#português) · [Español](#español)
 
-Every price and every poll in this bundle was recorded **before the vote**. The first round is on **18 April 2027** and the runoff on **2 May 2027**. The official result lands in a later version, so anyone can check both instruments against it without taking our word for anything.
+Every price and every poll in this bundle was recorded **before the vote**. The first round is on **11 April 2027** and the runoff on **25 April 2027**. The official result lands in a later version, so anyone can check both instruments against it without taking our word for anything.
 
 Live panel: [afos-analytics.com/en/dashboard/fr](https://www.afos-analytics.com/en/dashboard/fr) · Version ${VERSAO}
 
@@ -166,7 +166,7 @@ Poll figures come from the open dataset [MieuxVoter/presidentielle2027](https://
 
 ## Português
 
-Todo preço e toda pesquisa deste pacote foram registrados **antes da urna**. O 1º turno é em **18 de abril de 2027** e o 2º turno em **2 de maio de 2027**. O resultado oficial entra numa versão posterior, e aí qualquer pessoa confere os dois instrumentos contra ele sem precisar confiar na nossa palavra.
+Todo preço e toda pesquisa deste pacote foram registrados **antes da urna**. O 1º turno é em **11 de abril de 2027** e o 2º turno em **25 de abril de 2027**. O resultado oficial entra numa versão posterior, e aí qualquer pessoa confere os dois instrumentos contra ele sem precisar confiar na nossa palavra.
 
 | parte | conteúdo |
 |---|---|
@@ -184,7 +184,7 @@ Todo preço e toda pesquisa deste pacote foram registrados **antes da urna**. O 
 
 ## Español
 
-Todo precio y toda encuesta de este paquete se registraron **antes de la votación**. La 1ª vuelta es el **18 de abril de 2027** y la 2ª vuelta el **2 de mayo de 2027**. El resultado oficial entra en una versión posterior, y entonces cualquiera puede cotejar los dos instrumentos con él sin tener que confiar en nuestra palabra.
+Todo precio y toda encuesta de este paquete se registraron **antes de la votación**. La 1ª vuelta es el **11 de abril de 2027** y la 2ª vuelta el **25 de abril de 2027**. El resultado oficial entra en una versión posterior, y entonces cualquiera puede cotejar los dos instrumentos con él sin tener que confiar en nuestra palabra.
 
 | parte | contenido |
 |---|---|

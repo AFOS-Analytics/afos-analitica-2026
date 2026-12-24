@@ -15,13 +15,14 @@ import { useTranslation } from '../../i18n/context'
  * contagem de dias é calculada, não escrita.
  */
 
-const PRIMEIRO_TURNO_UTC = Date.UTC(2027, 3, 18) // 18 de abril de 2027
-const SEGUNDO_TURNO_UTC = Date.UTC(2027, 4, 2) // 2 de maio de 2027
+// Datas antecipadas pelo Élysée em 23/12/2026 (eram 18/04 e 02/05). Decreto de convocação até 31/01/2027.
+const PRIMEIRO_TURNO_UTC = Date.UTC(2027, 3, 11) // 11 de abril de 2027
+const SEGUNDO_TURNO_UTC = Date.UTC(2027, 3, 25) // 25 de abril de 2027
 
 const T = {
   'pt-BR': {
     titulo: 'Painel França',
-    subtitulo: 'Eleição presidencial · 1º turno em 18 de abril e 2º turno em 2 de maio de 2027',
+    subtitulo: 'Eleição presidencial · 1º turno em 11 de abril e 2º turno em 25 de abril de 2027',
     faltam1: (d: number) => (d === 0 ? '1º turno é hoje' : `faltam ${d} dias para o 1º turno`),
     faltam2: (d: number) => (d === 0 ? '2º turno é hoje' : `faltam ${d} dias para o 2º turno`),
     realizada: 'eleição realizada',
@@ -34,7 +35,7 @@ const T = {
   },
   en: {
     titulo: 'France panel',
-    subtitulo: 'Presidential election · first round on April 18 and runoff on May 2, 2027',
+    subtitulo: 'Presidential election · first round on April 11 and runoff on April 25, 2027',
     faltam1: (d: number) => (d === 0 ? 'first round is today' : `${d} days to the first round`),
     faltam2: (d: number) => (d === 0 ? 'runoff is today' : `${d} days to the runoff`),
     realizada: 'election held',
@@ -47,7 +48,7 @@ const T = {
   },
   es: {
     titulo: 'Panel Francia',
-    subtitulo: 'Elección presidencial · primera vuelta el 18 de abril y segunda vuelta el 2 de mayo de 2027',
+    subtitulo: 'Elección presidencial · primera vuelta el 11 de abril y segunda vuelta el 25 de abril de 2027',
     faltam1: (d: number) => (d === 0 ? 'la primera vuelta es hoy' : `faltan ${d} días para la primera vuelta`),
     faltam2: (d: number) => (d === 0 ? 'la segunda vuelta es hoy' : `faltan ${d} días para la segunda vuelta`),
     realizada: 'elección realizada',

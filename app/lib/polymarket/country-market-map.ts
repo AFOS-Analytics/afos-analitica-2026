@@ -114,10 +114,10 @@ export const ELECTION_REGISTRY: ElectionRegistryEntry[] = [
   // maxOutcomes 80 desde 12/Nov/2026: o livro de vitória tinha 46 contratos
   // reais acima do piso e o teto de 20 da distribuição descartava 26 (1,30pp
   // da soma). 80 dá folga para contrato novo sem mexer no padrão dos outros.
-  { slug: 'next-french-presidential-election', iso3: 'FRA', countryName: 'France', flag: 'fr', electionDate: '2027-05-02', electionType: 'Presidential', isPrimary: false, enabled: true, isDistribution: true, maxOutcomes: 80 },
-  { slug: 'french-presidential-election-first-round-winner', iso3: 'FRA', countryName: 'France', flag: 'fr', electionDate: '2027-04-18', electionType: 'Presidential 1st Round Winner', isPrimary: false, enabled: true, isDistribution: true },
-  { slug: 'next-french-presidential-election-who-will-advance-to-the-2nd-round', iso3: 'FRA', countryName: 'France', flag: 'fr', electionDate: '2027-04-18', electionType: 'Presidential 2nd Round Qualifiers', isPrimary: false, enabled: true },
-  { slug: '2027-french-presidential-election-who-will-be-on-the-ballot', iso3: 'FRA', countryName: 'France', flag: 'fr', electionDate: '2027-04-18', electionType: 'Presidential Ballot', isPrimary: false, enabled: true },
+  { slug: 'next-french-presidential-election', iso3: 'FRA', countryName: 'France', flag: 'fr', electionDate: '2027-04-25', electionType: 'Presidential', isPrimary: false, enabled: true, isDistribution: true, maxOutcomes: 80 },
+  { slug: 'french-presidential-election-first-round-winner', iso3: 'FRA', countryName: 'France', flag: 'fr', electionDate: '2027-04-11', electionType: 'Presidential 1st Round Winner', isPrimary: false, enabled: true, isDistribution: true },
+  { slug: 'next-french-presidential-election-who-will-advance-to-the-2nd-round', iso3: 'FRA', countryName: 'France', flag: 'fr', electionDate: '2027-04-11', electionType: 'Presidential 2nd Round Qualifiers', isPrimary: false, enabled: true },
+  { slug: '2027-french-presidential-election-who-will-be-on-the-ballot', iso3: 'FRA', countryName: 'France', flag: 'fr', electionDate: '2027-04-11', electionType: 'Presidential Ballot', isPrimary: false, enabled: true },
 
   // ── United Kingdom ────────────────────
   { slug: 'uk-election-called-by', iso3: 'GBR', countryName: 'United Kingdom', flag: 'gb', electionDate: '2029-01-01', electionType: 'Election Timeline', isPrimary: true, enabled: true },

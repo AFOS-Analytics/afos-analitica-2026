@@ -1,6 +1,6 @@
 # AFOS Weekly — França 2027 (semanal, SEGUNDAS)
 
-Gerar a edição semanal do **AFOS Weekly da França**: editorial, escrito para o **ELEITOR COMUM**, sobre a eleição presidencial francesa (1º turno 18/Abr/2027, 2º turno 02/Mai/2027).
+Gerar a edição semanal do **AFOS Weekly da França**: editorial, escrito para o **ELEITOR COMUM**, sobre a eleição presidencial francesa (1º turno 11/Abr/2027, 2º turno 25/Abr/2027, antecipados pelo Élysée em 23/12/2026; eram 18/04 e 02/05).
 
 Criado em 08/Nov/2026. Molde: `/weekly-usa`, cujas regras de escrita valem aqui inteiras (fronteira com o Tradeoff, 7 seções, teto de 1.100 palavras, travas herdadas do Daily, portão do loader, fontes com `hideUrl`). Este arquivo diz **o que muda na França**; onde ele não fala, vale o `/weekly-usa`.
 
@@ -16,7 +16,7 @@ Criado em 08/Nov/2026. Molde: `/weekly-usa`, cujas regras de escrita valem aqui 
 | Pesquisa | generic ballot, média simples | **(a) lista principal de cada instituto + (b) média por candidato**, com a ficha oficial da Commission des sondages |
 | Lei | nenhuma restrição | **ANJ (art. 57) e lei de 1977 (silêncio eleitoral)**: ver abaixo |
 
-📅 **Por que segunda:** as pesquisas francesas saem concentradas no fim de semana (La Tribune Dimanche, JDD, Harris datada de segunda), e a segunda depois de cada turno (19/Abr e 03/Mai/2027) vira a edição do resultado. Nenhuma edição cai no sábado ou no domingo do silêncio eleitoral.
+📅 **Por que segunda:** as pesquisas francesas saem concentradas no fim de semana (La Tribune Dimanche, JDD, Harris datada de segunda), e a segunda depois de cada turno (12/Abr e 26/Abr/2027) vira a edição do resultado. Nenhuma edição cai no sábado ou no domingo do silêncio eleitoral.
 
 ## 🌍 País: SEMPRE `fr`, em todo comando
 
@@ -99,7 +99,7 @@ A №4 era de segunda 14/12 e foi escrita na terça 15/12, por pedido do André 
 
 ## 📅 Calendário
 
-**№1 na segunda 23/Nov/2026** (sugestão de 08/Nov, aguardando confirmação do André), no mesmo dia em que a tela da França vira pública (as 5 chaves: `robots`, `sitemap.ts`, `llms-txt.ts`, IndexNow, `CountrySelector`). Segundas até **03/Mai/2027**, a edição do resultado do 2º turno; **19/Abr/2027** é a do 1º turno.
+**№1 na segunda 23/Nov/2026** (sugestão de 08/Nov, aguardando confirmação do André), no mesmo dia em que a tela da França vira pública (as 5 chaves: `robots`, `sitemap.ts`, `llms-txt.ts`, IndexNow, `CountrySelector`). Segundas até **26/Abr/2027**, a edição do resultado do 2º turno; **12/Abr/2027** é a do 1º turno.
 
 ## Ainda não construído
 

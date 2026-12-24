@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       description: 'Panel de la elección presidencial francesa de 2027: dos mercados de predicción lado a lado, encuestas cotejadas con la ficha oficial y la prensa francesa.',
     },
   }
-  return buildMetadata({ ...SEO[loc], path: 'dashboard/fr', image: `/brand/og-fr-panel-${loc === 'pt-BR' ? 'pt' : loc}-1200x627.png` }, loc)
+  return buildMetadata({ ...SEO[loc], path: 'dashboard/fr', image: `/brand/og-fr-panel-${loc === 'pt-BR' ? 'pt' : loc}-1200x627.png?v=20261224` }, loc)
 }
 
 // 30 min: o mesmo ritmo das coletas de pesquisa e de imprensa basta.

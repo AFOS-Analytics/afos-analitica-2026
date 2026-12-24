@@ -7,7 +7,7 @@ Criado em 08/Nov/2026. Molde: `/atualizar-brz` (painel com texto) e `/atualizar-
 ## ⛔ Antes de tudo
 
 - **Comando que GRAVA só roda quando o André pede NA HORA.** Plano combinado antes não autoriza.
-- 🔇 **Silêncio eleitoral** (lei de 1977, art. 11): de sexta 22:00 UTC a domingo 18:00 UTC antes de **18/Abr/2027** e de **02/Mai/2027**, NÃO rodar este comando. Nada de texto, preço ou comentário de pesquisa. A tela já se congela sozinha (`lib/fr/silencio-eleitoral.ts`); o comando não pode furar.
+- 🔇 **Silêncio eleitoral** (lei de 1977, art. 11): de sexta 22:00 UTC a domingo 18:00 UTC antes de **11/Abr/2027** e de **25/Abr/2027** (datas antecipadas pelo Élysée em 23/12/2026; eram 18/04 e 02/05), NÃO rodar este comando. Nada de texto, preço ou comentário de pesquisa. A tela já se congela sozinha (`lib/fr/silencio-eleitoral.ts`); o comando não pode furar.
 - 🌍 **País SEMPRE explícito:** `--pais=fra` nos scripts, `country=fra` nas rotas. Conferir o país impresso na 1ª linha da saída.
 - 🌳 **Trabalhar e publicar de um worktree de `origin/main`**, nunca da árvore principal.
 

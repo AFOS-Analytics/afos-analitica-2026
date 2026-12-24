@@ -179,7 +179,7 @@ const pub = pesquisas.filter((p) => p.publicavel)
 const campos = pub.map((p) => p.campo.fim).sort()
 const resumo = {
   build_utc: process.env.FR2027_BUILD_STAMP || null,
-  election: { first_round: '2027-04-18', runoff: '2027-05-02' },
+  election: { first_round: '2027-04-11', runoff: '2027-04-25' },
   status: 'pre-electoral',
   official_result_available: false,
   kalshi: resumoKalshi,

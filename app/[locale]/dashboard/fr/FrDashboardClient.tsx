@@ -218,7 +218,7 @@ function Conteudo(props: FrDashboardProps) {
     return {
       iso3: 'FR27',
       hf: '',
-      election: { first_round: '2027-04-18', runoff: '2027-05-02', matchup: L('Presidencial', 'Presidential', 'Presidencial'), status: 'active' },
+      election: { first_round: '2027-04-11', runoff: '2027-04-25', matchup: L('Presidencial', 'Presidential', 'Presidencial'), status: 'active' },
       // Rodadas que entram na média (30 dias), não as listas do ciclo inteiro:
       // o nó dizia "369 pesquisas" contando listas desde 2024.
       polls_count: props.polls.rodadasDaMedia,

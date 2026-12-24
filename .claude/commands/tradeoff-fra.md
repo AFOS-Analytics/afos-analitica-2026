@@ -1,6 +1,6 @@
 # AFOS Tradeoff — França 2027 (semanal, QUINTAS)
 
-Gerar a edição semanal do **AFOS Tradeoff da França**: leitura técnica para research, buy-side e tesouraria sobre a eleição presidencial francesa (1º turno 18/Abr/2027, 2º turno 02/Mai/2027).
+Gerar a edição semanal do **AFOS Tradeoff da França**: leitura técnica para research, buy-side e tesouraria sobre a eleição presidencial francesa (1º turno 11/Abr/2027, 2º turno 25/Abr/2027, antecipados pelo Élysée em 23/12/2026; eram 18/04 e 02/05).
 
 Criado em 08/Nov/2026. Molde: `/tradeoff-usa`, cujas regras valem aqui inteiras (frontmatter na forma do loader, portão de blocos, numeração, cauda cega, a ressalva se resolve no NÚMERO, sem travessão, volume sim e liquidez não no texto). Este arquivo diz **o que muda na França**; onde ele não fala, vale o `/tradeoff-usa`.
 
@@ -60,7 +60,7 @@ Usar `sectionTitles` no frontmatter para os títulos não contradizerem o texto.
 ## Travas legais (só da França)
 
 1. 🔒 **ANJ, art. 57:** sem link para página de negociação. `contractLink` e `totalLink` apontam para o painel do AFOS (`/[idioma]/dashboard/fr`) ou ficam vazios; **nunca** para polymarket.com ou kalshi.com. Preço sempre como medição.
-2. 🔇 **Silêncio eleitoral (lei de 1977):** nenhum envio e nenhum comentário de pesquisa no sábado e no domingo dos turnos. A quinta 15/Abr e a quinta 29/Abr saem normalmente, antes da janela.
+2. 🔇 **Silêncio eleitoral (lei de 1977):** nenhum envio e nenhum comentário de pesquisa no sábado e no domingo dos turnos. A quinta 08/Abr e a quinta 22/Abr saem normalmente, antes da janela.
 3. **Aviso financeiro obrigatório**, como em todo Tradeoff.
 
 ## Específicas de escrita
@@ -99,7 +99,7 @@ A №3 era de quinta 10/12 e foi escrita no sábado 12/12, por pedido do André 
 
 ## Numeração e calendário
 
-Numeração própria da França, a partir da **№1 na quinta 26/Nov/2026** (confirmada pelo André em 25/Nov/2026, no horário de Brasília; **PUBLICADA e ENVIADA 31/31 em 26/Nov/2026**, commit 030bdd17, Neon `afos-tradeoff-fr-26-11-2026`). O template já tem o que é da França: rótulo "France-2027 presidential Political Risk Weekly", "Publicada às quintas" e o aviso que cita os dois livros e o art. 57 (`PAIS_EYEBROW`, `PUBLICADA_POR_PAIS`, `DISCLAIMER_EXTRA_POR_PAIS` em `app/components/AfosTradeoffTemplate.tsx`); país novo precisa das três entradas, ou cai no texto do Brasil calado. ⏰ O dia é o do André (BRT): às 02:00 UTC ainda é quarta para ele, e a edição de quinta se escreve na quinta dele. Quintas até **29/Abr/2027**; a edição seguinte ao 2º turno é decisão a tomar.
+Numeração própria da França, a partir da **№1 na quinta 26/Nov/2026** (confirmada pelo André em 25/Nov/2026, no horário de Brasília; **PUBLICADA e ENVIADA 31/31 em 26/Nov/2026**, commit 030bdd17, Neon `afos-tradeoff-fr-26-11-2026`). O template já tem o que é da França: rótulo "France-2027 presidential Political Risk Weekly", "Publicada às quintas" e o aviso que cita os dois livros e o art. 57 (`PAIS_EYEBROW`, `PUBLICADA_POR_PAIS`, `DISCLAIMER_EXTRA_POR_PAIS` em `app/components/AfosTradeoffTemplate.tsx`); país novo precisa das três entradas, ou cai no texto do Brasil calado. ⏰ O dia é o do André (BRT): às 02:00 UTC ainda é quarta para ele, e a edição de quinta se escreve na quinta dele. Quintas até **22/Abr/2027**; a edição seguinte ao 2º turno é decisão a tomar.
 
 ## Ainda não construído
 
