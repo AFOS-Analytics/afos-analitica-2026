@@ -156,7 +156,9 @@ export default async function FrDashboardPage({ params }: { params: Promise<{ lo
 
   return (
     <FrDashboardClient
-      analise={lerAnalise(locale)}
+      // 24/12/2026: o texto diário saiu da tela em 23/11, mas seguia embutido no HTML
+      // (payload do componente cliente) com preços e datas velhos. Voltar = lerAnalise(locale).
+      analise={null}
       polls={polls}
       press={press}
       kalshiPronto={prontidao.pronto}
