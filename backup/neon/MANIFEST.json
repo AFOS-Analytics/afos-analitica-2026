@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-26T19:00:32.868Z",
+  "geradoEm": "2026-12-26T19:15:17.306Z",
   "observacao": "geradoEm usa o registro mais recente do banco, nao o relogio da maquina, para o backup ser reproduzivel e o diff ficar vazio quando nada mudou",
   "repositorioPublico": true,
   "tabelasExcluidasPorConterDadoPessoal": {
@@ -16,8 +16,8 @@
     "llmRun": "pode conter prompt com dado de usuário",
     "modelOutput": "pode conter resposta sobre dado de usuário"
   },
-  "totalLinhas": 245883,
-  "totalBytesComprimidos": 21693259,
+  "totalLinhas": 245915,
+  "totalBytesComprimidos": 21695374,
   "arquivos": [
     {
       "arquivo": "marketPrice/2026-04.csv.gz",
@@ -381,9 +381,9 @@
     },
     {
       "arquivo": "kalshiPreco/2026-12.csv.gz",
-      "linhas": 15593,
-      "sha256": "c07c8a907057dfb2",
-      "bytesGz": 1055450
+      "linhas": 15624,
+      "sha256": "4dcfac18f5b8118c",
+      "bytesGz": 1057529
     },
     {
       "arquivo": "kalshiCaptura/2026-11.csv.gz",
@@ -393,9 +393,9 @@
     },
     {
       "arquivo": "kalshiCaptura/2026-12.csv.gz",
-      "linhas": 1238,
-      "sha256": "685108efca78d31c",
-      "bytesGz": 43447
+      "linhas": 1239,
+      "sha256": "69acd790354dcf0f",
+      "bytesGz": 43483
     }
   ]
 }
