@@ -49,8 +49,9 @@ const R = JSON.parse(readFileSync(join(OUT, 'data', 'fr-2027-case-summary.json')
 // 1.5.32 (21/Dez/2026, ~18:30 UTC): séries até 21/Dez ~18:15 UTC; listas publicadas e pendentes sem mudança; manchetes até a coleta de 21/12 12:25
 // 1.5.33 (22/Dez/2026 BRT, ~00:15 UTC de 23/12): séries até 23/Dez ~00:05 UTC; +13 listas Toluna Harris (10442 de 15-17/12 e 10414 de 2-3/12, 491 publicáveis); pendentes 3 -> 2 (encolhe declarado); manchetes até a coleta de 22/12 18:25
 // 1.5.34 (24/Dez/2026): séries até 24/Dez 18:00 UTC; datas dos turnos 11/04 e 25/04/2027 (antecipadas pelo Élysée em 23/12; eram 18/04 e 02/05) no README e no dataset; manchetes até a coleta de 24/12 18:25; pesquisas sem mudança (491 publicáveis, 2 pendentes)
+// 1.5.36 (26/Dez/2026 BRT, ~19:10 UTC): só séries e manchetes; séries até 26/Dez ~18:30 UTC (vencer 17:00, Kalshi 17:45), manchetes até a coleta de 26/12 18:25; pesquisas iguais (507 publicáveis, pendentes 0)
 // 1.5.35 (25/Dez/2026 BRT, ~01:20 UTC de 26/12): séries até 26/Dez ~01:15 UTC; +16 listas (YouGov/Le HuffPost 10436 de 9-15/12, OpinionWay/CNews 10433 de 14-15/12; 507 publicáveis); pendentes 2 -> 0 (encolhe declarado); manchetes até a coleta de 25/12 18:25
-const VERSAO = '1.5.35'
+const VERSAO = '1.5.36'
 // DOI do deposito no Harvard Dataverse, reservado em 29/Nov/2026 (scripts/harvard-fr2027.mjs).
 // A citacao nao nomeia versao: o DOI resolve para a ultima.
 const DOI = '10.7910/DVN/ILV2NZ'
