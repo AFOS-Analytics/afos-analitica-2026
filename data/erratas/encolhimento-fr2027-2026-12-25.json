@@ -1,0 +1,8 @@
+{
+  "motivo": "ficha pendente saiu da lista porque a base MieuxVoter estruturou a pesquisa dela; a lista de pendentes e um retrato do dia, nao uma serie",
+  "trilha": "lib/fr-polls/collect.mjs",
+  "explicacao": "Na v1.5.34 (24/Dez/2026) havia 2 fichas pendentes: 10433 e 10436. Em 25/Dez, as 22:17 UTC, a base estruturou a 10436 (YouGov para Le HuffPost, campo 9-15/12, PR #402, 6 listas de 1o turno e 6 duelos, 80 de 80 valores na ficha) e a 10433 (OpinionWay para CNews, campo 14-15/12, PR #398, 1 lista de 1o turno e 3 duelos, 19 de 19 valores na ficha). O registro fr-polls de 25/12 23:16 UTC as traz como publicaveis (507 de 526). Pendentes agora: nenhuma. Delta: -2.",
+  "arquivos": {
+    "polls/fr-pending-notices.csv": -2
+  }
+}
