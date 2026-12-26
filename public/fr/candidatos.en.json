@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-25",
   "grade": {
     "nota": "Blocs from the official grid of the French Interior Ministry (circular of 02/02/2026, annex 3), applied to each candidate's party. The Conseil d'État upheld the grid on 02/27/2026 (decision no. 512694). AFOS does not classify candidates: it reproduces the official classification.",
     "fontes": [
@@ -367,7 +367,7 @@
       "nuanceInferida": false,
       "nascimento": "1986-08-23",
       "cargo": "National secretary of Les Écologistes",
-      "candidatura": "Les Écologistes' candidate. On 11/30/2026, she announced a coalition agreement with LFI to back Jean-Luc Mélenchon; members vote from 12/10 to 12/13/2026 and decide whether she withdraws.",
+      "candidatura": "On 11/30/2026, she announced a coalition agreement between Les Écologistes and LFI under which she does not run in 2027, in favor of Jean-Luc Mélenchon. Members approved the agreement in a vote from 12/10 to 12/13/2026, with 67% of the votes and 75% turnout.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -380,6 +380,10 @@
         {
           "rotulo": "franceinfo",
           "url": "https://www.franceinfo.fr/elections/marine-tondelier-annonce-que-les-ecologistes-ont-conclu-un-accord-avec-lfi-et-souhaite-faire-campagne-pour-que-jean-luc-melenchon-gagne-l-election-presidentielle_8307546.html"
+        },
+        {
+          "rotulo": "Public Sénat",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-67-des-adherents-ecologistes-approuvent-la-coalition-avec-lfi-et-jean-luc-melenchon"
         }
       ]
     }
