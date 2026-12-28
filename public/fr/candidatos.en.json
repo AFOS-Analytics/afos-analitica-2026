@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-28",
   "grade": {
     "nota": "Blocs from the official grid of the French Interior Ministry (circular of 02/02/2026, annex 3), applied to each candidate's party. The Conseil d'État upheld the grid on 02/27/2026 (decision no. 512694). AFOS does not classify candidates: it reproduces the official classification.",
     "fontes": [
@@ -209,7 +209,7 @@
       "nuanceInferida": false,
       "nascimento": "1954-08-12",
       "cargo": "President of the Republic from 2012 to 2017; deputy for Corrèze",
-      "candidatura": "Not declared. On 11/28/2026, in Verdun, he said a decision will be made in January or February 2027. Did not attend Raphaël Glucksmann's first major rally, in Paris, on 12/06/2026.",
+      "candidatura": "Not declared. On 11/28/2026, in Verdun, he said a decision will be made in January or February 2027. Did not attend Raphaël Glucksmann's first major rally, in Paris, on 12/06/2026. On 12/27/2026, on Paris Match's Contrechamp podcast, he said that this time he will \"have to take part in this match\" and that he does not yet know what form his involvement will take; he again pointed to late January or February 2027 as the time to know who can reach the second round.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -222,6 +222,10 @@
         {
           "rotulo": "Linternaute",
           "url": "https://www.linternaute.com/actualite/politique/11316969-presidentielle-2027-hollande-va-t-il-se-lancer-l-ancien-president-laisse-planer-le-doute-le-ps-se-divise/"
+        },
+        {
+          "rotulo": "Paris Match",
+          "url": "https://www.parismatch.com/exclusif-je-vais-devoir-prendre-part-match-francois-hollande-se-devoile-42fO9sQ2QAJyFWVYvgEwJk"
         }
       ]
     },

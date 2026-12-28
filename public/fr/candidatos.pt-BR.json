@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-28",
   "grade": {
     "nota": "Blocos da grade oficial do Ministério do Interior francês (circular de 02/02/2026, anexo 3), aplicada ao partido de cada candidato. O Conselho de Estado confirmou a grade em 27/02/2026 (decisão nº 512694). O AFOS não classifica candidato: reproduz a classificação oficial.",
     "fontes": [
@@ -209,7 +209,7 @@
       "nuanceInferida": false,
       "nascimento": "1954-08-12",
       "cargo": "Presidente da República de 2012 a 2017; deputado da Corrèze",
-      "candidatura": "Não declarado. Em 28/11/2026, em Verdun, disse que haverá uma tomada de decisão em janeiro ou fevereiro de 2027. Não foi ao primeiro grande comício de Raphaël Glucksmann, em Paris, em 06/12/2026.",
+      "candidatura": "Não declarado. Em 28/11/2026, em Verdun, disse que haverá uma tomada de decisão em janeiro ou fevereiro de 2027. Não foi ao primeiro grande comício de Raphaël Glucksmann, em Paris, em 06/12/2026. Em 27/12/2026, no podcast Contrechamp, da Paris Match, disse que desta vez vai ter de \"participar desta partida\" e que ainda não sabe que forma terá o engajamento dele; voltou a citar o fim de janeiro ou fevereiro de 2027 como o momento de saber quem pode chegar ao segundo turno.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -222,6 +222,10 @@
         {
           "rotulo": "Linternaute",
           "url": "https://www.linternaute.com/actualite/politique/11316969-presidentielle-2027-hollande-va-t-il-se-lancer-l-ancien-president-laisse-planer-le-doute-le-ps-se-divise/"
+        },
+        {
+          "rotulo": "Paris Match",
+          "url": "https://www.parismatch.com/exclusif-je-vais-devoir-prendre-part-match-francois-hollande-se-devoile-42fO9sQ2QAJyFWVYvgEwJk"
         }
       ]
     },
