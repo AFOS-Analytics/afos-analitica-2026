@@ -72,14 +72,27 @@ const WP = [
   ['Ifop', 'www.ifopgroup.com', 'posts'], ['Elabe', 'elabe.fr', 'posts'], ['Cluster17', 'cluster17.com', 'posts'],
   ['CSA', 'csa.eu', 'news'], ['OpinionWay', 'www.opinion-way.com', 'publications'],
 ]
+// 2ª porta (29/Dez/2026): o RSS do mesmo WordPress, do mesmo tipo de publicação. Desde ~25/12 a API do
+// site da Cluster17 responde 403 e o /feed/ responde 200 com título, data e texto (as 10 mais novas):
+// a fonte saía CEGA em toda rodada e a busca se refazia à mão. O controle dos 60 dias vale igual.
+const lerRss = (xml) => [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, it]) => {
+  const campo = (t) => ((it.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`)) ?? [])[1] ?? '').replace(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/, '$1')
+  const t = Date.parse(campo('pubDate'))
+  return { date_gmt: Number.isFinite(t) ? new Date(t).toISOString().slice(0, 19) : 'sem data', title: { rendered: campo('title') }, content: { rendered: campo('content:encoded') || campo('description') }, link: ent(campo('link')) }
+})
 for (const [nome, host, tipo] of WP) {
+  let j, porta = ''
+  try { j = JSON.parse(await texto(`https://${host}/wp-json/wp/v2/${tipo}?per_page=20&orderby=date`)) }
+  catch (e) {
+    try { j = lerRss(await texto(`https://${host}/feed/${tipo === 'posts' ? '' : `?post_type=${tipo}`}`)); porta = ` (pelo RSS; a API respondeu ${String(e?.message ?? e).slice(0, 40)})` }
+    catch (e2) { console.log(`   ${nome}`); cega(`site ${nome}`, `API: ${String(e?.message ?? e).slice(0, 60)} · RSS: ${String(e2?.message ?? e2).slice(0, 60)}`); continue }
+  }
   try {
-    const j = JSON.parse(await texto(`https://${host}/wp-json/wp/v2/${tipo}?per_page=20&orderby=date`))
     const ult = Array.isArray(j) ? Math.max(...j.map((p) => Date.parse(p.date_gmt + 'Z'))) : NaN
-    if (!(ult > AGORA - 60 * 864e5)) { console.log(`   ${nome}`); cega(`site ${nome}`, 'nenhuma publicação nos últimos 60 dias'); continue }
+    if (!(ult > AGORA - 60 * 864e5)) { console.log(`   ${nome}${porta}`); cega(`site ${nome}`, 'nenhuma publicação nos últimos 60 dias'); continue }
     const novas = j.filter((p) => Date.parse(p.date_gmt + 'Z') >= DESDE)
     const pol = novas.map((p) => ({ p, iv: PERGUNTA.test(norm(p.content?.rendered ?? '') + ' ' + norm(p.title?.rendered ?? '')), tit: POLITICA.test(norm(p.title?.rendered ?? '')) })).filter((x) => x.iv || x.tit)
-    console.log(`   ${nome}: ${novas.length} publicação(ões) no período, ${pol.length} a olhar (última ${quando(ult)})`)
+    console.log(`   ${nome}${porta}: ${novas.length} publicação(ões) no período, ${pol.length} a olhar (última ${quando(ult)})`)
     for (const { p, iv } of pol) console.log(`      ${iv ? '❗' : '•'} ${quando(p.date_gmt + 'Z')} ${ent(p.title?.rendered ?? '')} · ${p.link}`)
   } catch (e) { console.log(`   ${nome}`); cega(`site ${nome}`, String(e).slice(0, 100)) }
 }
