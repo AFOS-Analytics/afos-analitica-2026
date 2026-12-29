@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "grade": {
     "nota": "Blocos da grade oficial do Ministério do Interior francês (circular de 02/02/2026, anexo 3), aplicada ao partido de cada candidato. O Conselho de Estado confirmou a grade em 27/02/2026 (decisão nº 512694). O AFOS não classifica candidato: reproduz a classificação oficial.",
     "fontes": [
@@ -139,7 +139,7 @@
       "nuanceInferida": false,
       "nascimento": "1979-10-15",
       "cargo": "Eurodeputado; cofundador do Place publique",
-      "candidatura": "Venceu a primária \"Choisir 2027\" (PS, Place publique e aliados), de 09 a 11/10/2026, com 66,13%. Em 03/12/2026, Karim Bouamrane, prefeito de Saint-Ouen, retirou a própria candidatura e declarou apoio a ele. Em 06/12/2026, fez em Paris o primeiro grande comício da campanha. Em 18/12/2026, o ex-primeiro-ministro Bernard Cazeneuve declarou apoio a ele numa entrevista coletiva conjunta em Paris. Em 22/12/2026, Amine Kessaci, militante contra o narcotráfico em Marselha que naquela manhã deixara os Écologistes por causa do acordo do partido com a LFI, declarou apoio a ele durante uma visita do candidato aos bairros do norte de Marselha.",
+      "candidatura": "Venceu a primária \"Choisir 2027\" (PS, Place publique e aliados), de 09 a 11/10/2026, com 66,13%. Em 03/12/2026, Karim Bouamrane, prefeito de Saint-Ouen, retirou a própria candidatura e declarou apoio a ele. Em 06/12/2026, fez em Paris o primeiro grande comício da campanha. Em 18/12/2026, o ex-primeiro-ministro Bernard Cazeneuve declarou apoio a ele numa entrevista coletiva conjunta em Paris. Em 22/12/2026, Amine Kessaci, militante contra o narcotráfico em Marselha que naquela manhã deixara os Écologistes por causa do acordo do partido com a LFI, declarou apoio a ele durante uma visita do candidato aos bairros do norte de Marselha. Em 28/12/2026, a equipe de campanha dele disse ao Le Parisien ter mais de 1.000 promessas de patrocínio de eleitos, mais que o dobro das 500 exigidas para a candidatura; as promessas ainda não entram em nenhuma contagem do Conselho Constitucional.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -164,6 +164,10 @@
         {
           "rotulo": "AFP (Yahoo Actualités)",
           "url": "https://fr.news.yahoo.com/amine-kessaci-ex-%C3%A9cologistes-annonce-151452111.html"
+        },
+        {
+          "rotulo": "Ouest-France",
+          "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-lequipe-de-campagne-de-raphael-glucksmann-annonce-avoir-depasse-les-1-000-promesses-de-parrainage-delus-b7154d28-038f-11f2-9efb-48a3d252f214"
         }
       ]
     },
