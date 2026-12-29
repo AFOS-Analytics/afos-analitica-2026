@@ -48,6 +48,10 @@
  * 13. ÍNDICE DA BASE (07/Dez/2026): o índice da MieuxVoter parou e o robô da base
  *     não avisa as fichas novas; a tela para calada. Ver `indiceDaBase`.
  *
+ * 14. TERRITÓRIO DA AMOSTRA (28/Dez/2026): quantas listas da janela da tela vêm
+ *     de amostra só da metrópole, quantas declaram os territórios ultramarinos e
+ *     quantas não dizem. Só descreve; não tira lista nenhuma. Ver `territorioDaAmostra`.
+ *
  * ⛔ País fixo: França. Nada aqui grava no banco, nem lê o Brasil ou os EUA.
  *    O único arquivo escrito é o cache local `.cache/fr-fichas-texto.json`.
  */
@@ -61,7 +65,7 @@ import { createHash } from 'node:crypto'
 import { buscarCommission, contagem as contagemCommission } from './lib/buscar-commission.mjs'
 import { coletarPesquisasFr, baixar, lerCsv, lerListagem, formaDaLista, travaDaGravacao, URL_LISTAGEM, URL_POLLS } from '../lib/fr-polls/collect.mjs'
 import { listaPrincipalPorInstituto, mediaPorCandidato, duelosSegundoTurno, rodadaDe, type FrPollsData, type FrPesquisa, type MediaCandidato } from '../lib/fr/painel'
-import { estatisticasPorCandidato, type EstatCandidato } from '../lib/fr/candidatos'
+import { estatisticasPorCandidato, listasNaJanela, type EstatCandidato } from '../lib/fr/candidatos'
 
 const agora = new Date()
 const horas = (iso: string | Date) => ((agora.getTime() - new Date(iso).getTime()) / 36e5).toFixed(1) + 'h'
@@ -328,6 +332,7 @@ async function main() {
   await duelosNaWikipedia(V, pelosTexto)
   await valoresNaFicha(V)
   await universoDaLista(V)
+  await territorioDaAmostra(V)
   console.log(`\n== COMMISSION: ${contagemCommission.retentativas} nova(s) tentativa(s) depois de HTTP 5xx ou erro de rede (o servidor falha de vez em quando sob pedidos em paralelo; ficha que segue "não lida" falhou nas 3 tentativas)`)
 
   console.log('\n== LISTA PRINCIPAL POR INSTITUTO (como a tela vai mostrar com a coleta ao vivo)')
@@ -1614,5 +1619,94 @@ async function universoDaLista(V: FrPollsData) {
     console.log(`      ↳ ${dias <= 45 ? `❗ DENTRO DA JANELA (${dias} dias): está na ${dias <= 30 ? 'média e nas contagens' : 'contagem'} da tela, avisar o André AGORA` : 'fora da média e das contagens; conta nas listas que conferem, nas rodadas por instituto e no dataset'} · listar ao André`)
   }
 }
+
+/**
+ * 🗺️ 14. TERRITÓRIO DA AMOSTRA (criado 28/Dez/2026, aprovado pelo André).
+ * A média da tela junta listas de universos diferentes, e nenhuma seção dizia:
+ * a Elabe entrevista "les résidents de France métropolitaine" (10375) ou "de
+ * France hexagonale" (10430), a Ifop de 14-16/12 "la population française
+ * métropolitaine" (10434), a Cluster17 (10404) mostra "Outre-mer 1,0%" nas cotas
+ * e as outras escrevem só "population française". Medido à mão em 28/12: das 74
+ * listas de 1º turno dos 45 dias, 15 só da metrópole, 5 com os territórios
+ * ultramarinos declarados, 54 sem dizer.
+ *
+ * A seção lê o TEXTO da ficha (índice ou PDF) e classifica pelo que ela DECLARA:
+ *  - "só metrópole": metropolitain(e) ou hexagonal(e) até 120 caracteres depois
+ *    de "échantillon", "représentatif" ou "résidents", ou "hors outre-mer/DROM";
+ *  - "com ultramar declarado": outre-mer, DROM, DOM-TOM ou um território pelo
+ *    nome, sem "hors"/"sauf" antes;
+ *  - "não diz": nenhum dos dois. As duas coisas juntas saem "❓ ler à mão".
+ * Só descreve: não tira lista da tela nem muda a média (decisão do André).
+ *
+ * 🧪 Controle positivo e negativo em fichas lidas à mão em 28/12: 10375 e 10434
+ * só metrópole, 10404 com ultramar, 10405 não diz. Uma que não bate, ou não
+ * lida, deixa a seção SEM VALOR.
+ */
+const METRO_NA_AMOSTRA = /(?:echantillon|representati\w*|residents?)\b.{0,120}?(?:metropolitain|hexagon)/
+const HORS_ULTRAMAR = /\b(?:hors|sauf|excluant|a l'exclusion d(?:es|u))\s+(?:les\s+|la\s+)?(?:outre-?mer|drom|dom(?:-tom)?|territoires d'outre)/
+const ULTRAMAR = /(?<!(?:hors|sauf) (?:les |la )?)\b(?:outre-?mer|drom(?:-com)?|dom-tom|guadeloupe|martinique|guyane|mayotte|ile de la reunion)\b/
+const TERRITORIO_CONTROLE: Record<string, Territorio> = { '10375': 'metrópole', '10434': 'metrópole', '10404': 'ultramar', '10405': 'não diz' }
+const CACHE_TERRITORIO = '.cache/fr-fichas-territorio.json'
+const CHAVE_TERRITORIO = `${METRO_NA_AMOSTRA.source} | ${HORS_ULTRAMAR.source} | ${ULTRAMAR.source}`
+type Territorio = 'metrópole' | 'ultramar' | 'não diz' | 'ambos'
+function territorioDoTexto(texto: string): { t: Territorio; trecho: string } {
+  const n = normalizaTexto(texto)
+  const m = n.match(METRO_NA_AMOSTRA) ?? n.match(HORS_ULTRAMAR)
+  const u = n.replace(new RegExp(HORS_ULTRAMAR.source, 'g'), ' ').match(ULTRAMAR)
+  const trecho = (x: RegExpMatchArray | null) => (x ? n.slice(Math.max(0, (x.index ?? 0) - 40), (x.index ?? 0) + x[0].length + 30).trim() : '')
+  if (m && u) return { t: 'ambos', trecho: `${trecho(m)} ‖ ${trecho(u)}` }
+  if (m) return { t: 'metrópole', trecho: trecho(m) }
+  if (u) return { t: 'ultramar', trecho: trecho(u) }
+  return { t: 'não diz', trecho: '' }
+}
+
+async function territorioDaAmostra(V: FrPollsData) {
+  const janela = estatisticasJanela(V)
+  console.log(`\n== TERRITÓRIO DA AMOSTRA (o que a ficha declara sobre o território entrevistado, nas listas de 1º turno da janela da tela; só descreve, nada sai da tela)`)
+  let cache: Record<string, { t: Territorio; trecho: string; origem: string }> = {}
+  try { const c = JSON.parse(readFileSync(CACHE_TERRITORIO, 'utf8')); if (c.detector === CHAVE_TERRITORIO) cache = c.fichas } catch { /* primeira rodada */ }
+  const urlDe = new Map<string, string>()
+  for (const p of V.pesquisas) if (p.ficha.numero && p.ficha.url) urlDe.set(p.ficha.numero, p.ficha.url)
+  const numeros = [...new Set([...janela.d45.map((p) => p.ficha.numero ?? ''), ...Object.keys(TERRITORIO_CONTROLE)])].filter(Boolean)
+  const lida = new Map<string, { t: Territorio; trecho: string; origem: string }>()
+  const naoLidas: string[] = []
+  const fila = [...numeros]
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    for (let n = fila.shift(); n; n = fila.shift()) {
+      const url = urlDe.get(n)
+      if (!url) { naoLidas.push(`${n} (sem endereço)`); continue }
+      if (!cache[url]) {
+        const t = await textoDaFicha(url)
+        if ('erro' in t) { naoLidas.push(`${n} (${t.erro})`); continue }
+        cache[url] = { ...territorioDoTexto(t.texto), origem: t.origem }
+      }
+      lida.set(n, cache[url])
+    }
+  }))
+  try { writeFileSync(CACHE_TERRITORIO, JSON.stringify({ detector: CHAVE_TERRITORIO, fichas: cache }, null, 1)) } catch { /* cache é conveniência */ }
+  const falhas = Object.entries(TERRITORIO_CONTROLE).filter(([n, esp]) => lida.get(n)?.t !== esp)
+  const vale = !falhas.length
+  console.log(`   controle (fichas lidas à mão em 28/12: 10375 e 10434 só metrópole, 10404 com ultramar, 10405 não diz): ${Object.keys(TERRITORIO_CONTROLE).length - falhas.length} de ${Object.keys(TERRITORIO_CONTROLE).length} → ${vale ? 'CONFERE' : `⛔ SEM VALOR (${falhas.map(([n, e]) => `${n} deu ${lida.get(n)?.t ?? 'não lida'}, esperado ${e}`).join('; ')}): nada abaixo vale`}`)
+  if (naoLidas.length) console.log(`   ⏳ ${naoLidas.length} ficha(s) não lida(s), ler à mão: ${naoLidas.join(' · ')}`)
+  const ROT: Record<Territorio, string> = { 'metrópole': 'só metrópole', 'ultramar': 'com ultramar declarado', 'não diz': 'não diz', 'ambos': '❓ as duas coisas, ler à mão' }
+  for (const [nome, ls] of [['média (30 dias)', janela.d30], ['contagens (45 dias)', janela.d45]] as const) {
+    const c: Record<string, number> = {}
+    for (const p of ls) { const k = lida.get(p.ficha.numero ?? '')?.t ?? 'não lida'; c[k] = (c[k] ?? 0) + 1 }
+    console.log(`   ${nome}: ${ls.length} listas · ${(['metrópole', 'ultramar', 'não diz', 'ambos', 'não lida'] as const).filter((k) => c[k]).map((k) => `${k === 'não lida' ? 'não lida' : ROT[k as Territorio]} ${c[k]}`).join(' · ')}${vale ? '' : ' (SEM VALOR)'}`)
+  }
+  const porFicha = new Map<string, FrPesquisa[]>()
+  for (const p of janela.d45) porFicha.set(p.ficha.numero ?? '', [...(porFicha.get(p.ficha.numero ?? '') ?? []), p])
+  for (const [n, ps] of [...porFicha].sort((a, b) => (a[1][0].campo.fim < b[1][0].campo.fim ? 1 : -1))) {
+    const l = lida.get(n)
+    if (!l || l.t === 'não diz') continue
+    console.log(`   ${l.t === 'ambos' ? '❓' : '·'} ${n} ${ps[0].instituto}/${ps[0].cliente} · campo até ${ps[0].campo.fim} · ${ps.length} lista(s) · ${ROT[l.t]} · "${l.trecho}"`)
+  }
+  const naoDiz = [...porFicha].filter(([n]) => lida.get(n)?.t === 'não diz').map(([n, ps]) => `${n} ${ps[0].instituto} (${ps.length})`)
+  if (naoDiz.length) console.log(`   · não dizem: ${naoDiz.join(' · ')}`)
+}
+const estatisticasJanela = (V: FrPollsData) => ({
+  d30: listasNaJanela(V.pesquisas, agora, 30).filter((p) => p.turno === 1),
+  d45: listasNaJanela(V.pesquisas, agora, 45).filter((p) => p.turno === 1),
+})
 
 main().catch((e) => { console.error(e); process.exit(1) })
