@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-31",
   "grade": {
     "nota": "Bloques de la grilla oficial del Ministerio del Interior francés (circular del 02/02/2026, anexo 3), aplicada al partido de cada candidato. El Consejo de Estado confirmó la grilla el 27/02/2026 (decisión nº 512694). El AFOS no clasifica candidatos: reproduce la clasificación oficial.",
     "fontes": [
@@ -30,7 +30,7 @@
       "nuanceInferida": false,
       "nascimento": "1968-08-05",
       "cargo": "Candidata en 2012, 2017 y 2022",
-      "candidatura": "Declarada el 07/07/2026. El 16/12/2026, la Cour de cassation decidió no remitir al Consejo Constitucional las cuestiones prioritarias de constitucionalidad del caso y fijó para el 04/03/2027 el examen de su recurso contra la inelegibilidad. Según la AFP, la decisión sobre el recurso se espera alrededor de un mes después, pocos días antes de la primera vuelta.",
+      "candidatura": "Declarada el 07/07/2026. El 16/12/2026, la Cour de cassation decidió no remitir al Consejo Constitucional las cuestiones prioritarias de constitucionalidad del caso y fijó para el 04/03/2027 el examen de su recurso contra la inelegibilidad. Según la AFP, la decisión sobre el recurso se espera alrededor de un mes después, pocos días antes de la primera vuelta. En una carta a los bancos del 21/12/2026, revelada por Le Monde el 31/12/2026, el tesorero del RN, Kévin Pfeffer, informó que ella aún no tiene la financiación bancaria necesaria para la campaña, de 10.691.775 euros, y que se había recurrido a varias decenas de bancos franceses. El 10/11/2026, él había anunciado un acuerdo de principio con dos bancos europeos para un préstamo de 10,6 millones de euros, pero la firma esperada para finales de noviembre no se concretó.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -47,6 +47,14 @@
         {
           "rotulo": "AFP (ICI)",
           "url": "https://www.ici.fr/infos/faits-divers-justice/marine-le-pen-la-cour-de-cassation-refuse-de-transmettre-sa-qpc-son-pourvoi-examine-le-4-mars-7258090"
+        },
+        {
+          "rotulo": "Le Monde",
+          "url": "https://www.lemonde.fr/economie/article/2026/12/31/presidentielle-2027-marine-le-pen-n-a-toujours-pas-decroche-d-emprunt-bancaire-pour-financer-sa-campagne_6826981_3234.html"
+        },
+        {
+          "rotulo": "20 Minutes",
+          "url": "https://www.20minutes.fr/politique/4272942-20261231-presidentielle-2027-toujours-financement-campagne-marine-pen"
         }
       ]
     },
@@ -213,7 +221,7 @@
       "nuanceInferida": false,
       "nascimento": "1954-08-12",
       "cargo": "Presidente de la República de 2012 a 2017; diputado por Corrèze",
-      "candidatura": "No declarado. El 28/11/2026, en Verdún, dijo que habrá una toma de decisión en enero o febrero de 2027. No fue al primer gran mitin de Raphaël Glucksmann, en París, el 06/12/2026. El 27/12/2026, en el pódcast Contrechamp, de Paris Match, dijo que esta vez tendrá que \"tomar parte en este partido\" y que aún no sabe qué forma tendrá su compromiso; volvió a citar finales de enero o febrero de 2027 como el momento de saber quién puede llegar a la segunda vuelta.",
+      "candidatura": "No declarado. El 28/11/2026, en Verdún, dijo que habrá una toma de decisión en enero o febrero de 2027. No fue al primer gran mitin de Raphaël Glucksmann, en París, el 06/12/2026. El 27/12/2026, en el pódcast Contrechamp, de Paris Match, dijo que esta vez tendrá que \"tomar parte en este partido\" y que aún no sabe qué forma tendrá su compromiso; volvió a citar finales de enero o febrero de 2027 como el momento de saber quién puede llegar a la segunda vuelta. El 31/12/2026, en un video de buenos deseos de Año Nuevo en las redes sociales, dijo que espera \"preparar un futuro mejor\" el próximo año \"en el lugar que será el mío\", sin declarar candidatura.",
       "fontes": [
         {
           "rotulo": "Wikipédia",
@@ -230,6 +238,10 @@
         {
           "rotulo": "Paris Match",
           "url": "https://www.parismatch.com/exclusif-je-vais-devoir-prendre-part-match-francois-hollande-se-devoile-42fO9sQ2QAJyFWVYvgEwJk"
+        },
+        {
+          "rotulo": "CNews",
+          "url": "https://www.cnews.fr/france/2026-12-31/la-place-qui-sera-la-mienne-francois-hollande-t-il-encore-annonce-sa-candidature"
         }
       ]
     },
