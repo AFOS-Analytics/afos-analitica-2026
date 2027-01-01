@@ -71,6 +71,11 @@ console.log('\n== SITES DOS INSTITUTOS (o que publicaram; ❗ = fala de intenç�
 const WP = [
   ['Ifop', 'www.ifopgroup.com', 'posts'], ['Elabe', 'elabe.fr', 'posts'], ['Cluster17', 'cluster17.com', 'posts'],
   ['CSA', 'csa.eu', 'news'], ['OpinionWay', 'www.opinion-way.com', 'publications'],
+  // Toluna Harris pela API do WordPress em francês (01/Jan/2027), com data e texto como os outros. Antes
+  // se lia a página "enquêtes publiées" SEM data, a partir da 1ª "Intentions de vote...": o que vinha
+  // ANTES dela na lista não aparecia. Em 01/01 a mais nova, "Bilan de l'année 2026 et perspectives pour
+  // l'année 2027" (RTL, campo 28-29/12, com prognóstico de vitória), ficou escondida e só a imprensa a mostrou.
+  ['Toluna Harris', 'tolunacorporate.com/fr', 'posts'],
 ]
 // 2ª porta (29/Dez/2026): o RSS do mesmo WordPress, do mesmo tipo de publicação. Desde ~25/12 a API do
 // site da Cluster17 responde 403 e o /feed/ responde 200 com título, data e texto (as 10 mais novas):
@@ -96,12 +101,6 @@ for (const [nome, host, tipo] of WP) {
     for (const { p, iv } of pol) console.log(`      ${iv ? '❗' : '•'} ${quando(p.date_gmt + 'Z')} ${ent(p.title?.rendered ?? '')} · ${p.link}`)
   } catch (e) { console.log(`   ${nome}`); cega(`site ${nome}`, String(e).slice(0, 100)) }
 }
-try {
-  const h = ent(await texto('https://tolunacorporate.com/fr/enquetes-publiees/').then((s) => s.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')))
-  const i = h.search(/INFLUENCES 2027|Intentions de vote à l.élection présidentielle/)
-  if (i < 0 || !/Intentions de vote à l.élection présidentielle/.test(h)) { console.log('   Toluna Harris'); cega('site Toluna', 'a página não traz as intenções de voto conhecidas') }
-  else console.log(`   Toluna Harris (sem data na página, os primeiros da lista): ${h.slice(i, i + 420)}…`)
-} catch (e) { console.log('   Toluna Harris'); cega('site Toluna', String(e).slice(0, 100)) }
 console.log('   sem leitura automática: Ipsos BVA, Verian, YouGov e Odoxa (bloqueiam ou não têm API): cobertos só pela imprensa, abaixo')
 
 // ---------------------------------------------------------------- 3. Imprensa
